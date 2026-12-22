@@ -1,0 +1,63 @@
+# Fa girare il bot (SOLO SOLDI FINTI) una volta al giorno e salva i risultati in trading-bot/.
+# Tre orari: se il primo riesce, gli altri due non fanno niente; se fallisce, si riprova.
+name: Trading bot (soldi finti)
+
+on:
+  schedule:
+    - cron: "23 2 * * *"
+    - cron: "23 6 * * *"
+    - cron: "23 11 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "trading-bot/trading_bot.py"
+      - ".github/workflows/trading-bot.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trading-bot
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Controllo del giorno
+        id: bot
+        working-directory: trading-bot
+        run: |
+          set +e
+          python3 -u trading_bot.py > /tmp/uscita.txt 2>&1
+          codice=$?
+          cat /tmp/uscita.txt
+          echo "codice=$codice" >> "$GITHUB_OUTPUT"
+          ora=$(date -u '+%Y-%m-%d %H:%M UTC')
+          if [ $codice -ne 0 ]; then
+            { echo "$ora - controllo non riuscito"; cat /tmp/uscita.txt; } > ULTIMO_ERRORE.txt
+          elif [ -n "$(git status --porcelain bot5_stato.json)" ]; then
+            rm -f ULTIMO_ERRORE.txt
+            { echo "# Trading bot: risultati (solo soldi finti)"; echo; echo "Ultimo controllo: $ora"; echo;
+              echo '```'; cat /tmp/uscita.txt; echo '```'; } > RISULTATI.md
+          fi
+
+      - name: Salva i risultati
+        run: |
+          git config user.name "trading-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A trading-bot
+          if git diff --cached --quiet; then echo "Niente di nuovo."; exit 0; fi
+          git commit -m "Trading bot: controllo del $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
+
+      - name: Avvisa se l'ultimo tentativo del giorno e' fallito
+        if: steps.bot.outputs.codice != '0' && github.event.schedule != '23 2 * * *' && github.event.schedule != '23 6 * * *'
+        run: exit 1
