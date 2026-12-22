@@ -1,0 +1,74 @@
+{
+ "versione": 5,
+ "inizio": "2026-12-22",
+ "ultimo_giorno": "2026-12-22",
+ "mese": "2026-12",
+ "tendenze": {
+  "SPY": 0.4,
+  "EFA": 0.0,
+  "GLD": 0.0,
+  "IEF": 0.4,
+  "DBMF": 1.0
+ },
+ "forza_eth": 0.0,
+ "eventi": {
+  "SPY": 1797974846,
+  "EFA": 1797974846,
+  "GLD": 1797974846,
+  "IEF": 1797974846,
+  "DBMF": 1797974846,
+  "BIL": 1797974846
+ },
+ "conti": {
+  "squadra": {
+   "contanti": 250.0000000000009,
+   "pezzi": {
+    "GLD": 1.135191701043436,
+    "IEF": 9.071727633318643,
+    "SPY": 3.3902899668664204,
+    "DBMF": 78.01751094434022,
+    "BIL": 39.126040753724794
+   },
+   "operazioni": 5,
+   "costi": 15.925,
+   "massimo": 10000.0
+  },
+  "mix_v4": {
+   "contanti": 3700.0,
+   "pezzi": {
+    "EFA": 7.552976791120082,
+    "GLD": 3.027177869449163,
+    "IEF": 11.545835169678274,
+    "SPY": 4.794349448093927
+   },
+   "operazioni": 4,
+   "costi": 12.6,
+   "massimo": 10000.0
+  },
+  "azioni": {
+   "contanti": 0.0,
+   "pezzi": {
+    "SPY": 13.698141280268363
+   },
+   "operazioni": 1,
+   "costi": 20.0,
+   "massimo": 10000.0
+  },
+  "solo_btc": {
+   "contanti": 10000.0,
+   "pezzi": {},
+   "operazioni": 0,
+   "costi": 0.0,
+   "massimo": 10000.0
+  },
+  "tieni_btc": {
+   "contanti": 0.0,
+   "pezzi": {
+    "BTC": 0.20738295883087465
+   },
+   "operazioni": 1,
+   "costi": 85.0,
+   "massimo": 10000.0
+  }
+ }
+}
