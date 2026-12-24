@@ -1,0 +1,13 @@
+{"narrator":"am_fenrir","speed":1.08,"gap":0.2,"tail":0.16,"lines":[
+{"t":"Don't blink!","pitch":1.9,"sp":1.02,"gap":0.14},
+{"t":"In this town, every blink costs you a year.","pitch":1.4,"gap":0.3},
+{"t":"I was ten, waiting for the school bus.","pitch":1.2,"gap":0.44},
+{"t":"Eleven.","pitch":1.4,"gap":0.4},
+{"t":"Twelve.","pitch":1.0,"gap":0.42},
+{"t":"Mustache!","pitch":1.8,"gap":0.38},
+{"t":"So I taped my eyes open.","pitch":1.2,"gap":0.26},
+{"t":"Then I had to sneeze.","pitch":0.8,"gap":0.22},
+{"parts":[{"t":"Ah... ah... choo!","pitch":1.6,"sp":1.12,"gap":0.13},{"t":"Achoo!","pitch":0.2,"sp":1.1,"gap":0.13},{"t":"Achoo!","pitch":-1.6,"sp":1.06,"gap":0.13},{"t":"Achoo!","v":"am_fenrir+am_santa","pitch":-2.6,"sp":1.0}],"gap":0.5},
+{"t":"Ninety.","v":"am_fenrir+am_santa","pitch":-1.8,"sp":0.92,"gap":0.42},
+{"t":"And finally... the bus!","v":"am_fenrir+am_santa","pitch":-1.2,"sp":1.0,"gap":0.3},
+{"t":"Sorry, kid. I blinked.","v":"am_santa","pitch":-3.4,"sp":0.98}]}

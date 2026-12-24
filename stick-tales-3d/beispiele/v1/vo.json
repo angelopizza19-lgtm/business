@@ -1,0 +1,68 @@
+{
+ "narrator": "am_fenrir",
+ "speed": 1.06,
+ "gap": 0.2,
+ "tail": 0.2,
+ "lines": [
+  {
+   "t": "One jump here, and you never come back.",
+   "pitch": 1.6,
+   "sp": 1.0,
+   "gap": 0.32
+  },
+  {
+   "t": "Same jump, every world.",
+   "pitch": 1.2,
+   "gap": 0.24
+  },
+  {
+   "t": "Earth: half a meter.",
+   "pitch": 1.2,
+   "gap": 0.62
+  },
+  {
+   "t": "Jupiter: barely a step.",
+   "pitch": 0.6,
+   "sp": 0.96,
+   "gap": 0.62
+  },
+  {
+   "t": "Mars: over your little brother.",
+   "pitch": 1.4,
+   "gap": 0.78
+  },
+  {
+   "t": "The Moon: over an elephant!",
+   "pitch": 1.7,
+   "gap": 0.8
+  },
+  {
+   "t": "Pluto: over your whole house.",
+   "pitch": 1.9,
+   "gap": 0.22
+  },
+  {
+   "t": "Ten seconds in the air.",
+   "pitch": 1.5,
+   "gap": 0.42
+  },
+  {
+   "t": "Phobos: higher than the tallest building on Earth.",
+   "pitch": 2.1,
+   "sp": 1.02,
+   "gap": 0.42
+  },
+  {
+   "t": "Twenty minutes later, you land.",
+   "pitch": 1.0,
+   "sp": 0.98,
+   "gap": 0.55
+  },
+  {
+   "t": "But on this little comet...",
+   "pitch": 1.2,
+   "sp": 0.92,
+   "gap": 0
+  }
+ ]
+}

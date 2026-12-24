@@ -1,0 +1,95 @@
+---
+name: stick-tales-3d
+description: Baut Stick-Tales-Shorts in echtem 3D für den YouTube-Kanal Stick Tales, komplett ohne Vorlagen von aussen: Story, Erzählstimme Fenrir, 3D-Szenen, Musik, Soundeffekte, Prüfung, Titel und Beschreibung. Nutzen bei «neues 3D-Video», «Video wie BLINK oder One Jump», «mach ein Stick-Tales-Video» oder wenn der 3D-Look verlangt ist.
+---
+
+# Stick Tales 3D (v1.0, 24.12.2026)
+
+Antworten an den Kanalinhaber auf Deutsch (Schweizer Schreibweise, ss statt ß), kurz. Sprechtext, Titel und Beschreibung auf Englisch.
+Vorlagen: **`v1.js`** «One Jump on Every World» (echte Physik, Welten im All) und **`v2.js`** «Every BLINK Costs You a YEAR» (In-This-Town-Geschichte, eine Strassenecke in acht Zeiten).
+Alle Bausteine mit Farben und Werten: **`BAUSTEINE.md`**. Alle Programme und Downloads: **`DOWNLOADS.md`**. So muss es aussehen: **`vergleich/`** (6 Originalbilder).
+
+## Start (einmal pro Sitzung)
+```bash
+git clone --depth 1 https://github.com/angelopizza19-lgtm/business.git
+bash business/stick-tales-3d/setup.sh ./st3d
+```
+Das Setup lädt rund 1 GB freie Daten (GitHub, npm, PyPI) in festen Versionen und prüft die grossen Dateien per Prüfsumme. Am Schluss muss `BEREIT:` stehen, ohne `ACHTUNG`.
+Voraussetzung: Linux (getestet mit Ubuntu) mit bash, git, curl, Node, Python 3, ffmpeg (mit `rubberband`) und Playwright mit Chromium. In Claude-Cloud-Sitzungen ist das meist schon da, sonst siehe `DOWNLOADS.md`. Gerendert wird auf dem Prozessor (SwiftShader), keine Grafikkarte nötig.
+
+### Zuerst prüfen, ob die Grafik gleich aussieht
+```bash
+bash st3d/st3d.sh bild v1 0.2,8.5333,10.2
+bash st3d/st3d.sh bild v2 0.2,3.5333,16.8667
+```
+`st3d/v1/bild/_sheet.jpg` und `st3d/v2/bild/_sheet.jpg` mit den Bildern in `vergleich/` vergleichen (die Zeit steht im Dateinamen). Figur, Licht, Farben und Bildausschnitt müssen gleich sein. Die Standbilder sind nur kleiner und etwas körniger, weil sie halb so gross und mit 4 statt 8 Durchgängen gerechnet werden. **Sieht es anders aus, zuerst das klären und nicht mit einer anderen Technik weiterbauen.**
+
+### Alle Befehle
+| Befehl | Ergebnis |
+|---|---|
+| `bash st3d/st3d.sh stimme v3` | `v3/vo.wav` + `v3/tl.json` (Wortzeiten) |
+| `bash st3d/st3d.sh bild v3 0.1,1.5,3` | Standbilder, Blatt in `v3/bild/_sheet.jpg` |
+| `bash st3d/st3d.sh vorschau v3` | jedes 3. Bild klein, `v3/vorschau/_sheet.jpg` |
+| `bash st3d/st3d.sh render v3` | alle Bilder in 1080x1920, fortsetzbar, im Hintergrund starten |
+| `bash st3d/st3d.sh ton v3` | `v3/final.mp4` + Prüfung in `v3/qa` + Hörprobe |
+
+**`v1` und `v2` sind fertig vorbereitet:** Stimme (`vo.wav`) und Wortzeiten (`tl.json`) liegen im Original bei. Für ein identisches Video direkt `render` und `ton` starten. `stimme v1` oder `stimme v2` **nicht** ausführen: Das überschreibt die von Hand nachgebesserte Stimme, und die Zeiten verschieben sich leicht.
+
+### Neues Video anlegen
+```bash
+mkdir st3d/v3 && cp st3d/v2/vo.json st3d/v2/music.json st3d/v3/
+sed 's#\.\./\.\./v2/tl\.json#../../v3/tl.json#' st3d/js/src/v2.js > st3d/js/src/v3.js
+```
+Dann `vo.json`, `music.json` und `v3.js` umschreiben.
+
+## Ablauf pro Video
+1. **Idee mit Beleg** (Outlier-Suche oder eigene Zahlen). Hook = Gefahr oder Paradox im ersten Satz, 18–28 s, 10–14 Einstellungen.
+2. `v3/vo.json` schreiben → `stimme`. **Erst die Stimme, dann das Bild.** Alle Zeiten kommen aus `tl.json`.
+3. `js/src/v3.js` schreiben (Vorlage kopieren) → `bild` mit 8–14 Zeiten → Blatt ansehen → verbessern. 2–4 Runden sind normal.
+4. `vorschau` → Bewegung und Wort-Timing prüfen: Bild 0–3 Frames **vor** dem Wort.
+5. `render` im Hintergrund (Zeiten: siehe Ende von `DOWNLOADS.md`). Bricht es ab: gleicher Befehl, er macht weiter. Während des Renderns keine schweren Tests.
+6. `v3/music.json` schreiben → `ton`. Muss `RESULT PASS` zeigen. Prüfblatt `qa/sheet_1fps.jpg` und `qa/first_frame.png` ansehen. Am Schluss kommt die **Hörprobe**: Eine Spracherkennung hört den fertigen Mix und nennt jedes Wort, das sie nicht versteht. Ausrufe wie «Achoo» dürfen abweichen, wichtige Wörter nicht.
+7. Fertiges Video zeigen: Titel, Beschreibung, angehefteter Kommentar, Länge, erstes Bild. Hochladen macht der Skill `youtube-upload-agent`, erst nach Freigabe.
+
+## Szenendatei
+```js
+import TL from '../../v3/tl.json';
+const SH={ hook(){ const w=stage('A'), h=man('A',w.scene);          // Aufbau, einmal
+  return { scene:w.scene, sky:w.sky, L:w.L, fast:l=>l<.2,           // fast = mehr Durchgänge bei schneller Bewegung
+    update(l,T,t,cue){ w.tick(t); h.pose({t,pos:[0,0,0]}); h.face({t,m:mood('shock')}); return FR(480,{x:0,h:1.05}) } } } };
+export const SHOTS=[{at:0,id:'hook'},{at:[1],id:'x'},{at:[2,'bus',.1],id:'y'}].map(s=>({...s,build:()=>SH[s.id]()}));
+window.boot=async s=>{await init(s);setup({TL,SHOTS,hud});return 1}; window.shot=(t,n,q=.93)=>render(t,n).toDataURL('image/jpeg',q);
+```
+- `l` = Zeit in der Einstellung, `T` = Dauer, `t` = Videozeit, `cue([satz,'wort',offset])` = Zeit eines Worts relativ zur Einstellung (Beginn −0.05 s).
+- `update` darf nur von der Zeit abhängen (nichts aufsummieren): jedes Bild wird 8–13 Mal zu leicht verschobenen Zeiten gerechnet.
+- Mehrere Einstellungen teilen sich eine Welt: Figuren mit `own(w,'id',…)` anmelden, in `update` `act(w,'id')` rufen. Gemeinsame Dinge (Schild, Requisiten) in jeder Einstellung zurücksetzen.
+
+**Kamera `FR(ppm,{x,z,h,fov,gy,yaw,roll,f,R})`:** `ppm` = Pixel pro Meter, `gy` = Bildzeile der Bodenlinie (1290 = knapp über den Untertiteln). Figur 1.70 m braucht mit Pompon rund 1.95 m. Springt sie: `fit(ppm,hoehe)` aus `cam.js`, dann bleibt sie immer unter der Anzeige. `R` = Radius der scharfen Schatten.
+
+**Held `h.pose({…})`** (Einheiten: 1 = Kopfradius, Füsse bei 0, Kopfmitte bei 3.2): `pos, ry, rx, rz, sq` (stauchen +, strecken −), `lean:[seitlich,vor], hip, lh/rh:[x,y,z]` Hände, `lb/rb` Ellbogenrichtung, `lo/ro` Hand offen 0–1, `lf/rf:[x,y,z,nick]` Füsse, `lk/rk` Knie, `hr:[nick,dreh,neig]` Kopf, `pom` Pompon, `str` Kordeln.
+**Gesicht `h.face({t,m,look:[x,y],talk:talk(t),vz:viseme(t),blink,noblink,sweat,fo:{…}})`**, `m=mood('happy','joy',u)`. Stimmungen: happy joy grin neutral dead shock scream worry angry strain sleep smug focus pre. `m.eye` 1.5 = riesige Augen. `fo`: `red, cross` (schielen)`, bags, brow, browW, under(c), over(c)`.
+**Extras an der Figur:** `makeHat, front(head), torso(T), helmet, pack, bald, px:2048` (Gesicht scharf für Nahaufnahmen). `h.sq`, `h.head`, `h.torso` sind Gruppen zum Anhängen.
+
+**Bauteile:** `core.js` geo, bake([[geom,farbe,pos,rot,scale,leuchten]…]), mesh, mat(farbe,{pat,sp,gl,rim,em}), glowMat, puffMat, Tube (`set` Bogen, `path(fn,r)` freie Kurve), addSky · `models.js` terrain, grass, tree, cloud, house, rocks, Elephant, planet · `worlds.js` `world('earth|jupiter|mars|moon|pluto|phobos|comet')` · `tower.js` höchster Turm · `props.js` Bart (`Beard`), Schnauz, Brille, Stock, Schulsack, Haube, Nuggi, Schildkröte, Schmetterling, Klebeband, Kinderwagen, Haltestelle, Bank, fliegender Schulbus · `town.js` `stage('A'…'H')` und `man('A'…'H')` (Alter 10, 11, 12, 13, 25, 45, 70, 90) · `stage.js` Untertitel, `text`, `rr`, `at`, `badge` (FICTION oben rechts), `toScreen`.
+
+## Stimme und Ton
+- `vo.json`: `{"narrator":"am_fenrir","speed":1.08,"gap":0.2,"tail":0.16,"lines":[{"t":"…","pitch":1.2,"sp":1.0,"gap":0.3,"v":"am_santa"}]}`. Mischung `"am_fenrir+am_santa"` + tieferer `pitch` = gealterte Stimme. Mehrere Stimmen/Tempi in einem Satz: `parts:[…]`. Unbekanntes Wort → in `OV` in `kit/voice.py` ergänzen.
+- **Wort undeutlich?** Lautschrift in `OV` ändern statt Effekte leiser drehen. Unbetonte Satzanfänge verschlucken den ersten Laut: betont schreiben (`so` = `sˈO`), T zwischen Vokalen hart setzen (`pluto` = `pʰlˈutO`, ein `ɾ` klingt wie D). Leise Anfangslaute (F, P, S, T) hebt `crisp()` automatisch an, abschaltbar mit `"crisp": false`.
+- Danach Stimme neu bauen **vor** dem Rendern: Zeiten und Lippen hängen an `tl.json`.
+- `music.json`: `bpm,key,mode,seed,motif[[schlag,dauer,stufe]],sections[[zeit,stil,[akkorde],{g,tr,mode,lead,run}]],hits[[zeit,'stab|soft',akkord]],sfx[[zeit,typ,lautstärke]],music_db:-7.5,sfx_db:6.5`. Stile: tiptoe bounce panic float hold tick stop.
+- SFX: whoosh pop ding boing impact thump clink splash tick, echt: crash boom glass slap vibra ratchet guiro gong up down bell wood swell wah sleigh cork, `slide:von:bis:dauer`. `slap` ist leise, dort 1.9 nehmen.
+- Ziel −14 LUFS, True Peak ≤ −1. `score.py` misst die fertige Datei und senkt den Limiter selber, weil AAC Spitzen anhebt. Musik pro Video neu, SFX nur auf sichtbare Ereignisse.
+
+## Regeln
+- Figuren, Materialien und Licht immer aus der Engine nehmen, nie neu oder flach nachzeichnen. Sonst passt das Video nicht zu den anderen.
+- Anzeige oben: Text zwischen y 150 und 375, rechts 16 % frei. **Kein Kopf darf hinter der Anzeige sein**, das im Standbild-Blatt immer prüfen.
+- Eine Idee pro Einstellung, 1–2 s. Orts- oder Zeitwechsel mit einem Übergang, der zur Geschichte gehört (Augenlider bei BLINK).
+- Ein stiller Dauer-Gag im Bild (Schildkröte altert nie, Anzeige steht 80 Jahre auf «5 MIN») soll Kommentare auslösen (Vermutung, noch nicht gemessen).
+- Letztes Bild führt ins erste (Lider zu → «Don't blink!», Absprung → Flug).
+- `geo.lathe` immer von unten nach oben angeben, sonst sieht man die Innenseite (schwarz).
+- QA: Der Hinweis «Harte Bildwechsel» ist an geplanten Schnitten in Ordnung. Alles unter `FIX` muss weg.
+- Keine echten lebenden Personen, keine Marken oder Logos, keine Figuren anderer Kanäle. Erfundenes mit FICTION-Badge und «FICTION» am Anfang der Beschreibung, echte Physik mit Rechenannahmen in der Beschreibung.
+- Keine Garantie für Aufrufe. Nie mehr als ein Format-Test gleichzeitig, sonst weiss niemand, was gewirkt hat.
+
+## Lizenzen
+three.js und esbuild MIT, topojson und world-atlas ISC, Kokoro-82M, misaki und sherpa-onnx Apache-2.0, kokoro-onnx und Whisper MIT, VSCO-2-CE CC0, Poppins OFL, Teile des Ton-Werkzeugs MIT (mromidev, Datei liegt bei). Alles für monetarisierte Videos nutzbar.
