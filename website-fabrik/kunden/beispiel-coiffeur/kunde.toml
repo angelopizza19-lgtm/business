@@ -1,0 +1,106 @@
+# ─────────────────────────────────────────────────────────────
+#  BEISPIEL: alle Angaben sind ERFUNDEN.
+#  Für einen echten Kunden: Ordner kopieren, umbenennen, ausfüllen.
+#  Text immer in "Anführungszeichen". Leer lassen ("") = fehlt noch.
+# ─────────────────────────────────────────────────────────────
+
+# Nur beim Beispiel: zeigt ein Band und sperrt Google aus.
+# Bei echten Kunden diese Zeile LÖSCHEN.
+beispiel = true
+
+branche       = "coiffeur"               # coiffeur, garage, maler oder handwerk
+firmenname    = "Atelier Haarklee"
+inhaber       = "Mira Beispiel"          # Vor- und Nachname, muss ins Impressum
+uid           = "CHE-000.000.000"        # optional, sonst ""
+seit_jahr     = 2014                     # optional, sonst Zeile löschen
+domain_wunsch = "atelier-haarklee.example" # ohne https://, genau so wie später online
+
+telefon   = "061 000 00 00"
+whatsapp  = "079 000 00 00"              # optional, Handynummer
+email     = "hallo@atelier-haarklee.example"
+
+# 2 bis 3 Sätze, in den Worten des Kunden
+ueber_uns = "Im Atelier Haarklee schneiden wir seit 2014 Haare in Liestal. Wir sind zu dritt, arbeiten auf Termin und nehmen uns für jeden Kopf genug Zeit. Kinder dürfen bei uns den Stuhl selber hochpumpen."
+
+# Alles optional, sonst ""
+google_link = "https://www.google.com/maps/search/?api=1&query=Atelier+Haarklee+Liestal" # Link zum Google-Eintrag
+instagram   = "atelier.haarklee.beispiel"     # Name oder ganzer Link
+facebook    = ""
+
+# Eigene Texte und Farbe, optional (Zeile löschen = Standard der Branche)
+# titel      = "Ihr Coiffeur in Liestal"
+# untertitel = "Schnitt, Farbe und Pflege."
+
+[adresse]
+strasse = "Musterstrasse 12"
+plz     = "4410"
+ort     = "Liestal"
+
+# Optional: Koordinaten für Google
+# [geo]
+# breite = 47.4840
+# laenge = 7.7340
+
+# Optional: Hauptfarbe des Betriebs. Zu helle Farben werden automatisch dunkler gemacht.
+[farben]
+haupt = "#3f5a4a"
+
+# "geschlossen" oder "08:30-12:00, 13:30-18:30"
+[oeffnungszeiten]
+montag     = "geschlossen"
+dienstag   = "09:00-18:30"
+mittwoch   = "09:00-18:30"
+donnerstag = "09:00-20:00"
+freitag    = "09:00-18:30"
+samstag    = "08:00-14:00"
+sonntag    = "geschlossen"
+
+# preis: Zahl oder Text ("auf Anfrage"). ab = true ergibt «ab CHF …».
+# info ist optional. Preise immer inklusive MwSt.
+[[leistungen]]
+gruppe = "Damen"
+eintraege = [
+  { name = "Waschen, Schneiden, Föhnen", preis = 92, ab = true },
+  { name = "Farbe Ansatz", preis = 78, ab = true },
+  { name = "Balayage", preis = 210, ab = true, info = "Mit Pflege und Föhnen" },
+  { name = "Hochsteckfrisur", preis = 120, ab = true },
+]
+
+[[leistungen]]
+gruppe = "Herren"
+eintraege = [
+  { name = "Waschen und Schneiden", preis = 48 },
+  { name = "Maschinenschnitt", preis = 32 },
+  { name = "Bart trimmen", preis = 24.50 },
+]
+
+[[leistungen]]
+gruppe = "Kinder"
+eintraege = [
+  { name = "Bis 6 Jahre", preis = 26 },
+  { name = "7 bis 12 Jahre", preis = 34 },
+  { name = "13 bis 16 Jahre", preis = 40 },
+]
+
+# Echte Google-Bewertungen WÖRTLICH abschreiben, nie erfinden oder verschönern.
+# Name am besten kürzen (Vorname und Initiale).
+[[bewertungen]]
+text   = "Beispieltext: Hier steht eine echte Google-Bewertung im Wortlaut."
+name   = "Beispiel A."
+sterne = 5
+
+[[bewertungen]]
+text   = "Beispieltext: Eine zweite Bewertung zeigt, was Kundinnen und Kunden schätzen."
+name   = "Beispiel B."
+sterne = 4
+
+# Fotos kommen in den Ordner fotos/ (JPG oder PNG, kein HEIC):
+#   titel.jpg     grosses Bild oben auf der Startseite
+#   team.jpg      Bild bei «Über uns»
+#   detail.jpg    zweites Bild bei «Über uns»
+#   vorher-1.jpg, nachher-1.jpg   Paare für die Vorher/Nachher-Galerie
+#   alle anderen Namen landen in der Galerie
+# Personen auf Fotos müssen einverstanden sein.
+# Bildbeschreibung für Blinde und Google (Dateiname ohne Endung = Text):
+[fotos]
+# titel = "Heller Salon mit drei Plätzen"

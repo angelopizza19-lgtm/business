@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de-CH" data-art="$art">
+$kommentar<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$titel</title>
+<meta name="description" content="$beschreibung">
+$kopf
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css">
+<script src="menu.js" defer></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+$band
+<header class="kopf">
+<div class="kopf-innen">
+<a class="marke" href="index.html">$name</a>
+<nav class="menu" id="menu" aria-label="Hauptmenü">$menu</nav>
+<a class="knopf" href="#termin">Termin<span> anfragen</span></a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü"><span></span></button>
+</div>
+</header>
+<main id="inhalt">
+$inhalt
+</main>
+<footer class="fuss">
+<div class="breite fuss-innen">
+<div><strong>$name</strong><p>$adresse_kurz</p></div>
+<nav aria-label="Fusszeile">$fussmenu</nav>
+<p class="macher">Website: Baselbiet Digital</p>
+</div>
+</footer>
+<div class="wahl" id="termin" role="dialog" aria-labelledby="termin-titel">
+<a class="wahl-grund" href="#zu" tabindex="-1" aria-hidden="true"></a>
+<div class="wahl-karte">
+<h2 id="termin-titel">Termin anfragen</h2>
+<p>Wie möchten Sie sich melden?</p>
+$wahl
+<a class="wahl-zu" href="#zu">Schliessen</a>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+wort = "Garage"
+jsonld_typ = "AutoRepair"
+farbe = "#1f4b73"
+schrift = "sans"
+rundung = "6px"
+abschnitte = ["raster"]
+titel = "Ihre Garage in {ort}, für alle Marken"
+untertitel = "Service, Reparatur und Reifen. Sie wissen vorher, was es kostet."
+leistungen_titel = "Service und Reparatur"
+icon = "schluessel"
+ueber_uns_demo = "{name} ist die Garage in {ort} für alle Marken. Wir prüfen zuerst, erklären verständlich, was nötig ist und was warten kann, und arbeiten erst nach Ihrem Ja."
+
+[oeffnungszeiten_demo]
+montag = "07:30-12:00, 13:15-17:30"
+dienstag = "07:30-12:00, 13:15-17:30"
+mittwoch = "07:30-12:00, 13:15-17:30"
+donnerstag = "07:30-12:00, 13:15-17:30"
+freitag = "07:30-12:00, 13:15-17:00"
+samstag = "geschlossen"
+sonntag = "geschlossen"
+
+[[leistungen_demo]]
+gruppe = "Service und Prüfung"
+eintraege = [
+  { name = "Kleiner Service", preis = 190, ab = true, info = "Ölwechsel, Filter und Sichtprüfung", icon = "oel" },
+  { name = "Grosser Service", preis = 390, ab = true, info = "Nach Herstellervorgabe", icon = "schluessel" },
+  { name = "MFK-Vorbereitung", preis = 120, ab = true, info = "Prüfung und Bereitstellung", icon = "check" },
+]
+[[leistungen_demo]]
+gruppe = "Reifen und Reparatur"
+eintraege = [
+  { name = "Radwechsel", preis = 60, ab = true, info = "Vier Räder, inklusive Druckkontrolle", icon = "rad" },
+  { name = "Bremsen vorne", preis = 320, ab = true, info = "Beläge und Scheiben, inklusive Arbeit", icon = "bremse" },
+  { name = "Klimaservice", preis = 140, ab = true, info = "Prüfen, reinigen, nachfüllen", icon = "klima" },
+]
