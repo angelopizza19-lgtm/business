@@ -72,4 +72,6 @@ Gemessen auf einem Rechner mit 4 Prozessorkernen, ohne Grafikkarte, in 1080x1920
 | Setup mit allen Downloads | 1 Min. 38 s |
 | Bilder von v1 (604 Bilder, 20 s Video) | 17 Min. |
 | Bilder von v2 (558 Bilder, 19 s Video) | 21 Min. (es liefen andere Arbeiten nebenher) |
+| Volltest aus frischer Kopie: Bilder von v2 | 11 Min. 52 s |
+| Volltest: Musik, Mischung, Prüfung, Hörprobe | 1 Min. 12 s |
 
