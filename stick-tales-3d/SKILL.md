@@ -14,8 +14,17 @@ Alle Bausteine mit Farben und Werten: **`BAUSTEINE.md`**. Alle Programme und Dow
 git clone --depth 1 https://github.com/angelopizza19-lgtm/business.git
 bash business/stick-tales-3d/setup.sh ./st3d
 ```
-Das Setup lädt rund 1 GB freie Daten (GitHub, npm, PyPI) in festen Versionen und prüft die grossen Dateien per Prüfsumme. Am Schluss muss `BEREIT:` stehen, ohne `ACHTUNG`.
-Voraussetzung: Linux (getestet mit Ubuntu) mit bash, git, curl, Node, Python 3, ffmpeg (mit `rubberband`) und Playwright mit Chromium. In Claude-Cloud-Sitzungen ist das meist schon da, sonst siehe `DOWNLOADS.md`. Gerendert wird auf dem Prozessor (SwiftShader), keine Grafikkarte nötig.
+**npm und PyPI braucht es nicht.** Alle Programme liegen im Ordner `offline` (Linux x86_64, Python 3.13), das Setup nimmt sie von dort. Nur die grossen Daten (Stimme, Orchester, Spracherkennung, rund 1 GB) kommen von GitHub, in festen Versionen und mit Prüfsumme.
+So muss die Ausgabe enden, ohne `ACHTUNG` oder `FEHLER`:
+```
+JavaScript: offline
+Python: offline
+BEREIT: …/st3d
+```
+- Steht dort `npm` oder `PyPI`, war `offline` nicht nutzbar (anderes System, andere Python-Version oder beschädigte Datei). Die Zeile `Hinweis:` darüber sagt warum.
+- Schon geladene Daten weiterverwenden: `ST3D_DL=/pfad/zu/dl bash …/setup.sh ./st3d`. Netz statt `offline` erzwingen: `ST3D_ONLINE=1`.
+- Nie `npm install` oder `pip install` von Hand dazu ausführen.
+Voraussetzung: Linux (getestet mit Ubuntu) mit bash, git, curl, Node, Python 3.13, ffmpeg (mit `rubberband`) und Playwright mit Chromium. In Claude-Cloud-Sitzungen ist das meist schon da, sonst siehe `DOWNLOADS.md`. Gerendert wird auf dem Prozessor (SwiftShader), keine Grafikkarte nötig.
 
 ### Zuerst prüfen, ob die Grafik gleich aussieht
 ```bash

@@ -10,7 +10,7 @@ Z="$(cd "$(dirname "$0")" && pwd)"; S=$1; V=$2; cd "$Z"; PY="$Z/venv/bin/python"
 [ -n "$V" ] || { sed -n 2,8p "$0"; exit 2; }
 [ "$S" = stimme ] || [ -s "$V/tl.json" ] || { echo "Zuerst die Stimme bauen: bash st3d.sh stimme $V"; exit 1; }
 dauer(){ node -p "Math.floor(require('$Z/$V/tl.json').dur*30)"; }
-bau(){ (cd js && npx esbuild src/$V.js --bundle --outfile=$V.js --log-level=warning); }
+bau(){ (cd js && ./node_modules/.bin/esbuild src/$V.js --bundle --outfile=$V.js --log-level=warning); }
 case $S in
  stimme) $PY kit/voice.py $V/vo.json $V/vo.wav $V/tl.json; node -e "const T=require('$Z/$V/tl.json');T.sents.forEach((s,i)=>console.log(i+': '+s.words.map(w=>w.w+' '+w.s.toFixed(2)).join(' | ')));console.log('Dauer',T.dur)";;
  bild) bau; rm -rf "$V/bild"; node js/render.js js/$V.js $V/bild --t $3 --n 4 --s .5 --w $W --info 0; $PY js/sheet.py $V/bild 6 330;;

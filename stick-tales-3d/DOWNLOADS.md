@@ -1,6 +1,6 @@
 # Programme und Downloads
 
-Stand: 24.12.2026. `setup.sh` lädt alles unter «Automatisch» in genau diesen Versionen. Nichts davon braucht ein Konto, ein Passwort oder einen Schlüssel.
+Stand: 24.12.2026. Nichts davon braucht ein Konto, ein Passwort oder einen Schlüssel.
 
 ## Muss vorher da sein
 | Programm | Getestet mit | Adresse |
@@ -24,18 +24,30 @@ Findet `st3d.sh` das Paket dann nicht, vorher setzen:
 export NODE_PATH=$(npm root -g)
 ```
 
-## Automatisch durch `setup.sh`
+## Im Ordner `offline` (kein npm, kein PyPI nötig)
+Für Linux x86_64 und Python 3.13. Unveränderte Originaldateien, `setup.sh` prüft sie mit `offline/SHA256SUMS`. Zusammen 113 MB, Lizenztexte in `offline/lizenzen`.
+
+| Was | Version | Ursprung | Grösse | Lizenz |
+|---|---|---|---|---|
+| three.js (nur die 4 benutzten Dateien) | 0.188.0 | https://registry.npmjs.org/three | 2.2 MB | MIT |
+| topojson-client | 3.1.0 | https://registry.npmjs.org/topojson-client | klein | ISC |
+| world-atlas (nur `land-110m.json`) | 2.0.2 | https://registry.npmjs.org/world-atlas | 55 KB | ISC |
+| esbuild für Linux x64 | 0.28.2 | https://registry.npmjs.org/esbuild | 11.4 MB | MIT |
+| numpy | 2.5.5 | https://pypi.org/project/numpy/ | 15.7 MB | BSD |
+| scipy | 1.18.1 | https://pypi.org/project/scipy/ | 35.3 MB | BSD |
+| onnxruntime | 1.32.0 | https://pypi.org/project/onnxruntime/ | 27.8 MB | MIT |
+| pillow | 13.0.0 | https://pypi.org/project/pillow/ | 7.1 MB | MIT-CMU |
+| sherpa-onnx | 2.0.4 | https://pypi.org/project/sherpa-onnx/ | 5.2 MB | Apache-2.0 |
+| sherpa-onnx-core (Abhängigkeit) | 2.0.4 | https://pypi.org/project/sherpa-onnx-core/ | 11.8 MB | Apache-2.0 |
+| protobuf (Abhängigkeit) | 7.37.1 | https://pypi.org/project/protobuf/ | 0.4 MB | BSD |
+| flatbuffers (Abhängigkeit) | 26.12.11 | https://pypi.org/project/flatbuffers/ | klein | Apache-2.0 |
+| packaging (Abhängigkeit) | 26.4 | https://pypi.org/project/packaging/ | 0.1 MB | Apache-2.0 / BSD |
+
+Passt `offline` nicht zum Rechner, nimmt `setup.sh` dieselben Versionen von npm und PyPI.
+
+## Lädt `setup.sh` von GitHub
 | Was | Version oder Stand | Adresse | Grösse | Lizenz |
 |---|---|---|---|---|
-| three.js | 0.188.0 | https://registry.npmjs.org/three | npm zusammen 41 MB | MIT |
-| esbuild | 0.28.2 | https://registry.npmjs.org/esbuild | | MIT |
-| topojson-client | 3.1.0 | https://registry.npmjs.org/topojson-client | | ISC |
-| world-atlas (Kontinente) | 2.0.2 | https://registry.npmjs.org/world-atlas | | ISC |
-| numpy | 2.5.5 | https://pypi.org/project/numpy/ | Python zusammen 338 MB | BSD |
-| scipy | 1.18.1 | https://pypi.org/project/scipy/ | | BSD |
-| onnxruntime | 1.32.0 | https://pypi.org/project/onnxruntime/ | | MIT |
-| pillow | 13.0.0 | https://pypi.org/project/pillow/ | | MIT-CMU |
-| sherpa-onnx | 2.0.4 | https://pypi.org/project/sherpa-onnx/ | | Apache-2.0 |
 | Kokoro-Stimmmodell | v1.0, SHA-256 `7d5df8ec…36a6c5` | https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx | 326 MB | Apache-2.0 |
 | Kokoro-Stimmen | v1.0, SHA-256 `bca610b8…1fbf7d` | https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin | 28 MB | Apache-2.0 |
 | kokoro-onnx (Lautliste) | Commit `41d70e0` | https://github.com/thewh1teagle/kokoro-onnx | 1 MB | MIT |
@@ -51,10 +63,12 @@ Nur mit `ZUSATZSTIMMEN=1` (Nebenfiguren, für v1 und v2 nicht nötig): `kitten-m
 Schrift Poppins 700 und 800 (OFL, `engine/LICENSE-Poppins-OFL.txt`), Teile des Ton-Werkzeugs (MIT, `kit/LICENSE-MIT-mromidev.txt`).
 
 ## Netzwerk
-Erreichbar sein müssen: `github.com`, `release-assets.githubusercontent.com`, `objects.githubusercontent.com`, `registry.npmjs.org`, `pypi.org`, `files.pythonhosted.org`. Nur ohne vorhandenen Browser zusätzlich `cdn.playwright.dev`.
+Erreichbar sein müssen nur `github.com` und `release-assets.githubusercontent.com`. `registry.npmjs.org`, `pypi.org` und `files.pythonhosted.org` dürfen gesperrt sein, solange `offline` zum Rechner passt. Ohne vorhandenen Browser zusätzlich `cdn.playwright.dev`.
+
+Getestet am 24.12.2026 mit gesperrtem npm und PyPI: Setup endet mit `BEREIT`, die 6 Vergleichsbilder stimmen praktisch pixelgenau, Stimme und Ton laufen.
 
 ## Dateien über 50 MB
-Im Repo: **keine**. Nach dem Setup im Arbeitsordner, alle automatisch geladen und nicht ins Repo gehörend:
+Im Repo: **keine** (grösste Datei: scipy, 35.3 MB). Nach dem Setup im Arbeitsordner, alle automatisch geladen und nicht ins Repo gehörend:
 
 | Datei | Grösse |
 |---|---|
@@ -69,7 +83,7 @@ Gemessen auf einem Rechner mit 4 Prozessorkernen, ohne Grafikkarte, in 1080x1920
 
 | Schritt | Zeit |
 |---|---|
-| Setup mit allen Downloads | 1 Min. 38 s |
+| Setup, frisch, mit gesperrtem npm und PyPI | 1 Min. 39 s |
 | Bilder von v1 (604 Bilder, 20 s Video) | 17 Min. |
 | Bilder von v2 (558 Bilder, 19 s Video) | 21 Min. (es liefen andere Arbeiten nebenher) |
 | Volltest aus frischer Kopie: Bilder von v2 | 11 Min. 52 s |
