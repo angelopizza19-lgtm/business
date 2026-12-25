@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>Kanal-Agent einrichten</title>
+<meta name="claude:search" content="Anleitung mit Kopierknöpfen, um den Kanal-Agenten als eigene App im eigenen Google-Konto einzurichten, ohne vidIQ. Acht Schritte zum Abhaken, von Google Apps Script bis zum Datenumzug, mit Hilfe bei Fehlermeldungen. Türkises Kopfband mit gezeichnetem Strichmännchen, das einen Stecker zu YouTube einsteckt.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1b1a);--ink:light-dark(#0a2b2a,#e8f4f2);--soft:light-dark(#4a6362,#a3bab7);--tint:light-dark(#e9f6f3,#152624);--line:light-dark(#c9dedb,#2b423f);--sea:light-dark(#00665f,#07403c);--teal:light-dark(#00776d,#1fa99e);--on:light-dark(#ffffff,#04211e);--hot:#ee6a1f;--head:Fredoka,"Trebuchet MS",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.12;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:26px}h3{font-size:20px}
+p{margin:0 0 12px;max-width:66ch}a{color:inherit}
+.band{padding:clamp(26px,4vw,52px) max(16px,calc((100% - 1080px)/2))}
+.top{background:var(--sea);color:#fff;display:grid;gap:20px 40px;align-items:center}
+.top p{color:#d5efec;margin:0}.top svg{width:100%;height:auto;max-height:300px}
+@media(min-width:780px){.top{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+ol{list-style:none;margin:0;padding:0}
+li.s{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;padding:22px 0;border-bottom:1px solid var(--line)}
+li.s>input{width:30px;height:30px;margin:0;accent-color:var(--teal)}
+li.s:has(>input:checked) h3{color:var(--soft);text-decoration:line-through}
+li.s:has(>input:checked)>div>:not(h3){display:none}
+ul{margin:0 0 12px;padding-left:20px}ul li{margin:4px 0;max-width:66ch}
+button,.go{display:inline-flex;align-items:center;min-height:46px;border:0;border-radius:10px;background:var(--teal);color:var(--on);font:600 16px Inter,system-ui,sans-serif;padding:10px 18px;margin:0 8px 10px 0;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.55}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button.done{background:var(--hot);color:#2a0f00}
+textarea{display:block;width:100%;height:120px;font:13px/1.4 ui-monospace,monospace;color:inherit;background:var(--tint);border:1.5px solid var(--line);border-radius:10px;padding:10px;margin-bottom:12px}
+.warn{background:var(--tint);border-radius:12px;padding:14px 16px}
+.tint{background:var(--tint)}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;padding:14px 0}
+.two{display:grid;gap:26px 44px}@media(min-width:780px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#stand{font-weight:600;color:#fff}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div>
+    <h1>Kanal-Agent einrichten</h1>
+    <p>Danach läuft die App in deinem eigenen Google-Konto und holt die Zahlen direkt bei YouTube. Ohne vidIQ und ohne Abo. Du brauchst einen Computer, am Handy geht das Einfügen nicht gut.</p>
+    <p id="stand" style="margin-top:14px" role="status">Schritt 1 von 8</p>
+  </div>
+  <svg viewBox="0 0 520 260" role="img" aria-label="Ein Strichmännchen steckt den Stecker von YouTube in seinen eigenen Computer">
+    <rect y="214" width="520" height="46" fill="#0a7d74"/>
+    <rect x="22" y="70" width="128" height="88" rx="22" fill="#e5322d"/><path d="M22 128h128v8a22 22 0 0 1-22 22H44a22 22 0 0 1-22-22z" fill="#c22420"/><path d="M72 92v44l38-22z" fill="#fff"/><text x="86" y="186" text-anchor="middle" fill="#d5efec" font-size="17" font-family="Inter,sans-serif">YouTube</text>
+    <path d="M150 114c40 0 28 78 66 66l22-10" fill="none" stroke="#0a2b2a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M274 152l24 8" stroke="#0a2b2a" stroke-width="7" stroke-linecap="round"/><g transform="rotate(18 312 164)"><rect x="296" y="153" width="28" height="22" rx="5" fill="#ff9a56" stroke="#0a2b2a" stroke-width="3"/><path d="M324 159h11M324 169h11" stroke="#ffe9d2" stroke-width="4"/></g>
+    <g fill="none" stroke="#0a2b2a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M250 126v52M250 178l-18 38M250 178l20 38M250 142l28 12M250 142l-14 30"/></g>
+    <circle cx="250" cy="94" r="34" fill="#ffe9d2" stroke="#0a2b2a" stroke-width="5"/><path d="M215 88a35 35 0 0 1 70 0z" fill="#19b5a5" stroke="#0a2b2a" stroke-width="5" stroke-linejoin="round"/><circle cx="250" cy="50" r="9" fill="#ee6a1f" stroke="#0a2b2a" stroke-width="4"/><circle cx="246" cy="101" r="4" fill="#0a2b2a"/><circle cx="268" cy="101" r="4" fill="#0a2b2a"/><path d="M250 113q9 7 17 0" fill="none" stroke="#0a2b2a" stroke-width="4" stroke-linecap="round"/>
+    <rect x="352" y="84" width="150" height="104" rx="12" fill="#0a2b2a"/><rect x="362" y="94" width="130" height="84" rx="5" fill="#e9f6f3"/><path d="M376 164v-22M396 164v-34M416 164v-16M436 164v-46M456 164v-28M476 164v-40" stroke="#009488" stroke-width="11"/><path d="M436 164v-46" stroke="#ee6a1f" stroke-width="11"/><path d="M412 188h30l6 26h-42z" fill="#123f3c"/><rect x="342" y="160" width="14" height="24" rx="4" fill="#ffe9d2" stroke="#0a2b2a" stroke-width="3"/><text x="427" y="243" text-anchor="middle" fill="#d5efec" font-size="17" font-family="Inter,sans-serif">Dein Google-Konto</text>
+  </svg>
+</header>
+
+<main class="band">
+<ol id="liste">
+<li class="s"><input type="checkbox" id="s1" aria-label="Schritt 1 erledigt"><div><h3>1. Neues Projekt anlegen</h3>
+<p>Melde dich mit dem Google-Konto an, dem dein YouTube-Kanal gehört. Klick dann auf «Neues Projekt» und benenne es oben links in «Kanal-Agent» um.</p>
+<a class="go" href="https://script.google.com/home" target="_blank" rel="noopener">Google Apps Script öffnen</a></div></li>
+<li class="s"><input type="checkbox" id="s2" aria-label="Schritt 2 erledigt"><div><h3>2. Programm einfügen</h3>
+<p>Offen ist die Datei «Code.gs». Lösche alles darin, füge den kopierten Text ein und speichere mit Ctrl + S (Mac: Cmd + S).</p>
+<button data-datei="code.txt" id="k1" disabled>Programm kopieren</button></div></li>
+<li class="s"><input type="checkbox" id="s3" aria-label="Schritt 3 erledigt"><div><h3>3. Oberfläche einfügen</h3>
+<p>Klick links neben «Dateien» auf das Plus, dann auf «HTML». Nenne die Datei genau <b>Index</b> (grosses I, ohne Endung). Lösche alles darin, füge ein, speichere.</p>
+<button data-datei="app.txt" id="k2" disabled>Oberfläche kopieren</button></div></li>
+<li class="s"><input type="checkbox" id="s4" aria-label="Schritt 4 erledigt"><div><h3>4. Rechte einfügen</h3>
+<p>Klick links auf das Zahnrad (Projekteinstellungen) und setze das Häkchen bei «Manifestdatei appsscript.json im Editor anzeigen». Geh zurück zum Editor, öffne «appsscript.json», lösche alles, füge ein, speichere.</p>
+<p>Die App bekommt nur Leserechte. Sie kann auf YouTube nichts hochladen, ändern oder löschen.</p>
+<button data-datei="rechte.txt" id="k3" disabled>Rechte kopieren</button></div></li>
+<li class="s"><input type="checkbox" id="s5" aria-label="Schritt 5 erledigt"><div><h3>5. Einmal starten und Zugriff erlauben</h3>
+<p>Öffne «Code.gs», wähle oben in der Auswahl <b>einrichten</b> und klick auf «Ausführen». Dann öffnet sich ein Google-Fenster:</p>
+<ul><li>Konto wählen. Fragt Google nach dem Kanal, nimm den Kanal, den du auswerten willst.</li><li>Bei «Google hat diese App nicht überprüft» auf «Erweitert» und dann auf «Zu Kanal-Agent». Die Warnung kommt, weil es dein eigenes Programm ist. Klick das nur bei diesem Projekt weg.</li><li><b>Alle Häkchen</b> setzen und bestätigen.</li></ul>
+<p class="warn">Nach 1 bis 3 Minuten steht unten im Protokoll «GESCHAFFT. Voller Zugriff auf den Kanal …». Steht dort «Private Zahlen fehlen», öffne unten die Hilfe zum falschen Kanal.</p></div></li>
+<li class="s"><input type="checkbox" id="s6" aria-label="Schritt 6 erledigt"><div><h3>6. App einschalten</h3>
+<p>Klick oben rechts auf «Bereitstellen», «Neue Bereitstellung», dann beim Zahnrad auf «Web-App». Einstellungen:</p>
+<ul><li>Ausführen als: <b>Ich</b></li><li>Zugriff: <b>Nur ich</b></li></ul>
+<p>Klick auf «Bereitstellen» und öffne den Link, der auf «/exec» endet. Das ist deine App. Speichere ihn als Lesezeichen, am Handy über «Zum Startbildschirm hinzufügen».</p></div></li>
+<li class="s"><input type="checkbox" id="s7" aria-label="Schritt 7 erledigt"><div><h3>7. Daten mitnehmen</h3>
+<p>Öffne die bisherige App in Claude. Unter «Agent», «Daten sichern und mitnehmen» klickst du auf «Alle Daten kopieren». In der neuen App fügst du den Text an der gleichen Stelle ein und klickst auf «Einspielen». Danach unter «Agent» auf «Jetzt alles aktualisieren».</p>
+<a class="go" href="#app" target="_blank" rel="noopener">Bisherige App öffnen</a></div></li>
+<li class="s"><input type="checkbox" id="s8" aria-label="Schritt 8 erledigt"><div><h3>8. Am nächsten Morgen prüfen</h3>
+<p>Der Agent läuft jeden Morgen zwischen etwa 6:25 und 6:55 Uhr. Unter «Agent» muss bei «Letzter Lauf» der neue Tag stehen. Erst dann schaltest du die alte geplante Aufgabe in Claude aus.</p></div></li>
+</ol>
+<textarea id="hand" readonly hidden aria-label="Text zum Kopieren von Hand"></textarea>
+</main>
+
+<section class="band tint"><div class="two">
+<div><h2>Wenn etwas klemmt</h2>
+<details><summary>Falscher Kanal oder «Private Zahlen fehlen»</summary><p>Wähle oben in der Auswahl «neuVerbinden» und klick auf «Ausführen». Starte danach «einrichten» nochmals und wähle im Google-Fenster den richtigen Kanal. Bietet Google den Kanal nicht an, schick Claude einen Screenshot vom Fenster. Bis dahin läuft die App mit allen öffentlichen Zahlen.</p></details>
+<details><summary>«YouTube is not defined» oder «API has not been used»</summary><p>Klick links neben «Dienste» auf das Plus und füge «YouTube Data API v3» und «YouTube Analytics API» hinzu. Danach «einrichten» nochmals ausführen.</p></details>
+<details><summary>Die App zeigt «Datei kann nicht geöffnet werden»</summary><p>Das kommt oft, wenn im Browser mehrere Google-Konten angemeldet sind. Öffne den Link in einem Fenster, in dem nur das Konto deines Kanals angemeldet ist.</p></details>
+<details><summary>Neue Version einspielen</summary><p>Die Texte aus Schritt 2 und 3 neu einfügen, dann «Bereitstellen», «Bereitstellungen verwalten», Stift, Version «Neue Version», «Bereitstellen». Link und Daten bleiben gleich.</p></details></div>
+<div><h2>Was es kostet</h2>
+<p>Der Server, die YouTube-Zahlen und die Suche sind gratis. Google begrenzt sie pro Tag, ein Kanal braucht nur einen kleinen Teil davon.</p>
+<p>Chat, neue Ideen und ausführliche Texte schreibt Claude. In dieser App geht das nur mit einem eigenen Claude-Schlüssel, der pro Anfrage kostet. Du kannst ihn später unter «Agent» eintragen und ein Monatslimit setzen. Ohne Schlüssel rechnet die App alles selbst und schreibt eine einfache Analyse.</p>
+<p>Gib den Schlüssel nur dort ein, nie in einem Chat.</p></div>
+</div></section>
+<script>
+{
+  const $ = (i) => document.getElementById(i), boxen = [...document.querySelectorAll('#liste input')], texte = {};
+  const merke = (o) => { try { if (o) localStorage.setItem('kanal-agent-schritte', JSON.stringify(o)); return JSON.parse(localStorage.getItem('kanal-agent-schritte') || '[]'); } catch { return []; } };
+  const stand = () => { const i = boxen.findIndex((b) => !b.checked); $('stand').textContent = i < 0 ? 'Fertig. Deine App läuft.' : `Schritt ${i + 1} von ${boxen.length}`; };
+  const alt = merke(); boxen.forEach((b, i) => { b.checked = !!alt[i]; b.addEventListener('change', () => { merke(boxen.map((x) => x.checked)); stand(); }); }); stand();
+  for (const k of document.querySelectorAll('[data-datei]')) {
+    const name = k.textContent;
+    fetch(k.dataset.datei).then((r) => { if (!r.ok) throw 0; return r.text(); }).then((t) => { texte[k.id] = t; k.disabled = false; }, () => { k.textContent = 'Nicht geladen, bitte Seite neu laden'; });
+    k.addEventListener('click', async () => {
+      const h = $('hand');
+      try { await navigator.clipboard.writeText(texte[k.id]); h.hidden = true; k.textContent = 'Kopiert, jetzt einfügen'; k.classList.add('done'); setTimeout(() => { k.textContent = name; k.classList.remove('done'); }, 6000); }
+      catch { k.after(h); h.value = texte[k.id]; h.hidden = false; h.focus(); h.select(); k.textContent = 'Text markiert: Ctrl + C drücken'; }
+    });
+  }
+}
+</script>
+</body>
+</html>

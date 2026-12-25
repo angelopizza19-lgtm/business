@@ -11,8 +11,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const E = createRequire(import.meta.url)('../app/engine.js');
-const DAY = 864e5, MAX_RADAR = 45, KEEP_DAYS = 90;
-const SLOTS = [0, 1, 2, 3, 7, 14, 30]; // Aufrufe im gleichen Alter festhalten, nur so sind junge Videos vergleichbar
+const DAY = 864e5, KEEP_DAYS = 90;
 
 /* ---------- Lesen ---------- */
 // Dateien aus db_list (as_file): eine Zeile pro Dokument.
@@ -73,19 +72,7 @@ export async function resolveHandle(handle, opt) {
   return m[1];
 }
 
-/* ---------- Radar ---------- */
-export function radarOf(feed, source, old = {}, now = Date.now()) {
-  const ripe = feed.videos.filter((v) => v.views !== null && now - Date.parse(v.publishedAt) >= 2 * DAY), med = ripe.length >= 5 ? E.median(ripe.map((v) => v.views)) : null;
-  const items = feed.videos.filter((v) => v.views !== null).map((v) => {
-    const s = E.radarScore({ views: v.views, channelMedian: med, publishedAt: v.publishedAt }, now), was = old[v.id] && old[v.id].data;
-    // Tempo seit der letzten Messung, sonst Schnitt seit Veröffentlichung.
-    const gap = was && was.seenAt ? (now - Date.parse(was.seenAt)) / 36e5 : 0, vph = gap >= 6 && was.views <= v.views ? (v.views - was.views) / gap : s.vph;
-    return { id: v.id, data: { title: v.title, channel: v.channel || feed.name, channelId: source, views: v.views, likes: v.likes, times: s.times === null ? null : +s.times.toFixed(2), vph: Math.round(vph), publishedAt: v.publishedAt, source: 'agent', seenAt: new Date(now).toISOString(), why: (was && was.why) || null } };
-  });
-  return { median: med, items };
-}
-// Nur Auffälliges behalten: weit über oder weit unter dem Schnitt des Kanals.
-export const remarkable = (i, now = Date.now()) => i.data.times !== null && (i.data.times >= 1.5 || (i.data.times <= 0.5 && now - Date.parse(i.data.publishedAt) >= 3 * DAY));
+export const { radarOf, remarkable } = E;
 
 /* ---------- Tageslauf ---------- */
 export async function run({ db, args = {}, files = {}, now = Date.now(), opt = {} }) {
@@ -106,8 +93,7 @@ export async function run({ db, args = {}, files = {}, now = Date.now(), opt = {
   const own = meta.channelId;
   if (own) try {
     const f = parseFeed(await get(`${FEED}channel_id=${own}`, opt));
-    for (const v of f.videos) { if (v.views !== null) { const d = Math.floor((now - Date.parse(v.publishedAt)) / DAY), was = pub[v.id] || {}, n = Math.max(v.views, was.views || 0); // YouTube liefert je nach Server leicht ältere Stände
-      pub[v.id] = { views: n, likes: Math.max(v.likes || 0, was.likes || 0), days: { ...(was.days || {}), ...(SLOTS.includes(d) ? { [d]: n } : {}) } }; } const o = library[v.id] || {}; library[v.id] = { ...o, title: v.title, publishedAt: v.publishedAt }; }
+    for (const v of f.videos) { E.addPublic(pub, v, now); const o = library[v.id] || {}; library[v.id] = { ...o, title: v.title, publishedAt: v.publishedAt }; }
     log.push(`Öffentliche Zahlen für ${f.videos.length} eigene Videos gelesen.`);
     const none = Object.keys({ ...(analytics.rows || {}), ...pub }).filter((id) => !(library[id] || {}).title).slice(0, 60);
     for (const id of none) try { const j = JSON.parse(await get(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent('https://www.youtube.com/watch?v=' + id)}`, { ...opt, tries: 1 })); if (j.title) { library[id] = { ...(library[id] || {}), title: j.title }; titles++; } } catch { /* privat oder gelöscht */ }
@@ -129,10 +115,8 @@ export async function run({ db, args = {}, files = {}, now = Date.now(), opt = {
     seen[id] = s;
   }
   if (files.viral) for (const x of E.normRadar(files.viral)) { const { id, ...d } = x; fresh.push({ id, data: { ...d, source: 'vidIQ', seenAt: at, why: ((old[id] || {}).data || {}).why || null } }); }
-  const pick = fresh.filter((i) => i.data.source === 'vidIQ' || remarkable(i, now) || old[i.id]).sort((a, b) => (b.data.times || 0) - (a.data.times || 0));
-  const chosen = pick.length > MAX_RADAR ? [...pick.slice(0, MAX_RADAR - 10), ...pick.slice(-10)] : pick;
-  const age0 = (r) => now - Date.parse(r.seenAt || r.publishedAt), kept = Object.entries((((db.kanal.radar || {}).data || {}).items) || {}).filter(([, r]) => age0(r) < KEEP_DAYS * DAY);
-  const items = Object.fromEntries([...chosen.map((c) => [c.id, c.data]), ...kept.filter(([id]) => !chosen.some((c) => c.id === id)).sort((a, b) => age0(a[1]) - age0(b[1])).slice(0, 150 - chosen.length)]);
+  const age0 = (r) => now - Date.parse(r.seenAt || r.publishedAt);
+  const { chosen, items } = E.pickRadar(fresh, ((db.kanal.radar || {}).data || {}).items || {}, { old, now, days: KEEP_DAYS });
   if (Object.keys(seen).length) put('kanal/quellen', { asOf: at, items: seen });
   if (chosen.length) put('kanal/radar', { asOf: at, items });
   const remove = Object.entries(db.radar).filter(([, r]) => age0(r.data) > KEEP_DAYS * DAY).map(([id, r]) => ({ op: 'delete', path: 'radar/' + id, ifVersion: r.version }));

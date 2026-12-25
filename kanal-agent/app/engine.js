@@ -153,7 +153,7 @@
   }
 
   // Bibliothek (Titel, Datum), private Zahlen und öffentliche Zahlen -> eine Liste
-  function buildVideos({ library = {}, analytics = {}, pub = {} } = {}, now = Date.now()) {
+  function buildVideos({ library = {}, analytics = {}, pub = {}, curves = {} } = {}, now = Date.now()) {
     const ids = new Set([...Object.keys(library), ...Object.keys(analytics), ...Object.keys(pub)]);
     const list = [...ids].map((id) => {
       const l = library[id] || {}, a = analytics[id] || {}, q = pub[id] || {};
@@ -167,6 +167,8 @@
       v.stale = v.measured !== null && v.publicViews !== null && v.publicViews > v.measured * 1.4;
       v.length = num(l.durationS) || (v.avd && v.avp ? Math.round(v.avd / (v.avp / 100)) : null);
       v.theme = l.theme || seriesOf(v.title);
+      v.hidden = !!v.privacy && v.privacy !== 'public';
+      v.hold3 = num((curves[id] || {}).s3); v.curve = curves[id] || null;
       const t = v.publishedAt ? Date.parse(v.publishedAt) : NaN;
       v.ageDays = Number.isFinite(t) ? (now - t) / 864e5 : null;
       v.subsPer1k = v.subs !== null && v.measured ? (v.subs / v.measured) * 1000 : null;
@@ -175,7 +177,7 @@
     });
     const typical = median(list.filter((v) => v.views > 100).map((v) => v.views)) || 0;
     // Unfertig = jünger als 3 Tage, private Zahlen überholt oder (Datum unbekannt) weit unter dem Üblichen.
-    for (const v of list) v.young = v.stale || (v.ageDays !== null ? v.ageDays < 3 : !(v.views >= typical * 0.4));
+    for (const v of list) v.young = v.hidden || v.stale || (v.ageDays !== null ? v.ageDays < 3 : !(v.views >= typical * 0.4));
     return rate(list);
   }
 
@@ -228,6 +230,7 @@
     likesPer1k: { name: 'Likes pro 1000 Aufrufe', unit: '', digits: 1 },
     subs: { name: 'Neue Abos', unit: '', digits: 0 },
     length: { name: 'Länge', unit: ' s', digits: 0 },
+    hold3: { name: 'Nach 3 Sekunden noch dabei', unit: ' %', digits: 0 },
     times: { name: 'Mal so viel wie der Kanalschnitt', unit: '×', digits: 1 },
   };
   function groups(videos, feature, metric = 'engaged') {
@@ -289,6 +292,14 @@
         guess: 'Wer bleibt, bleibt gern. Verloren geht das Video vorher, beim Wegwischen in der ersten Sekunde.',
         action: 'In YouTube Studio bei den letzten 10 Shorts «Angesehen vs. weggewischt» vergleichen. Das ist die Zahl, die dir fehlt.' });
     }
+    const hook = relation(v.map((x) => x.hold3), v.map((x) => x.views));
+    if (hook.r !== null) {
+      const m3 = median(v.map((x) => x.hold3)), t = trust(hook.n, hook.p), strong = hook.r > 0 && hook.p < 0.1;
+      out.push({ id: 'hook', level: strong ? 'key' : 'info', title: strong ? 'Die ersten 3 Sekunden entscheiden bei dir mit' : 'Die ersten 3 Sekunden erklären deine Aufrufe nicht',
+        fact: `Im mittleren Video sind nach 3 Sekunden noch ${fmt(m3)} % dabei. Zusammenhang mit den Aufrufen: ${hook.r.toFixed(2)} bei ${hook.n} Videos (${t.label}).`,
+        guess: strong ? 'Ein stärkerer Anfang bringt mehr Leute über die Schwelle, ab der YouTube weiter ausspielt.' : 'Der Unterschied liegt eher am Thema oder am ersten Bild, also bevor jemand zu schauen beginnt.',
+        action: strong ? `Beim nächsten Video den ersten Satz so kürzen, dass nach 3 Sekunden mehr als ${fmt(m3)} % bleiben.` : 'Am Thema und am ersten Bild arbeiten, nicht am Schnitt der ersten Sekunden.' });
+    }
     const len = relation(v.map((x) => x.length), v.map((x) => x.engaged));
     if (len.r !== null && len.p < 0.05 && Math.abs(len.r) >= 0.25) {
       const g = groups(v, 'length', 'engaged').filter((x) => x.n >= 5).sort((a, b) => b.value - a.value);
@@ -329,6 +340,51 @@
       vph: num(pick(o, ['vph', 'viewsPerHour', 'recentVph'])),
       publishedAt: pick(o, ['publishedAt', 'videoPublishedAt', 'video.publishedAt']),
     })).filter((x) => /^[\w-]{11}$/.test(x.id) && x.title);
+  }
+
+  const DAY = 864e5;
+  // Videos eines fremden Kanals gegen dessen eigenen Schnitt. feed = {name, videos: [{id, title, publishedAt, views, likes, channel}]}
+  function radarOf(feed, source, old = {}, now = Date.now(), from = 'agent') {
+    const ripe = feed.videos.filter((v) => v.views !== null && now - Date.parse(v.publishedAt) >= 2 * DAY), med = ripe.length >= 5 ? median(ripe.map((v) => v.views)) : null;
+    const items = feed.videos.filter((v) => v.views !== null).map((v) => {
+      const s = radarScore({ views: v.views, channelMedian: med, publishedAt: v.publishedAt }, now), was = old[v.id] && old[v.id].data;
+      // Tempo seit der letzten Messung, sonst Schnitt seit Veröffentlichung.
+      const gap = was && was.seenAt ? (now - Date.parse(was.seenAt)) / 36e5 : 0, vph = gap >= 6 && was.views <= v.views ? (v.views - was.views) / gap : s.vph;
+      return { id: v.id, data: { title: v.title, channel: v.channel || feed.name, channelId: source, views: v.views, likes: v.likes, times: s.times === null ? null : +s.times.toFixed(2), vph: Math.round(vph), publishedAt: v.publishedAt, source: from, seenAt: new Date(now).toISOString(), why: (was && was.why) || null } };
+    });
+    return { median: med, items };
+  }
+  // Nur Auffälliges behalten: weit über oder weit unter dem Schnitt des Kanals.
+  const remarkable = (i, now = Date.now()) => i.data.times !== null && (i.data.times >= 1.5 || (i.data.times <= 0.5 && now - Date.parse(i.data.publishedAt) >= 3 * DAY));
+  const radarAge = (r, now) => now - Date.parse(r.seenAt || r.publishedAt);
+  // Neue Treffer und bisherige Einträge zu einer begrenzten Liste zusammenführen.
+  function pickRadar(fresh, kept, { old = {}, now = Date.now(), max = 45, days = 90 } = {}) {
+    const pick = fresh.filter((i) => i.data.source !== 'agent' || remarkable(i, now) || old[i.id]).sort((a, b) => (b.data.times || 0) - (a.data.times || 0));
+    const chosen = pick.length > max ? [...pick.slice(0, max - 10), ...pick.slice(-10)] : pick, ids = new Set(chosen.map((c) => c.id));
+    const rest = Object.entries(kept).filter(([id, r]) => !ids.has(id) && radarAge(r, now) < days * DAY).sort((a, b) => radarAge(a[1], now) - radarAge(b[1], now)).slice(0, Math.max(0, 150 - chosen.length));
+    return { chosen, items: Object.fromEntries([...chosen.map((c) => [c.id, c.data]), ...rest]) };
+  }
+  // Aufrufe im gleichen Alter festhalten, nur so sind junge Videos vergleichbar. Zahlen fallen nie, weil YouTube je nach Server leicht ältere Stände liefert.
+  const SLOTS = [0, 1, 2, 3, 7, 14, 30];
+  function addPublic(pub, v, now = Date.now()) {
+    if (v.views === null || v.views === undefined) return pub;
+    const d = Math.floor((now - Date.parse(v.publishedAt)) / DAY), was = pub[v.id] || {}, n = Math.max(v.views, was.views || 0);
+    pub[v.id] = { views: n, likes: Math.max(v.likes || 0, was.likes || 0), days: { ...(was.days || {}), ...(SLOTS.includes(d) ? { [d]: n } : {}) } };
+    return pub;
+  }
+
+  /* ---------- Ausstiegskurve ---------- */
+  // points = [[Anteil des Videos 0..1, Anteil der Zuschauer], ...] -> wo gehen die Leute?
+  function retention(points, length) {
+    const p = (points || []).map((x) => [num(x[0]), num(x[1])]).filter((x) => x[0] !== null && x[1] !== null).sort((a, b) => a[0] - b[0]);
+    if (p.length < 20 || !length || !p[0][1]) return null;
+    const first = p[0][1], at = (s) => p.reduce((b, x) => (Math.abs(x[0] * length - s) < Math.abs(b[0] * length - s) ? x : b))[1], pct = (x) => Math.round((x / first) * 100);
+    const step = Math.max(1, Math.round(p.length * 0.06)), from = p.findIndex((x) => x[0] * length >= Math.min(3, length * 0.15));
+    let worst = null;
+    for (let i = Math.max(0, from); i + step < p.length; i++) { const d = p[i][1] - p[i + step][1]; if (!worst || d > worst.d) worst = { d, i }; }
+    const r = { s3: pct(at(3)), end: pct(p[p.length - 1][1]), from: worst ? +(p[worst.i][0] * length).toFixed(1) : null, to: worst ? +(p[worst.i + step][0] * length).toFixed(1) : null, drop: worst ? Math.round((worst.d / first) * 100) : null };
+    r.text = `Nach 3 Sekunden sind noch ${r.s3} % dabei, am Schluss ${r.end} %.${r.drop > 2 ? ` Danach verlierst du am meisten zwischen Sekunde ${Math.round(r.from)} und ${Math.max(Math.round(r.from) + 1, Math.round(r.to))} (${r.drop} von 100 Zuschauern).` : ' Danach gibt es keinen auffälligen Ausstieg.'}`;
+    return r;
   }
 
   /* ---------- Weg zum Geld (YouTube-Partnerprogramm) ---------- */
@@ -380,6 +436,9 @@
   }
 
   /* ---------- Verlauf ---------- */
+  // Noch nicht öffentliche Videos mit Termin in der Zukunft.
+  const planned = (videos) => videos.filter((x) => x.hidden && x.ageDays !== null && x.ageDays < 0).sort((a, b) => (a.publishedAt < b.publishedAt ? -1 : 1));
+
   function growth(days) {
     const d = days.filter((x) => x.date && num(x.views) !== null).sort((a, b) => (a.date < b.date ? -1 : 1));
     return d.slice(1).map((x, i) => {
@@ -393,10 +452,28 @@
     return old && total !== null ? total - old.views : null;
   }
 
+  /* ---------- Tagesanalyse ohne KI: nur, was die Zahlen hergeben ---------- */
+  function autoReport({ videos = [], radar = [], gained = [] } = {}) {
+    const d = diagnose(videos), done = videos.filter((x) => x.score !== null).sort((a, b) => b.score - a.score), name = (x) => `«${x.title || x.id}»`;
+    const row = (x) => `- ${name(x)}: ${fmt(x.engaged)} echte Aufrufe, ${fmt(x.avp)} % angesehen, ${x.score} von 100 Punkten`;
+    const best = ['theme', 'length'].flatMap((f) => groups(videos, f, 'engaged').filter((g) => g.trust.id === 'solid' || g.trust.id === 'hint').map((g) => ({ ...g, f })));
+    const group = (g) => `- ${FEATURES[g.f].name} «${g.name}»: ${fmt(g.value)} echte Aufrufe im Median, sonst ${fmt(g.rest)} (${g.trust.label})`;
+    const up = best.filter((g) => g.diff > 0).sort((a, b) => b.diff - a.diff)[0], down = best.filter((g) => g.diff < 0).sort((a, b) => a.diff - b.diff)[0];
+    const more = [...gained].filter((g) => g.plus > 0).sort((a, b) => b.plus - a.plus), star = [...radar].filter((r) => r.times >= 3).sort((a, b) => b.times - a.times)[0];
+    const acts = [...d.filter((x) => x.level === 'key'), ...d.filter((x) => x.level !== 'key')].map((x) => x.action).filter(Boolean).slice(0, 2);
+    if (star) acts.push(`Die Mechanik von «${star.title}» (${star.channel}, ${fmt(star.times, star.times < 10 ? 1 : 0)}-mal Kanalschnitt) auf eine eigene Geschichte übertragen, nicht kopieren.`);
+    const L = [`## Das Wichtigste\n${d[0].title}. ${d[0].fact}`];
+    if (more.length) L.push(`## Seit der letzten Messung\n${fmt(sum(more.map((g) => g.plus)))} neue Aufrufe. Am meisten: ${more.slice(0, 3).map((g) => `«${g.title || g.id}» +${fmt(g.plus)}`).join(', ')}.`);
+    if (done.length) L.push(`## Läuft gut\n${[...done.slice(0, 2).map(row), up ? group(up) : null].filter(Boolean).join('\n')}`, `## Läuft schlecht\n${[...done.slice(-2).reverse().map(row), down ? group(down) : null].filter(Boolean).join('\n')}`);
+    if (d[0].guess) L.push(`## Vermutung\n${d[0].guess}`);
+    if (acts.length) L.push(`## Als Nächstes\n${acts.slice(0, 3).map((a, i) => `${i + 1}. ${a}`).join('\n')}`);
+    return L.join('\n');
+  }
+
   /* ---------- Kurzfassung für Claude ---------- */
   function brief(s) {
     const v = s.videos || [], done = v.filter((x) => !x.young), L = [];
-    const line = (x) => `${x.title || x.id} | ${x.id} | Aufrufe ${fmt(x.views)} | echt ${fmt(x.engaged)} | angesehen ${fmt(x.avp)} % | Abos ${fmt(x.subs)} | Likes ${fmt(x.likes)} | ${fmt(x.length)} s${x.ageDays !== null && x.ageDays < 14 ? ` | Alter ${x.ageDays.toFixed(1)} Tage` : ''} | Thema ${x.theme || '?'} | Punkte ${x.score === null ? '–' : x.score}`;
+    const line = (x) => `${x.title || x.id} | ${x.id} | Aufrufe ${fmt(x.views)} | echt ${fmt(x.engaged)} | angesehen ${fmt(x.avp)} % | Abos ${fmt(x.subs)} | Likes ${fmt(x.likes)} | ${fmt(x.length)} s${x.hold3 !== null && x.hold3 !== undefined ? ` | nach 3 s ${x.hold3} %` : ''}${x.ageDays !== null && x.ageDays < 14 ? ` | Alter ${x.ageDays.toFixed(1)} Tage` : ''} | Thema ${x.theme || '?'} | Punkte ${x.score === null ? '–' : x.score}`;
     const m = s.meta || {};
     L.push(`KANAL: ${m.title || '?'} (${m.handle || ''}), ${fmt(num(m.subs))} Abos, ${fmt(num(m.views))} Aufrufe, ${fmt(num(m.videos))} Videos. Stand ${m.asOf || '?'}.`);
     L.push(`MEDIAN pro fertigem Video (${done.length}): Aufrufe ${fmt(median(done.map((x) => x.views)))}, echte Aufrufe ${fmt(median(done.map((x) => x.engaged)))}, angesehen ${fmt(median(done.map((x) => x.avp)))} %.`);
@@ -404,7 +481,9 @@
     const by = done.filter((x) => x.score !== null).sort((a, b) => b.score - a.score);
     L.push('BESTE:\n' + by.slice(0, 8).map(line).join('\n'));
     L.push('SCHWÄCHSTE:\n' + by.slice(-6).map(line).join('\n'));
-    if (v.some((x) => x.young)) L.push('NOCH NICHT AUSGEWERTET (zu jung, oder die privaten Zahlen sind überholt; Aufrufe stimmen):\n' + v.filter((x) => x.young).map(line).join('\n'));
+    const fresh = v.filter((x) => x.young && !x.hidden), plan = planned(v);
+    if (fresh.length) L.push('NOCH NICHT AUSGEWERTET (zu jung, oder die privaten Zahlen sind überholt; Aufrufe stimmen):\n' + fresh.map(line).join('\n'));
+    if (plan.length) L.push('GEPLANTE UPLOADS:\n' + plan.map((x) => `- «${x.title || x.id}» am ${x.publishedAt}`).join('\n'));
     if ((s.rules || []).length) L.push('REGELN DES KANALS:\n' + s.rules.map((r) => `- ${r.text}`).join('\n'));
     if ((s.radar || []).length) L.push('VIRAL-RADAR (andere Kanäle):\n' + s.radar.slice(0, 12).map((r) => `- «${r.title}» von ${r.channel}: ${fmt(r.views)} Aufrufe${r.times ? `, ${r.times.toFixed(1)}-mal Kanalschnitt` : ''}${r.why ? `. ${r.why}` : ''}`).join('\n'));
     if ((s.tests || []).length) L.push('TESTS:\n' + s.tests.map((t) => `- ${t.name}: ${judge(t, v).text}`).join('\n'));
@@ -412,5 +491,5 @@
   }
 
   return { breakouts, num, quantile, median, mean, sum, relation, compare, trust, parseAnalytics, parseLibrary, seconds, contrast, seriesOf, buildVideos, lengthBucket, FEATURES, METRICS, WEIGHTS,
-    groups, diagnose, radarScore, radarLevel, normRadar, money, checkTitle, checkScript, judge, growth, views90, brief, fmt };
+    groups, diagnose, radarOf, remarkable, pickRadar, addPublic, retention, autoReport, planned, radarScore, radarLevel, normRadar, money, checkTitle, checkScript, judge, growth, views90, brief, fmt };
 });

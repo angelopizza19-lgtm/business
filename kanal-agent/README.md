@@ -1,6 +1,14 @@
 # Kanal-Agent
 
-Eigene Analyse-App für einen YouTube-Kanal. Sie läuft als private Seite in Claude, mit eigenem Speicher, und wird jeden Morgen von einem Agenten gefüllt.
+Eigene Analyse-App für einen YouTube-Kanal, mit eigenem Speicher und einem Agenten, der sie jeden Morgen füllt. Es gibt sie in zwei Fassungen mit der gleichen Oberfläche und dem gleichen Rechenkern:
+
+| | In Claude | Eigene Version (`eigen/`) |
+|---|---|---|
+| Läuft in | privater Seite in Claude | Google Apps Script im eigenen Google-Konto |
+| Zahlen von | vidIQ und RSS | YouTube Data API und YouTube Analytics API, nur lesend |
+| Tageslauf | geplante Aufgabe in Claude | Zeitauslöser bei Google |
+| Texte, Chat, Ideen | Claude-Konto | freiwillig über eigenen Claude-Schlüssel, sonst regelbasierte Analyse |
+| Nur hier | | Ausstiegskurve pro Video, geplante Uploads, echte Tageszahlen |
 
 ## Was sie kann
 | Bereich | Inhalt |
@@ -19,14 +27,21 @@ Jede Aussage trennt Fakt, Vermutung und Empfehlung. «Belastbar» heisst: Zufall
 - `app/index.html`, `app/style.css`, `app/app.js`: Oberfläche
 - `agent/agent.mjs`: Tageslauf (öffentliche Zahlen über RSS, Radar, Lagebild)
 - `agent/AGENT.md`: Anleitung für den täglichen Lauf
-- `tests/`: Tests mit erfundenen Daten
+- `eigen/server.js`: Server der eigenen Version (Speicher, YouTube, Tageslauf, Claude)
+- `eigen/host.js`: gibt der App im Browser die Dienste, die sie sonst von Claude bekommt
+- `eigen/bau.mjs`: fügt alles zu `Code.gs`, `Index.html` und `appsscript.json` zusammen und baut die Einrichtungsseite
+- `tests/`: Tests mit erfundenen Daten, `google.mjs` baut die Google-Dienste nach
 
 ```bash
 node --test 'tests/*.test.mjs'
+```
+
+```bash
+node eigen/bau.mjs @meinkanal
 ```
 
 ## Daten
 Dieses Repo ist öffentlich und enthält nur Programm und erfundene Testdaten. Echte Kanalzahlen liegen ausschliesslich im privaten Speicher der App.
 
 ## Vor einem Verkauf nötig
-Heute nutzt die App das Claude-Konto und das vidIQ-Konto des Besitzers. Für fremde Kunden braucht es einen eigenen Zugang zur offiziellen YouTube-Schnittstelle, eine Prüfung durch Google, eine Datenschutzerklärung und einen eigenen Server.
+Die eigene Version läuft im Google-Konto des Besitzers und ist nur für ihn. Für fremde Kunden braucht es ein eigenes Google-Cloud-Projekt mit Prüfung durch Google, eine Datenschutzerklärung und einen Server mit Benutzerkonten. Der Rechenkern und die Oberfläche bleiben gleich.

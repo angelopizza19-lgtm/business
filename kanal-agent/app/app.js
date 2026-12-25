@@ -2,6 +2,11 @@
 {
 const E = window.Engine, fmt = E.fmt, $ = (id) => document.getElementById(id);
 const VIDIQ = 'vidIQ', TZ = 'Europe/Zurich', RESERVE = 5; // 5 Credits bleiben für den Upload-Agenten
+// Die gleiche App läuft in Claude (window.claude) und als eigene Version in Google Apps Script (window.KanalHost).
+const EIGEN = window.KanalHost || null, HOST = EIGEN || window.claude;
+for (const n of document.querySelectorAll('[data-nur]')) if ((n.dataset.nur === 'eigen') !== !!EIGEN) n.remove();
+if (EIGEN) for (const n of document.querySelectorAll('[data-eigen]')) n.textContent = n.dataset.eigen;
+const NO_AI = EIGEN ? 'Dafür braucht die App einen Claude-Schlüssel. Du kannst ihn unter «Agent» dazuschalten.' : 'Claude ist auf dieser Ansicht nicht verfügbar. Öffne die Seite angemeldet in Claude.';
 const NAMES = { ueberblick: overview, videos: videoList, 'was-wirkt': patterns, viral: viral, ideen: ideas, agent: agent };
 const COLLECTIONS = ['kanal', 'verlauf', 'radar', 'quellen', 'berichte', 'todos', 'ideen', 'tests', 'regeln', 'chat', 'agent'];
 const S = { videos: [], loaded: new Set(), tab: 'ueberblick', open: null, busy: new Set(), db: null, mcp: null, sample: null, limits: {}, credits: null };
@@ -76,7 +81,7 @@ function drop(coll, item, label) {
 }
 function connect(db) {
   S.db = db;
-  if (!db) return fail('Dein Speicher ist hier nicht erreichbar. Öffne die Seite angemeldet in Claude.');
+  if (!db) return fail(EIGEN ? 'Dein Server antwortet nicht. Lade die Seite neu.' : 'Dein Speicher ist hier nicht erreichbar. Öffne die Seite angemeldet in Claude.');
   const timer = setTimeout(() => fail('Die Daten antworten noch nicht. Die Seite versucht es weiter.'), 10000);
   for (const c of COLLECTIONS) {
     db.collection(c).onSnapshot((snap) => {
@@ -101,7 +106,7 @@ function merge() {
 }
 function fail(text) { S.error = text; paint(); }
 function rebuild() {
-  S.videos = E.buildVideos({ library: one('kanal', 'library').items, analytics: one('kanal', 'analytics').rows, pub: one('kanal', 'public').rows });
+  S.videos = E.buildVideos({ library: one('kanal', 'library').items, analytics: one('kanal', 'analytics').rows, pub: one('kanal', 'public').rows, curves: one('kanal', 'kurven').items });
 }
 const context = () => E.brief({ meta: one('kanal', 'meta'), videos: S.videos, rules: S.regeln, radar: [...S.radar].sort((a, b) => (b.times || 0) - (a.times || 0)), tests: S.tests });
 
@@ -189,6 +194,26 @@ function scatter(host, pts, { xm, ym, label }) {
     fill(host, s);
   });
 }
+// Linie über die Sekunden eines Videos, band = Bereich mit dem grössten Ausstieg
+function line(host, pts, { band, label }) {
+  chart(host, (w) => {
+    const h = host.clientHeight, L = 48, T = 12, B = 26, end = pts[pts.length - 1].x, tk = ticks(Math.max(...pts.map((p) => p.y))), top = tk[tk.length - 1];
+    const X = (v) => L + ((w - L - 4) * v) / end, Y = (v) => T + (h - T - B) * (1 - v / top);
+    const s = sv('svg', { width: w, height: h, role: 'img', 'aria-label': label });
+    if (band) s.append(sv('rect', { x: X(band[0]), y: T, width: Math.max(3, X(band[1]) - X(band[0])), height: h - T - B, fill: 'var(--hot)', opacity: 0.25 }));
+    for (const t of tk) s.append(sv('line', { x1: L, x2: w, y1: Y(t), y2: Y(t), stroke: 'var(--line)' }), sv('text', { x: L - 8, y: Y(t) + 4, 'text-anchor': 'end' }, round(t)));
+    for (const t of ticks(end).filter((t) => t <= end)) s.append(sv('text', { x: X(t), y: h - 6, 'text-anchor': 'middle' }, round(t) + ' s'));
+    const dot = sv('circle', { r: 5, fill: 'var(--teal)', stroke: 'var(--bg)', 'stroke-width': 2, visibility: 'hidden' });
+    s.append(sv('path', { d: pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.x).toFixed(1)} ${Y(p.y).toFixed(1)}`).join(''), fill: 'none', stroke: 'var(--teal)', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }), dot);
+    let at = 0;
+    const show = (i) => { at = i; const p = pts[i], r = s.getBoundingClientRect(); dot.setAttribute('cx', X(p.x)); dot.setAttribute('cy', Y(p.y)); dot.setAttribute('visibility', 'visible'); tip(r.left + X(p.x), r.top + Y(p.y), `${fmt(p.y)} %`, `Sekunde ${fmt(p.x, 1)}`); };
+    const off = () => { dot.setAttribute('visibility', 'hidden'); hideTip(); };
+    s.addEventListener('pointermove', (e) => { const x = ((e.clientX - s.getBoundingClientRect().left - L) / (w - L - 4)) * end; show(pts.reduce((b, p, i) => (Math.abs(p.x - x) < Math.abs(pts[b].x - x) ? i : b), 0)); });
+    s.addEventListener('pointerleave', off); s.setAttribute('tabindex', '0'); s.addEventListener('blur', off);
+    s.addEventListener('keydown', (e) => { const d = { ArrowRight: 2, ArrowLeft: -2 }[e.key]; if (d) { e.preventDefault(); show(Math.max(0, Math.min(pts.length - 1, at + d))); } });
+    fill(host, s);
+  });
+}
 function groupBars(host, list, metric, emptyText) {
   if (!list.length) return fill(host, el('p', { class: 'empty' }, emptyText));
   const max = Math.max(...list.map((g) => g.value)) || 1;
@@ -201,6 +226,7 @@ function groupBars(host, list, metric, emptyText) {
 const ERR = {
   not_granted: 'Claude darf auf dieser Seite nicht antworten. Erlaube es beim nächsten Öffnen.', sampling_disabled: 'Claude ist für dieses Konto hier nicht verfügbar.',
   rate_limited: 'Gerade zu viele Anfragen oder dein Claude-Limit ist erreicht. Versuch es später nochmals.', session_expired: 'Bitte melde dich neu bei Claude an.',
+  schluessel_falsch: 'Der Claude-Schlüssel ist ungültig oder gesperrt.', guthaben: 'Dein Guthaben bei Claude ist leer. Lade es in der Claude-Konsole auf.', deckel: 'Dein Monatslimit für Claude ist erreicht. Du kannst es unter «Agent» ändern.', zeit: 'Claude hat zu lange gebraucht. Versuch es nochmals.', kein_schluessel: NO_AI,
   refused: 'Claude hat diese Anfrage abgelehnt. Formuliere sie anders.', invalid_json: 'Die Antwort war unvollständig. Versuch es nochmals.', prompt_too_large: 'Die Anfrage ist zu lang.',
 };
 const errText = (e) => ERR[e && e.code] || 'Claude konnte nicht antworten. Versuch es nochmals.';
@@ -232,7 +258,7 @@ function sections(text) {
 const sourceList = (src) => { const ok = (src || []).filter((s) => /^https?:\/\//.test(s.url)); return ok.length ? el('p', { class: 'src' }, 'Quellen: ', ok.slice(0, 8).map((s, i) => [i ? ', ' : null, el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title || new URL(s.url).hostname)])) : null; };
 // Lässt Claude in eine Box schreiben, mit Stopp-Knopf. Gibt {text, sources} oder null zurück.
 async function write(key, box, btn, input, opts = {}) {
-  if (!S.sample) { fill(box, el('p', { class: 'wait' }, 'Claude ist auf dieser Ansicht nicht verfügbar. Öffne die Seite angemeldet in Claude.')); return null; }
+  if (!S.sample) { fill(box, el('p', { class: 'wait' }, NO_AI)); return null; }
   if (S.busy.has(key)) return null;
   S.busy.add(key); btn.disabled = true;
   const ctl = new AbortController(), body = el('div', null, el('p', { class: 'wait' }, opts.wait || 'Claude denkt nach. Das dauert 10 bis 60 Sekunden.')), stop = el('button', { type: 'button', onclick: () => ctl.abort() }, 'Stopp');
@@ -247,7 +273,7 @@ async function write(key, box, btn, input, opts = {}) {
   } finally { S.busy.delete(key); btn.disabled = false; }
 }
 async function askJson(key, box, btn, input, wait) {
-  if (!S.sample) { fill(box, el('p', { class: 'wait' }, 'Claude ist auf dieser Ansicht nicht verfügbar. Öffne die Seite angemeldet in Claude.')); return null; }
+  if (!S.sample) { fill(box, el('p', { class: 'wait' }, NO_AI)); return null; }
   if (S.busy.has(key)) return null;
   S.busy.add(key); btn.disabled = true;
   const ctl = new AbortController();
@@ -351,8 +377,14 @@ function scene(list) {
       top.length ? sv('path', { d: 'M435 160h26q-2 13-13 13t-13-13z', fill: '#fff', stroke: ink, 'stroke-width': 3, 'stroke-linejoin': 'round' }) : sv('rect', { x: 438, y: 161, width: 20, height: 7, rx: 3, fill: '#fff', stroke: ink, 'stroke-width': 2.5 })));
 }
 const kpi = (name, value, sub) => el('div', null, el('dt', null, name), el('dd', null, value), sub ? el('dd', null, sub) : null);
+// Die eigene Version bekommt echte Tageszahlen von YouTube, sonst zählt der Abstand zwischen zwei Messungen.
+const daily = () => { const r = one('kanal', 'tage').rows; return r && r.length ? r.map((x) => ({ date: x.date, views: x.views, subs: x.subs, gap: 1 })) : E.growth(S.verlauf); };
 function overview() {
-  const m = one('kanal', 'meta'), v = S.videos, d = v.length ? E.diagnose(v) : [], done = v.filter((x) => !x.young), g = E.growth(S.verlauf), last = g[g.length - 1];
+  const m = one('kanal', 'meta'), v = S.videos, d = v.length ? E.diagnose(v) : [], done = v.filter((x) => !x.young), g = daily(), last = g[g.length - 1];
+  if ($('u-warn')) {
+    const st = one('agent', 'status'), t = st.youtube === 'falscher_kanal' ? `Deine privaten Zahlen fehlen: Google hat ${st.verbunden ? `den Kanal «${st.verbunden}»` : 'ein Konto ohne Kanal'} verbunden statt «${m.title}». Führe in Apps Script «neuVerbinden» und dann «einrichten» aus und wähle im Google-Fenster «${m.title}».` : st.youtube === 'gesperrt' ? 'YouTube hat beim letzten Lauf keine privaten Zahlen geliefert. Hier siehst du den letzten guten Stand. Der Grund steht unter «Agent» im Protokoll.' : '';
+    $('u-warn').hidden = !t; $('u-warn').firstElementChild.textContent = t;
+  }
   if (!v.length) {
     $('u-stand').textContent = S.error || (S.loaded.has('kanal') ? 'Noch keine Zahlen gespeichert' : 'Deine Zahlen werden geladen');
     $('u-titel').textContent = S.loaded.has('kanal') || S.error ? 'Hier steht bald, was du ändern musst' : 'Einen Moment';
@@ -381,6 +413,7 @@ function overview() {
   } else { charts.delete($('u-balken')); fill($('u-balken'), el('p', { class: 'empty' }, missing ? 'Für diese Ansicht fehlen noch die Veröffentlichungsdaten. Hol sie unter «Videos».' : 'Sobald Zahlen da sind, siehst du hier jedes Video als Balken.')); $('u-balken-text').textContent = ''; }
 
   todos(d);
+  if ($('u-plan') && v.length) { const p = E.planned(v); $('u-plan').textContent = p.length ? `Geplant: ${p.slice(0, 4).map((x) => `«${nameOf(x)}» am ${when(x.publishedAt)}`).join(', ')}.` : 'Auf YouTube ist gerade kein Upload geplant.'; }
   const r = [...S.berichte].sort((a, b) => ((a.at || a.id) < (b.at || b.id) ? 1 : -1))[0];
   if (!S.busy.has('bericht')) fill($('u-bericht'), r ? [el('p', { class: 'hint' }, `${r.by === 'agent' ? 'Vom Agenten' : 'Von dir gestartet'}, ${when(r.at)}`), el('div', { class: 'cols' }, sections(r.text)), taskButton(r.text)] : el('p', null, 'Noch keine Analyse. Der Agent schreibt jeden Morgen eine, oder du startest sie selbst.'));
 
@@ -403,13 +436,15 @@ function taskButton(text) {
   return list.length ? el('button', { 'data-k': 'uebernehmen', onclick: async () => { for (const [i, t] of list.entries()) await quietly(save('todos/' + newId() + i, { text: t, at: new Date().toISOString(), rank: i + 1, done: false })); note(`${list.length} Aufgaben übernommen.`); } }, list.length === 1 ? 'Als Aufgabe übernehmen' : `${list.length} Schritte als Aufgaben übernehmen`) : null;
 }
 function moneyView(m) {
-  const subs = E.num(m.subs), total = E.num(m.views), v90 = E.views90(S.verlauf, total), v = v90 === null ? total : v90;
+  const tage = one('kanal', 'tage').rows, ab = today(Date.now() - 90 * 864e5), echt = tage && tage.length ? E.sum(tage.filter((x) => x.date >= ab).map((x) => x.engaged)) : null;
+  const subs = E.num(m.subs), total = E.num(m.views), v90 = echt !== null ? echt : E.views90(S.verlauf, total), v = v90 === null ? total : v90;
   if (subs === null) return fill($('u-geld'), el('p', { class: 'empty' }, 'Sobald Kanalzahlen da sind, siehst du hier den Abstand zu den Schwellen.'));
   const line = (name, have, need, most) => el('div', { class: 'bar' }, el('span', null, name), el('div', null, el('div', { class: 'track' }, el('i', { style: `width:${Math.min(100, (have / need) * 100)}%` })), el('small', null, `${most ? 'höchstens ' : ''}${fmt(have)} von ${fmt(need)}`)));
   fill($('u-geld'), E.money({ subs, views90: v }).map((s) => el('div', { class: 'meter' }, el('h3', null, s.name), el('small', null, s.note), line('Abos', subs, s.needSubs), line('Shorts in 90 T.', v, s.needViews, v90 === null))),
-    el('p', { class: 'hint' }, `Für 3 Millionen Aufrufe in 90 Tagen brauchst du rund ${fmt(3e6 / 90)} pro Tag. Das ist kein nahes Einkommen: Kundenprojekte bringen schneller Geld als YouTube. `, el('a', { href: 'https://support.google.com/youtube/answer/12843009?hl=en', target: '_blank', rel: 'noopener' }, 'Regeln bei YouTube')));
+    el('p', { class: 'hint' }, `YouTube zählt dafür nur echte Aufrufe${echt === null ? ', dein Wert liegt also tiefer als hier gezeigt' : ''}. Für 3 Millionen in 90 Tagen brauchst du rund ${fmt(3e6 / 90)} pro Tag. Das ist kein nahes Einkommen: Kundenprojekte bringen schneller Geld als YouTube. `, el('a', { href: 'https://support.google.com/youtube/answer/12843009?hl=en', target: '_blank', rel: 'noopener' }, 'Regeln bei YouTube')));
 }
 async function newReport() {
+  if (EIGEN && !S.sample) { await quietly(save('berichte/' + today() + '-' + newId(), { at: new Date().toISOString(), by: 'app', text: E.autoReport({ videos: S.videos, radar: S.radar }) }, true)); return note('Neu ausgewertet.'); }
   const r = await write('bericht', $('u-bericht'), $('b-bericht'), `${HOUSE}
 
 Schreibe die Tagesanalyse für den Kanalinhaber. Höchstens 220 Wörter, genau diese Zwischentitel als Markdown (##):
@@ -446,8 +481,8 @@ function videoList() {
     td('Punkte', points(v)), td('Aufrufe', fmt(v.views)), td('Echt', fmt(v.engaged)), td('Angesehen', val('avp', v.avp)), td('Abos', fmt(v.subs)), td('Likes', fmt(v.likes)), td('Länge', val('length', v.length)))));
   $('v-text').textContent = S.videos.length ? `${list.length} von ${S.videos.length} Videos. Länge ist aus den Sehzeiten berechnet, wenn YouTube sie nicht mitliefert.` : 'Noch keine Videos geladen. Hol unter «Agent» deine Zahlen.';
   const none = S.videos.filter((v) => !v.title).length;
-  $('v-titel-hinweis').hidden = !none;
-  if (none && !S.busy.has('b-titel') && !$('v-titel-hinweis').dataset.said) $('v-titel-hinweis').firstElementChild.textContent = `Bei ${none} Videos fehlt der Titel. Mit Titeln und Terminen werden die Vergleiche deutlich besser.`;
+  if ($('v-titel-hinweis')) $('v-titel-hinweis').hidden = !none;
+  if (none && !EIGEN && !S.busy.has('b-titel') && !$('v-titel-hinweis').dataset.said) $('v-titel-hinweis').firstElementChild.textContent = `Bei ${none} Videos fehlt der Titel. Mit Titeln und Terminen werden die Vergleiche deutlich besser.`;
 }
 function openVideo(id) {
   const v = S.videos.find((x) => x.id === id); if (!v) return;
@@ -455,7 +490,7 @@ function openVideo(id) {
   $('d-name').value = v.title || ''; $('d-thema').value = v.theme || ''; $('d-art').value = v.kind || ''; $('d-hook').value = v.hook || '';
   fill($('themen'), [...new Set(S.videos.map((x) => x.theme).filter(Boolean))].map((t) => el('option', { value: t })));
   fill($('d-test'), el('option', { value: '' }, 'kein Test'), S.tests.flatMap((t) => [['a', t.nameA], ['b', t.nameB]].map(([s, n]) => el('option', { value: `${t.id}|${s}`, selected: (t[s] || []).includes(id) }, `${t.name}: ${n}`))));
-  fill($('d-ki')); drawVideo();
+  fill($('d-ki')); S.kurve = null; if ($('b-kurve')) { $('b-kurve').hidden = false; $('d-kurve-bild').hidden = true; $('d-kurve-text').textContent = ''; } drawVideo();
   if (!$('dlg').open) $('dlg').showModal();
 }
 function drawVideo() {
@@ -466,6 +501,18 @@ function drawVideo() {
   const num = (n, x) => el('div', null, el('dt', null, n), el('dd', null, x));
   fill($('d-werte'), el('dl', { class: 'nums' }, num('Punkte', v.score === null ? '–' : String(v.score)), num('Aufrufe', fmt(v.views)), num('Echte Aufrufe', fmt(v.engaged)), num('Neue Abos', fmt(v.subs)), num('Länge', val('length', v.length)), num('Kommentare', fmt(v.comments))),
     v.young ? el('p', { class: 'empty' }, 'Noch keine Punkte: Die privaten Zahlen von YouTube kommen 2 bis 3 Tage verspätet.') : el('div', { class: 'bars' }, Object.entries(v.parts).map(([k, p]) => el('div', null, el('b', null, E.METRICS[k].name), el('span', null, val(k, v[k])), el('div', { class: 'track' }, el('i', { style: `width:${Math.max(1, p)}%` })), el('small', null, `besser als ${p} % deiner Videos, Mitte ${val(k, med(k))}`)))));
+}
+
+async function drawCurve() {
+  const id = S.open, b = $('b-kurve'), out = $('d-kurve-text'); if (!id || b.disabled) return;
+  b.disabled = true; out.textContent = 'YouTube wird gefragt.';
+  try {
+    const r = await EIGEN.kurve(id); if (S.open !== id) return;
+    if (!r.fazit) { out.textContent = 'YouTube hat für dieses Video noch keine Kurve.'; return; }
+    S.kurve = r.fazit.text; b.hidden = true; $('d-kurve-bild').hidden = false; out.textContent = r.fazit.text;
+    line($('d-kurve-bild'), r.punkte.map(([x, y]) => ({ x: x * r.laenge, y: (y / r.punkte[0][1]) * 100 })), { band: r.fazit.drop > 2 ? [r.fazit.from, r.fazit.to] : null, label: r.fazit.text });
+  } catch (e) { out.textContent = e.message || 'Das hat nicht geklappt.'; }
+  finally { b.disabled = false; }
 }
 
 /* ---------- Was wirkt ---------- */
@@ -524,7 +571,7 @@ VORBILD: «${r.title}» von ${r.channel}, ${fmt(r.views)} Aufrufe${r.times ? `, 
 ${context()}`, 'Claude überträgt die Mechanik auf deinen Kanal.');
   if (!x || !x.title) return;
   await quietly(keep(clean(x), `Radar: ${r.title}`));
-  note('Idee gespeichert.', { name: 'Ansehen', run: () => { location.hash = 'ideen'; } });
+  note('Idee gespeichert.', { name: 'Ansehen', run: () => go('ideen') });
 }
 
 /* ---------- Ideen ---------- */
@@ -532,7 +579,14 @@ function ideaCard(i, buttons) {
   return el('article', { class: 'card' }, el('h3', null, i.title), el('p', null, el('b', null, `«${i.hook}»`)), el('p', null, i.story), i.why ? el('p', { class: 'hint' }, i.why) : null,
     el('p', { class: 'hint' }, [i.seconds ? `${fmt(i.seconds)} Sekunden` : null, i.kind, `Titeltest ${E.checkTitle(i.title).score} von 100`].filter(Boolean).join(', ')), i.script ? el('details', null, el('summary', null, 'Sprechtext'), el('pre', null, i.script)) : null, buttons);
 }
-const copy = async (text) => { try { await navigator.clipboard.writeText(text); note('Kopiert.'); } catch { note('Kopieren geht hier nicht. Markiere den Text von Hand.'); } };
+const copy = async (text) => {
+  let ok = true;
+  try { await navigator.clipboard.writeText(text); } catch { // in fremden Rahmen oft gesperrt, dann der alte Weg
+    const t = el('textarea', { style: 'position:fixed;top:0;opacity:0', readonly: true }); t.value = text; document.body.append(t); t.select();
+    try { ok = document.execCommand('copy'); } catch { ok = false; } t.remove();
+  }
+  note(ok ? 'Kopiert.' : 'Kopieren geht hier nicht. Markiere den Text von Hand.'); return ok;
+};
 const STATUS = ['neu', 'in Arbeit', 'veröffentlicht', 'verworfen'];
 function ideas() {
   const f = $('i-filter').value, list = S.ideen.filter((i) => (f === 'alle' ? true : f === 'offen' ? i.status === 'neu' || i.status === 'in Arbeit' : i.status === f)).sort((a, b) => (a.at < b.at ? 1 : -1));
@@ -585,12 +639,13 @@ const QUICK = ['Was soll ich als Nächstes ändern?', 'Warum komme ich nicht üb
 function bubble(m) { return el('div', { class: 'msg' + (m.r === 'u' ? ' me' : '') }, m.r === 'u' ? m.t : md(m.t), (m.did || []).map((d) => el('p', { class: 'did' }, d)), m.r === 'a' ? sourceList(m.src) : null); }
 function agent() {
   const st = one('agent', 'status'), msgs = one('chat', 'haupt').msgs || [];
-  if (!S.busy.has('chat')) { const box = $('a-verlauf'); fill(box, msgs.length ? msgs.map(bubble) : el('div', { class: 'msg' }, el('p', null, 'Ich kenne deine Videos, deine Regeln, den Radar und deine Tests. Ich kann Videos nachschlagen, Gruppen vergleichen und dir Ideen, Aufgaben oder Regeln direkt speichern.'))); box.scrollTop = box.scrollHeight; }
+  if (!S.busy.has('chat')) { const box = $('a-verlauf'); fill(box, msgs.length ? msgs.map(bubble) : el('div', { class: 'msg' }, el('p', null, EIGEN && !S.sample ? NO_AI : 'Ich kenne deine Videos, deine Regeln, den Radar und deine Tests. Ich kann Videos nachschlagen, Gruppen vergleichen und dir Ideen, Aufgaben oder Regeln direkt speichern.'))); box.scrollTop = box.scrollHeight; }
   fill($('a-schnell'), QUICK.map((q, i) => el('button', { 'data-k': 'f' + i, onclick: () => send(q) }, q)));
   const credits = S.credits !== null ? S.credits : E.num(st.credits), a = one('kanal', 'analytics');
   const fact = (k, v) => [el('dt', null, k), el('dd', null, v)];
-  fill($('a-status'), fact('Letzter Lauf', st.lastRun ? when(st.lastRun) : 'noch keiner'), fact('Zahlen vom', when(a.asOf)), fact('vidIQ-Credits', credits === null ? 'unbekannt' : String(credits)), fact('Beobachtete Kanäle', String(S.quellen.length)), fact('Videos im Radar', String(S.radar.length)));
+  fill($('a-status'), fact('Letzter Lauf', st.lastRun ? when(st.lastRun) : 'noch keiner'), fact('Zahlen vom', when(a.asOf)), EIGEN ? fact('Claude diesen Monat', EIGEN.claude().da ? `${EIGEN.claude().usd.toFixed(2)} von höchstens ${EIGEN.claude().deckel} Dollar` : 'nicht dazugeschaltet') : fact('vidIQ-Credits', credits === null ? 'unbekannt' : String(credits)), fact('Beobachtete Kanäle', String(S.quellen.length)), fact('Videos im Radar', String(S.radar.length)));
   fill($('a-log'), (st.log || []).slice(-8).reverse().map((l) => el('li', null, el('span', null, l.text, el('small', null, when(l.at))))), !(st.log || []).length ? el('li', null, 'Noch keine Einträge.') : null);
+  if (EIGEN) { $('b-key-weg').hidden = !EIGEN.claude().da; if (document.activeElement !== $('k-deckel')) $('k-deckel').value = EIGEN.claude().deckel; }
   const open = new Set([...document.querySelectorAll('#a-berichte details[open]')].map((d) => d.dataset.k));
   const list = [...S.berichte].sort((x, y) => ((x.at || x.id) < (y.at || y.id) ? 1 : -1)).slice(0, 60);
   fill($('a-berichte'), list.length ? list.map((r) => el('details', { open: open.has(r.id), 'data-k': r.id }, el('summary', null, `${when(r.at)}, ${r.by === 'agent' ? 'vom Agenten' : 'von dir gestartet'}`), el('div', { class: 'read' }, md(r.text)))) : el('p', { class: 'empty' }, 'Noch keine Analysen.'));
@@ -619,7 +674,7 @@ async function send(text) {
   text = String(text || '').trim();
   if (!text || S.busy.has('chat')) return;
   const box = $('a-verlauf'), web = $('a-web').checked, old = (one('chat', 'haupt').msgs || []).slice(-39), me = { r: 'u', t: text, at: new Date().toISOString() }, did = [];
-  if (!S.sample) return note('Claude ist auf dieser Ansicht nicht verfügbar. Öffne die Seite angemeldet in Claude.');
+  if (!S.sample) return note(NO_AI);
   S.busy.add('chat'); $('b-senden').disabled = true; $('b-stopp').hidden = false; $('a-frage').value = '';
   const live = el('div', { class: 'msg' }, el('p', { class: 'wait' }, web ? 'Claude sucht im Web.' : 'Claude denkt nach.'));
   if (!old.length) fill(box);
@@ -645,21 +700,51 @@ async function send(text) {
 /* ---------- Zeichnen und Navigation ---------- */
 let pending = 0;
 function paint() { if (pending) return; pending = requestAnimationFrame(() => { pending = 0; NAMES[S.tab](); if ($('dlg').open) drawVideo(); }); }
+// In Google Apps Script läuft die Seite in einem fremden Rahmen, dort zählt nicht die Adresse, sondern nur dieser Merker.
+let place = null;
+function go(t) { if (EIGEN) { place = t; route(); } else location.hash = t; }
 function route() {
-  const h = location.hash.slice(1), t = NAMES[h] ? h : 'ueberblick';
+  const h = place !== null ? place : location.hash.slice(1), t = NAMES[h] ? h : 'ueberblick';
   S.tab = t; hideTip();
   for (const k of Object.keys(NAMES)) $('s-' + k).hidden = k !== t;
   for (const a of $('nav').children) { if (a.hash === '#' + t) { a.setAttribute('aria-current', 'page'); $('nav').scrollLeft = a.offsetLeft - 60; } else a.removeAttribute('aria-current'); }
   scrollTo(0, 0); paint();
 }
-const on = (id, ev, f) => $(id).addEventListener(ev, f);
+const on = (id, ev, f) => { if ($(id)) $(id).addEventListener(ev, f); };
 const form = (id, f) => on(id, 'submit', (e) => { e.preventDefault(); f(e); });
 addEventListener('hashchange', route);
+if (EIGEN) document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); go(a.hash.slice(1)); } });
 for (const id of ['u-zahl', 'u-folge', 'v-sort', 'w-merkmal', 'w-zahl', 'w-x', 'w-y', 'r-stufe', 'r-kanal', 'r-merkmal', 'i-filter']) on(id, 'change', paint);
 on('v-suche', 'input', paint); on('c-titel', 'input', checkT); on('c-text', 'input', checkS);
 on('b-bericht', 'click', newReport);
 on('b-titel', 'click', () => { const box = $('v-titel-hinweis'); box.dataset.said = '1'; paid($('b-titel'), box.firstElementChild, 5, fetchTitles); });
-on('b-zahlen', 'click', () => paid($('b-zahlen'), $('a-text'), 5, fetchNumbers));
+// Eigene Version: alles in einem Lauf holen, ohne Credits.
+async function runAll() {
+  const b = $('b-zahlen'), o = $('a-text'); if (b.disabled) return;
+  b.disabled = true; o.textContent = 'Der Agent arbeitet. Das dauert 1 bis 3 Minuten, du kannst die Seite offen lassen.';
+  try { await EIGEN.lauf(); o.textContent = 'Fertig, alles ist aktuell.'; note('Der Agent ist fertig, alles ist aktuell.'); }
+  catch (e) { o.textContent = e.message; note(e.message); }
+  finally { b.disabled = false; paint(); }
+}
+on('b-zahlen', 'click', () => (EIGEN ? runAll() : paid($('b-zahlen'), $('a-text'), 5, fetchNumbers)));
+on('b-kurve', 'click', drawCurve);
+on('b-export', 'click', async () => {
+  const docs = {};
+  for (const c of COLLECTIONS) for (const { id, ...d } of c in raw ? raw[c] : S[c]) docs[`${c}/${id}`] = d;
+  const ok = await copy(JSON.stringify({ art: 'kanal-agent', am: new Date().toISOString(), docs }));
+  $('x-text').textContent = ok ? `${Object.keys(docs).length} Einträge kopiert.` : 'Das Kopieren ist hier gesperrt. Öffne die App in einem anderen Browser.';
+});
+form('import-form', async () => {
+  const t = $('im-text').value.trim(), o = $('x-text'); if (!t) return;
+  o.textContent = 'Wird eingespielt.';
+  try { const n = await EIGEN.einspielen(t); $('im-text').value = ''; o.textContent = `${n} Einträge übernommen.`; } catch (e) { o.textContent = e instanceof SyntaxError || /JSON|token/i.test(e.message) ? 'Der Text ist unvollständig. Kopiere ihn nochmals ganz.' : e.message; }
+});
+async function setKey(wert) {
+  const o = $('k-text'); o.textContent = 'Wird geprüft.';
+  try { const c = await EIGEN.schluessel(wert, $('k-deckel').value); $('k-wert').value = ''; o.textContent = c.da ? 'Claude ist dazugeschaltet.' : 'Claude ist ausgeschaltet.'; await ai(); paint(); } catch (e) { o.textContent = ERR[e.code] || e.message; }
+}
+form('key-form', () => setKey($('k-wert').value));
+on('b-key-weg', 'click', () => setKey('weg'));
 on('b-credits', 'click', async () => { const o = $('a-text'); o.textContent = 'Hole Gratis-Credits.'; try { await vidiq('vidiq_daily_credits_claim'); o.textContent = `Abgeholt. Du hast ${await balance()} Credits.`; paint(); } catch (e) { const b = await balance().catch(() => null); o.textContent = `${e && e.code === 'tool_error' ? 'Heute schon abgeholt oder nicht verfügbar.' : vidErr(e)}${b === null ? '' : ` Stand: ${b} Credits.`}`; } });
 on('b-leeren', 'click', () => { const old = one('chat', 'haupt').msgs || []; if (!old.length) return; quietly(save('chat/haupt', { msgs: [] }, true)); note('Chat geleert.', { name: 'Rückgängig', run: () => quietly(save('chat/haupt', { msgs: JSON.parse(JSON.stringify(old)) }, true)) }); });
 on('b-stopp', 'click', () => chatCtl && chatCtl.abort());
@@ -673,8 +758,15 @@ form('quelle-form', () => {
   if (!id && !h) { $('q-text').textContent = 'Das erkenne ich nicht. Gib @name oder den Link zum Kanal ein.'; return; }
   quietly(save('quellen/' + (id || h.toLowerCase()), { channelId: id || null, handle: id ? null : '@' + h, at: new Date().toISOString() }).then(() => { $('q-link').value = ''; $('q-text').textContent = 'Gespeichert. Der Agent prüft den Kanal beim nächsten Lauf.'; }));
 });
-form('such-form', () => {
+form('such-form', async () => {
   const word = $('r-wort').value.trim(); if (!word) return;
+  if (EIGEN) {
+    const k = $('such-form').querySelector('button'), o = $('r-such-text'); if (k.disabled) return;
+    k.disabled = true; o.textContent = 'YouTube wird durchsucht. Das dauert etwa eine halbe Minute.';
+    try { const n = await EIGEN.suche(word, { thisWeek: 7, thisMonth: 30, threeMonths: 90 }[$('r-zeit').value]); $('r-stufe').value = 'all'; o.textContent = n ? `${n} Videos in den Radar übernommen.` : 'Nichts gefunden. Versuch ein anderes Wort.'; paint(); }
+    catch (e) { o.textContent = e.message; } finally { k.disabled = false; }
+    return;
+  }
   const b = $('such-form').querySelector('button'); b.id = 'b-suche';
   paid(b, $('r-such-text'), 5, async () => {
     const p = await vidiq('vidiq_outliers', { keyword: word, contentType: 'short', language: 'en', publishedWithin: $('r-zeit').value, sort: 'breakoutScore', limit: 20 }), list = E.normRadar(p), at = new Date().toISOString();
@@ -698,7 +790,7 @@ form('text-form', () => { const t = $('c-text').value.trim(); if (t) write('text
 on('d-zu', 'click', () => $('dlg').close());
 on('dlg', 'close', () => { S.open = null; });
 on('dlg', 'click', (e) => { if (e.target === $('dlg')) $('dlg').close(); });
-on('b-warum', 'click', () => { const v = S.videos.find((x) => x.id === S.open); if (v) write('warum', $('d-ki'), $('b-warum'), `${HOUSE}\n\nErkläre, warum dieses Video im Vergleich zum Kanal so lief. Höchstens 130 Wörter: erst Fakten mit Zahlen, dann die Vermutung, dann eine Änderung für das nächste Video. Du hast das Video nicht gesehen, sag das, wenn es wichtig ist.\n\nVIDEO: ${JSON.stringify({ id: v.id, titel: v.title, ersterSatz: v.hook, thema: v.theme, laenge: v.length, aufrufe: v.views, echte: v.engaged, angesehen: v.avp, abos: v.subs, likes: v.likes, punkte: v.score, besserAlsProzent: v.parts, zuJung: v.young })}\n\nDATEN\n${context()}`); });
+on('b-warum', 'click', () => { const v = S.videos.find((x) => x.id === S.open); if (v) write('warum', $('d-ki'), $('b-warum'), `${HOUSE}\n\nErkläre, warum dieses Video im Vergleich zum Kanal so lief. Höchstens 130 Wörter: erst Fakten mit Zahlen, dann die Vermutung, dann eine Änderung für das nächste Video. Du hast das Video nicht gesehen, sag das, wenn es wichtig ist.\n\nVIDEO: ${JSON.stringify({ id: v.id, titel: v.title, ersterSatz: v.hook, thema: v.theme, laenge: v.length, aufrufe: v.views, echte: v.engaged, angesehen: v.avp, abos: v.subs, likes: v.likes, punkte: v.score, besserAlsProzent: v.parts, zuJung: v.young, ausstieg: S.kurve || undefined })}\n\nDATEN\n${context()}`); });
 form('d-form', async () => {
   const id = S.open, v = S.videos.find((x) => x.id === id); if (!v) return;
   const theme = $('d-thema').value.trim(), item = { title: $('d-name').value.trim() || null, theme: theme && theme !== E.seriesOf($('d-name').value) ? theme : null, kind: $('d-art').value || null, hook: $('d-hook').value.trim() || null };
@@ -728,10 +820,20 @@ async function installable(desktop) {
 }
 
 route(); checkT(); checkS();
-if (window.claude && window.claude.use) {
-  window.claude.use('db').then(connect, () => connect(null));
-  window.claude.use('desktop').then(installable, () => {});
-  window.claude.use('mcp').then((m) => { S.mcp = m; autoMeta(); }, () => {});
-  window.claude.use('sample').then(async (s) => { S.sample = s; if (s) S.limits = (await s.limits().catch(() => null)) || {}; if (!s || !S.limits.webSearch) { $('trend-form').hidden = true; $('a-web').closest('label').hidden = true; } }, () => {});
+async function ai() {
+  const s = await HOST.use('sample'); S.sample = s;
+  if (s) S.limits = (await s.limits().catch(() => null)) || {};
+  $('trend-form').hidden = $('a-web').closest('label').hidden = !s || !S.limits.webSearch;
+}
+if (HOST && HOST.use) {
+  HOST.use('db').then((db) => {
+    connect(db);
+    if (EIGEN) { ai().then(paint, () => {}); if (!(Date.now() - Date.parse(one('agent', 'status').lastRun) < 26 * 36e5)) { note('Der Agent holt neue Zahlen. Das dauert 1 bis 3 Minuten.'); runAll(); } }
+  }, () => connect(null));
+  if (!EIGEN) {
+    HOST.use('desktop').then(installable, () => {});
+    HOST.use('mcp').then((m) => { S.mcp = m; autoMeta(); }, () => {});
+    ai().catch(() => {});
+  }
 } else fail('Diese Seite funktioniert nur in Claude, dort liegen deine Daten.');
 }

@@ -34,6 +34,7 @@
     </div>
     <dl class="kpi" id="u-kpi"></dl>
   </div>
+  <div class="band" id="u-warn" data-nur="eigen" hidden><p class="call"></p></div>
   <div class="band two">
     <div class="wide">
       <div class="head"><h2>Alle Videos im Vergleich</h2>
@@ -50,6 +51,7 @@
     <div>
       <h2>Als Nächstes verbessern</h2>
       <ul class="todo" id="u-todos"></ul>
+      <p class="hint" id="u-plan" data-nur="eigen"></p>
       <form id="todo-form" class="row"><label class="sr" for="todo-text">Eigene Aufgabe</label><input id="todo-text" placeholder="Eigene Aufgabe" maxlength="200" autocomplete="off"><button>Merken</button></form>
     </div>
   </div>
@@ -74,7 +76,7 @@
   <div class="band">
     <h1>Videos</h1>
     <p class="lead">Jedes Video bekommt 0 bis 100 Punkte im Vergleich mit deinem eigenen Kanal: echte Aufrufe zählen 40 %, Angesehen 25 %, Abos 20 %, Likes 15 %.</p>
-    <div id="v-titel-hinweis" class="call" hidden><p></p><button id="b-titel">Titel holen (5 Credits)</button></div>
+    <div id="v-titel-hinweis" class="call" data-nur="claude" hidden><p></p><button id="b-titel">Titel holen (5 Credits)</button></div>
     <div class="row filters">
       <label class="sr" for="v-suche">Suchen</label><input id="v-suche" type="search" placeholder="Titel, Thema oder ID suchen" autocomplete="off">
       <label class="sr" for="v-sort">Sortieren</label>
@@ -102,7 +104,7 @@
           <label class="sr" for="w-merkmal">Merkmal</label>
           <select id="w-merkmal"><option value="length">Länge</option><option value="theme">Geschichte</option><option value="kind">Wahr oder erfunden</option><option value="person">Ich-Form im Titel</option><option value="number">Zahl im Titel</option><option value="titleLength">Titellänge</option><option value="day">Wochentag</option><option value="hour">Uhrzeit</option></select>
           <label class="sr" for="w-zahl">Zahl</label>
-          <select id="w-zahl"><option value="engaged">Echte Aufrufe</option><option value="views">Aufrufe</option><option value="avp">Angesehen %</option><option value="subsPer1k">Abos pro 1000</option><option value="likesPer1k">Likes pro 1000</option></select>
+          <select id="w-zahl"><option value="engaged">Echte Aufrufe</option><option value="views">Aufrufe</option><option value="avp">Angesehen %</option><option value="subsPer1k">Abos pro 1000</option><option value="likesPer1k">Likes pro 1000</option><option value="hold3" data-nur="eigen">Nach 3 Sekunden dabei</option></select>
         </div>
       </div>
       <div id="w-gruppen"></div>
@@ -111,7 +113,7 @@
       <div class="head"><h2>Hängt das zusammen?</h2>
         <div class="row">
           <label class="sr" for="w-x">Waagrecht</label>
-          <select id="w-x"><option value="length">Länge</option><option value="avp">Angesehen %</option><option value="likesPer1k">Likes pro 1000</option></select>
+          <select id="w-x"><option value="length">Länge</option><option value="hold3" data-nur="eigen">Nach 3 Sekunden dabei</option><option value="avp">Angesehen %</option><option value="likesPer1k">Likes pro 1000</option></select>
           <label class="sr" for="w-y">Senkrecht</label>
           <select id="w-y"><option value="engaged">Echte Aufrufe</option><option value="views">Aufrufe</option><option value="avp">Angesehen %</option><option value="subsPer1k">Abos pro 1000</option></select>
         </div>
@@ -147,15 +149,15 @@
     <p class="lead">Entscheidend ist nicht die Zahl der Aufrufe, sondern wie weit ein Video über dem Schnitt seines eigenen Kanals liegt.</p>
     <div class="two even">
       <form id="such-form" class="panel">
-        <h3>Suche in vidIQ</h3>
+        <h3 data-eigen="Suche auf YouTube">Suche in vidIQ</h3>
         <div class="row"><label class="sr" for="r-wort">Thema auf Englisch</label><input id="r-wort" placeholder="stick figure story" maxlength="120" required autocomplete="off">
         <label class="sr" for="r-zeit">Zeitraum</label><select id="r-zeit"><option value="thisWeek">diese Woche</option><option value="thisMonth" selected>diesen Monat</option><option value="threeMonths">3 Monate</option></select></div>
-        <button>Suchen (5 Credits)</button><p class="hint" id="r-such-text">Holt Shorts, die weit über ihrem Kanalschnitt liegen.</p>
+        <button data-eigen="Suchen">Suchen (5 Credits)</button><p class="hint" id="r-such-text" data-eigen="Vergleicht jeden Treffer mit dem Schnitt seines eigenen Kanals. Mit deinen letzten Suchwörtern sucht der Agent jeden Morgen weiter.">Holt Shorts, die weit über ihrem Kanalschnitt liegen.</p>
       </form>
       <form id="trend-form" class="panel">
         <h3>Trends suchen mit Claude</h3>
         <div class="row"><label class="sr" for="r-trend">Frage</label><input id="r-trend" value="Animierte Kurzgeschichten mit einfachen Figuren" maxlength="200" autocomplete="off"></div>
-        <button>Im Web suchen (0 Credits)</button><p class="hint">Claude sucht aktuelle Quellen. Deine privaten Zahlen gehen dabei nicht mit.</p>
+        <button data-eigen="Im Web suchen">Im Web suchen (0 Credits)</button><p class="hint">Claude sucht aktuelle Quellen. Deine privaten Zahlen gehen dabei nicht mit.</p>
       </form>
     </div>
     <div id="r-antwort" class="read"></div>
@@ -232,13 +234,30 @@
       <h2>Der Agent</h2>
       <dl class="facts" id="a-status"></dl>
       <div class="grid">
-        <button id="b-zahlen">Neue Zahlen holen (5 Credits)</button>
-        <button id="b-credits">Gratis-Credits abholen</button>
+        <button id="b-zahlen" data-eigen="Jetzt alles aktualisieren">Neue Zahlen holen (5 Credits)</button>
+        <button id="b-credits" data-nur="claude">Gratis-Credits abholen</button>
         <button id="b-app" hidden>Als App auf dem Computer installieren</button>
       </div>
       <p class="hint" id="a-text"></p>
       <h3>Protokoll</h3>
       <ul id="a-log" class="rules"></ul>
+      <details data-nur="eigen" id="a-claude">
+        <summary>Claude dazuschalten (freiwillig)</summary>
+        <p>Ohne Schlüssel rechnet der Agent alles selbst und schreibt eine einfache Analyse. Mit Schlüssel kommen Chat, Ideen und ausführliche Analysen dazu. Das kostet Geld pro Anfrage und ist nicht in deinem Claude-Abo enthalten.</p>
+        <form id="key-form" class="grid">
+          <div><label for="k-wert">Claude-Schlüssel</label><input id="k-wert" type="password" placeholder="sk-ant-…" autocomplete="off" maxlength="300"></div>
+          <div><label for="k-deckel">Höchstens pro Monat (Dollar)</label><input id="k-deckel" type="number" min="1" max="100" step="1" value="5"></div>
+          <button>Prüfen und speichern</button><button type="button" id="b-key-weg" class="quiet" hidden>Schlüssel entfernen</button>
+        </form>
+        <p class="hint" id="k-text"></p>
+      </details>
+      <details>
+        <summary>Daten sichern und mitnehmen</summary>
+        <p data-eigen="Kopiert alle Aufgaben, Ideen, Regeln, Tests und Zahlen als Text. Zum Einspielen den Text unten einfügen.">Kopiert alle Aufgaben, Ideen, Regeln, Tests und Zahlen als Text, zum Beispiel für deine eigene App.</p>
+        <button id="b-export">Alle Daten kopieren</button>
+        <form id="import-form" data-nur="eigen"><label for="im-text">Daten einspielen</label><textarea id="im-text" rows="3" placeholder="Kopierte Daten hier einfügen"></textarea><button>Einspielen</button></form>
+        <p class="hint" id="x-text"></p>
+      </details>
     </aside>
   </div>
   <div class="band tint">
@@ -253,6 +272,7 @@
   <div class="head"><h2 id="d-titel"></h2><button id="d-zu" class="quiet">Schliessen</button></div>
   <p id="d-link"></p>
   <div id="d-werte"></div>
+  <div id="d-kurve" data-nur="eigen"><button id="b-kurve">Wo steigen die Zuschauer aus?</button><div class="chart" id="d-kurve-bild" style="height:200px" hidden></div><p id="d-kurve-text"></p></div>
   <div id="d-ki" class="read"></div>
   <button id="b-warum" class="main">Claude fragen: Warum lief das so?</button>
   <form id="d-form" class="grid">
