@@ -1,0 +1,17 @@
+{
+  "garage-falkenried": {
+    "branche": "garage",
+    "name": "Garage Falkenried",
+    "ort": "Muttenz"
+  },
+  "malerei-sonnwinkel": {
+    "branche": "maler",
+    "name": "Malerei Sonnwinkel",
+    "ort": "Allschwil"
+  },
+  "salon-rosa": {
+    "branche": "coiffeur",
+    "name": "Salon Rosa",
+    "ort": "Pratteln"
+  }
+}

@@ -1,0 +1,29 @@
+wort = "Handwerk"
+jsonld_typ = "LocalBusiness"
+farbe = "#4c5530"
+schrift = "sans"
+rundung = "8px"
+abschnitte = ["raster", "ablauf"]
+titel = "Handwerk aus {ort}, das hält"
+untertitel = "Ein Ansprechpartner, eine klare Offerte und saubere Arbeit."
+leistungen_titel = "Was wir für Sie machen"
+icon = "hammer"
+ueber_uns_demo = "{name} ist ein Handwerksbetrieb aus {ort}. Wer Ihre Offerte schreibt, steht auch bei Ihnen auf der Baustelle. So geht nichts verloren und Sie wissen immer, wen Sie anrufen können."
+
+[oeffnungszeiten_demo]
+montag = "07:00-12:00, 13:00-17:00"
+dienstag = "07:00-12:00, 13:00-17:00"
+mittwoch = "07:00-12:00, 13:00-17:00"
+donnerstag = "07:00-12:00, 13:00-17:00"
+freitag = "07:00-12:00, 13:00-16:00"
+samstag = "geschlossen"
+sonntag = "geschlossen"
+
+[[leistungen_demo]]
+gruppe = "Leistungen"
+eintraege = [
+  { name = "Reparaturen", preis = 110, ab = true, info = "Pro Stunde, kleine Arbeiten rasch erledigt", icon = "hammer" },
+  { name = "Montage", preis = 110, ab = true, info = "Pro Stunde, inklusive Kleinmaterial", icon = "schluessel" },
+  { name = "Umbau und Renovation", preis = "Offerte nach Besichtigung", info = "Von der Planung bis zur Übergabe", icon = "haus" },
+  { name = "Beratung vor Ort", preis = "kostenlos", info = "Wir schauen es uns gemeinsam an", icon = "check" },
+]
