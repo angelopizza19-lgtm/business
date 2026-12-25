@@ -14,3 +14,9 @@ Rigenerare:
    `venv/bin/python kit/score_it.py angelo/music.json angelo/tl.json angelo/vo.wav muto.mp4 finale.mp4`
 
 I tempi delle scene vengono da `angelo/tl.json`: se cambiano le voci, rifare anche il rendering.
+
+## Voci realistiche (versione finale)
+Qwen3-TTS 1.7B (Apache-2.0, da huggingface.co): `casting.py` crea le voci da una descrizione, `battute*.py`
+registra le battute con i campioni in `voci/` (voci sintetiche, nessuna persona reale), `monta.py` le adatta ai tempi
+di `tl.json` senza rifare il rendering. Poi `score_it.py` con `angelo/vo_nuova.wav`.
+Installazione: `pip install torch qwen-tts==0.1.1 transformers==4.57.3`.
