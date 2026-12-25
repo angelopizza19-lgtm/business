@@ -67,6 +67,8 @@ test('Gruppen: Reihenfolge, Themen und leere Merkmale', () => {
   assert.deepEqual(g.map((x) => x.name), ['unter 25 s', '25 bis 31 s', '32 bis 39 s', '40 bis 59 s']);
   assert.equal(E.seriesOf('In This Town, everyone lies'), 'In this town');
   assert.equal(E.seriesOf('I Got Stuck in a Mall'), 'Locked / Stuck');
+  assert.equal(E.seriesOf('He Lost the Same Hat 40 Times'), 'X-mal das Gleiche');
+  assert.equal(E.seriesOf('In This World, hair is power'), 'In this world');
   assert.equal(E.seriesOf(null), null);
   assert.deepEqual(E.groups(videos(), 'kind'), []);
   assert.equal(E.groups([{ title: 'I ran', times: 4 }, { title: 'A cat', times: 1 }], 'person', 'times').length, 2);
@@ -79,6 +81,18 @@ test('Diagnose trennt Fakt, Vermutung und Empfehlung', () => {
   const hit = videos(); hit[5].views = 50000;
   assert.equal(E.diagnose(hit)[0].id, 'breakout');
   assert.equal(E.diagnose([])[0].id, 'few');
+});
+test('Ausbruch: junge Videos zählen, Serie wird ehrlich geprüft', () => {
+  const lib = structuredClone(library), pub = { [id(0)]: { views: 4000, likes: 90 }, [id(2)]: { views: 3000, likes: 80 } };
+  lib[id(0)].publishedAt = new Date(NOW - 20 * 36e5).toISOString();
+  const v = E.buildVideos({ library: lib, analytics: E.parseAnalytics(payload).rows, pub }, NOW), d = E.diagnose(v)[0];
+  assert.deepEqual(E.breakouts(v).map((x) => x.id), [id(0), id(2)]);
+  assert.equal(d.id, 'breakout'); assert.match(d.title, /^2 Videos/); assert.match(d.fact, /nach 20 Stunden 4’000/); assert.match(d.fact, /13 andere Videos daraus liefen normal/);
+  assert.equal(E.diagnose(videos())[0].id, 'plateau', 'normale Streuung ist kein Ausbruch');
+});
+test('überholte private Zahlen verfälschen weder Punkte noch Abo-Quote', () => {
+  const v = E.buildVideos({ library, analytics: { ...E.parseAnalytics(payload).rows, [id(3)]: { views: 500, subs: 2, likes: 5, engaged: 200 } }, pub: { [id(3)]: { views: 2000, likes: 40 } } }, NOW).find((x) => x.id === id(3));
+  assert.deepEqual([v.views, v.likes, v.subsPer1k, v.likesPer1k, v.stale, v.score], [2000, 40, 4, 20, true, null]);
 });
 test('Bestes gegen schwächstes Drittel', () => {
   const c = E.contrast(videos());

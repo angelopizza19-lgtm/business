@@ -138,6 +138,8 @@
 
   const SERIES = [
     ['In this town', /\bin this town\b/i],
+    ['In this world', /\bin this (world|city|school|country)\b/i],
+    ['X-mal das Gleiche', /\b\d[\d,.]* times\b/i],
     ['Locked / Stuck', /\b(locked|stuck|trapped)\b/i],
     ['Survival / Days', /\b(\d+\s+(days?|hours?|years?)|day \d+|surviv\w*)\b/i],
     ['What if', /\bwhat if\b/i],
@@ -157,20 +159,23 @@
       const l = library[id] || {}, a = analytics[id] || {}, q = pub[id] || {};
       const v = { id, title: l.title || null, publishedAt: l.publishedAt || null, kind: l.kind || null, hook: l.hook || null, privacy: l.privacy || null };
       for (const k of Object.values(COLS)) v[k] = num(a[k]);
-      v.publicViews = num(q.views);
+      // Die privaten Zahlen hinken 2 bis 3 Tage nach. Für Aufrufe und Likes zählt darum die höhere, also neuere Zahl,
+      // für Abos pro Aufruf aber der gleiche Stand wie die Abos.
+      v.measured = v.views; v.publicViews = num(q.views);
       if (v.publicViews !== null && (v.views === null || v.publicViews > v.views)) v.views = v.publicViews;
-      if (v.likes === null) v.likes = num(q.likes);
+      if (num(q.likes) !== null && (v.likes === null || q.likes > v.likes)) v.likes = num(q.likes);
+      v.stale = v.measured !== null && v.publicViews !== null && v.publicViews > v.measured * 1.4;
       v.length = num(l.durationS) || (v.avd && v.avp ? Math.round(v.avd / (v.avp / 100)) : null);
       v.theme = l.theme || seriesOf(v.title);
       const t = v.publishedAt ? Date.parse(v.publishedAt) : NaN;
       v.ageDays = Number.isFinite(t) ? (now - t) / 864e5 : null;
-      v.subsPer1k = v.subs !== null && v.views ? (v.subs / v.views) * 1000 : null;
+      v.subsPer1k = v.subs !== null && v.measured ? (v.subs / v.measured) * 1000 : null;
       v.likesPer1k = v.likes !== null && v.views ? (v.likes / v.views) * 1000 : null;
       return v;
     });
     const typical = median(list.filter((v) => v.views > 100).map((v) => v.views)) || 0;
-    // Unfertig = jünger als 3 Tage oder (Datum unbekannt) weit unter dem Üblichen.
-    for (const v of list) v.young = v.ageDays !== null ? v.ageDays < 3 : !(v.views >= typical * 0.4);
+    // Unfertig = jünger als 3 Tage, private Zahlen überholt oder (Datum unbekannt) weit unter dem Üblichen.
+    for (const v of list) v.young = v.stale || (v.ageDays !== null ? v.ageDays < 3 : !(v.views >= typical * 0.4));
     return rate(list);
   }
 
@@ -252,20 +257,29 @@
 
   /* ---------- Diagnose: Fakt, Vermutung und Empfehlung getrennt ---------- */
   const fmt = (x, d = 0) => (x === null || x === undefined || !Number.isFinite(x) ? '–' : x.toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g, (m, _, o, s) => (s.lastIndexOf('.') > -1 && o > s.lastIndexOf('.') ? '' : '’')));
+  // Ausgebrochen = klar über allem Üblichen. Aufrufe fallen nie, darum zählen hier auch ganz junge Videos.
+  function breakouts(videos) {
+    const done = videos.filter((x) => !x.young && x.views !== null).map((x) => x.views);
+    if (done.length < 8) return [];
+    const bar = Math.max(median(done) * 2, quantile(done, 0.9) * 1.25);
+    return videos.filter((x) => x.views !== null && x.views >= bar).sort((a, b) => b.views - a.views);
+  }
+  const since = (d) => (d === null ? '' : d < 2 ? ` nach ${Math.max(1, Math.round(d * 24))} Stunden` : d < 30 ? ` nach ${Math.round(d)} Tagen` : '');
+
   function diagnose(videos) {
     const v = videos.filter((x) => !x.young && x.views !== null), out = [];
     if (v.length < 8) return [{ id: 'few', level: 'info', title: 'Noch zu wenig Videos für ein Urteil', fact: `${v.length} ausgewertete Videos. Ab 8 beginnt die Analyse.`, guess: null, action: 'Weiter veröffentlichen, Zahlen täglich sammeln.' }];
-    const views = v.map((x) => x.views), med = median(views), lo = quantile(views, 0.05), hi = quantile(views, 0.95), max = Math.max(...views);
-    if (max < med * 3 && v.length >= 15) {
+    const views = v.map((x) => x.views), med = median(views), lo = quantile(views, 0.05), hi = quantile(views, 0.95), max = Math.max(...views), top = breakouts(videos);
+    if (!top.length && v.length >= 15) {
       out.push({ id: 'plateau', level: 'key', title: `Kein Video kommt über ${fmt(max)} Aufrufe hinaus`,
         fact: `${v.length} Videos, üblich sind ${fmt(lo)} bis ${fmt(hi)} Aufrufe. Das beste hat ${(max / med).toFixed(1)}-mal so viele wie das mittlere.`,
         guess: 'YouTube zeigt jedes Video einer ersten Testgruppe und stoppt danach. Dann entscheidet der erste Moment, ob weiter ausgespielt wird. YouTube bestätigt keine feste Schwelle.',
         action: 'Nicht mehr Videos vom Gleichen machen, sondern deutlich andere Einstiege testen: erstes Bild und erster Satz.' });
-    } else if (max >= med * 3) {
-      const top = v.filter((x) => x.views >= med * 3).sort((a, b) => b.views - a.views);
+    } else if (top.length) {
+      const theme = top.length > 1 && top[0].theme && top.every((x) => x.theme === top[0].theme) ? top[0].theme : null, same = theme ? videos.filter((x) => x.theme === theme && !top.includes(x) && !(x.ageDays < 1)).length : 0;
       out.push({ id: 'breakout', level: 'key', title: top.length === 1 ? 'Ein Video ist ausgebrochen' : `${top.length} Videos sind ausgebrochen`,
-        fact: `${top.slice(0, 3).map((x) => `«${x.title || x.id}» mit ${fmt(x.views)}`).join(', ')} bei einem Median von ${fmt(med)}.`,
-        guess: 'Thema oder Einstieg trafen einen Nerv über die übliche Testgruppe hinaus.', action: 'Sofort 2 bis 3 Varianten mit gleichem Einstieg und neuer Geschichte bauen.' });
+        fact: `${top.slice(0, 3).map((x) => `«${x.title || x.id}» hat${since(x.ageDays)} ${fmt(x.views)} Aufrufe, ${(x.views / med).toFixed(1)}-mal so viele wie üblich`).join('. ')}. Üblich sind ${fmt(lo)} bis ${fmt(hi)}.${same ? ` Die Serie «${theme}» allein erklärt es nicht: ${same} andere Videos daraus liefen normal.` : ''}`,
+        guess: 'Thema oder Einstieg trafen einen Nerv über die übliche Testgruppe hinaus.', action: 'Jetzt 2 bis 3 neue Geschichten mit der gleichen Mechanik bauen und sonst nichts ändern.' });
     }
     const hold = relation(v.map((x) => x.avp), v.map((x) => x.views));
     if (hold.r !== null && Math.abs(hold.r) < 0.25) {
@@ -282,7 +296,7 @@
         fact: `Zusammenhang Länge und echte Aufrufe: ${len.r.toFixed(2)} bei ${len.n} Videos.${g.length ? ` Stärkste Gruppe: ${g[0].name} mit ${fmt(g[0].value)} echten Aufrufen im Median (${g[0].n} Videos).` : ''}`,
         guess: 'Es kann auch am Inhalt liegen: Längere Videos hatten vielleicht einfach die besseren Geschichten.', action: g.length ? `Die nächsten 6 Videos in der Länge ${g[0].name} halten und den Rest unverändert lassen.` : 'Länge gezielt testen.' });
     }
-    const per1k = (sum(v.map((x) => x.subs)) / sum(v.map((x) => x.views))) * 1000;
+    const per1k = (sum(v.map((x) => x.subs)) / sum(v.map((x) => x.measured))) * 1000;
     if (Number.isFinite(per1k) && per1k > 0) {
       const best = v.filter((x) => x.subs !== null).sort((a, b) => b.subs - a.subs).slice(0, 5), share = sum(best.map((x) => x.subs)) / sum(v.map((x) => x.subs));
       out.push({ id: 'subs', level: 'info', title: `${per1k.toFixed(1)} neue Abos pro 1000 Aufrufe`,
@@ -382,7 +396,7 @@
   /* ---------- Kurzfassung für Claude ---------- */
   function brief(s) {
     const v = s.videos || [], done = v.filter((x) => !x.young), L = [];
-    const line = (x) => `${x.title || x.id} | ${x.id} | Aufrufe ${fmt(x.views)} | echt ${fmt(x.engaged)} | angesehen ${fmt(x.avp)} % | Abos ${fmt(x.subs)} | Likes ${fmt(x.likes)} | ${fmt(x.length)} s | Thema ${x.theme || '?'} | Punkte ${x.score === null ? '–' : x.score}`;
+    const line = (x) => `${x.title || x.id} | ${x.id} | Aufrufe ${fmt(x.views)} | echt ${fmt(x.engaged)} | angesehen ${fmt(x.avp)} % | Abos ${fmt(x.subs)} | Likes ${fmt(x.likes)} | ${fmt(x.length)} s${x.ageDays !== null && x.ageDays < 14 ? ` | Alter ${x.ageDays.toFixed(1)} Tage` : ''} | Thema ${x.theme || '?'} | Punkte ${x.score === null ? '–' : x.score}`;
     const m = s.meta || {};
     L.push(`KANAL: ${m.title || '?'} (${m.handle || ''}), ${fmt(num(m.subs))} Abos, ${fmt(num(m.views))} Aufrufe, ${fmt(num(m.videos))} Videos. Stand ${m.asOf || '?'}.`);
     L.push(`MEDIAN pro fertigem Video (${done.length}): Aufrufe ${fmt(median(done.map((x) => x.views)))}, echte Aufrufe ${fmt(median(done.map((x) => x.engaged)))}, angesehen ${fmt(median(done.map((x) => x.avp)))} %.`);
@@ -390,13 +404,13 @@
     const by = done.filter((x) => x.score !== null).sort((a, b) => b.score - a.score);
     L.push('BESTE:\n' + by.slice(0, 8).map(line).join('\n'));
     L.push('SCHWÄCHSTE:\n' + by.slice(-6).map(line).join('\n'));
-    if (v.some((x) => x.young)) L.push('NOCH NICHT AUSGEWERTET (zu jung oder kaum ausgespielt):\n' + v.filter((x) => x.young).map(line).join('\n'));
+    if (v.some((x) => x.young)) L.push('NOCH NICHT AUSGEWERTET (zu jung, oder die privaten Zahlen sind überholt; Aufrufe stimmen):\n' + v.filter((x) => x.young).map(line).join('\n'));
     if ((s.rules || []).length) L.push('REGELN DES KANALS:\n' + s.rules.map((r) => `- ${r.text}`).join('\n'));
     if ((s.radar || []).length) L.push('VIRAL-RADAR (andere Kanäle):\n' + s.radar.slice(0, 12).map((r) => `- «${r.title}» von ${r.channel}: ${fmt(r.views)} Aufrufe${r.times ? `, ${r.times.toFixed(1)}-mal Kanalschnitt` : ''}${r.why ? `. ${r.why}` : ''}`).join('\n'));
     if ((s.tests || []).length) L.push('TESTS:\n' + s.tests.map((t) => `- ${t.name}: ${judge(t, v).text}`).join('\n'));
     return L.join('\n\n');
   }
 
-  return { num, quantile, median, mean, sum, relation, compare, trust, parseAnalytics, parseLibrary, seconds, contrast, seriesOf, buildVideos, lengthBucket, FEATURES, METRICS, WEIGHTS,
+  return { breakouts, num, quantile, median, mean, sum, relation, compare, trust, parseAnalytics, parseLibrary, seconds, contrast, seriesOf, buildVideos, lengthBucket, FEATURES, METRICS, WEIGHTS,
     groups, diagnose, radarScore, radarLevel, normRadar, money, checkTitle, checkScript, judge, growth, views90, brief, fmt };
 });

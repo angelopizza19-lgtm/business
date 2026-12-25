@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const E = createRequire(import.meta.url)('../app/engine.js');
 const DAY = 864e5, MAX_RADAR = 45, KEEP_DAYS = 90;
+const SLOTS = [0, 1, 2, 3, 7, 14, 30]; // Aufrufe im gleichen Alter festhalten, nur so sind junge Videos vergleichbar
 
 /* ---------- Lesen ---------- */
 // Dateien aus db_list (as_file): eine Zeile pro Dokument.
@@ -89,6 +90,8 @@ export const remarkable = (i, now = Date.now()) => i.data.times !== null && (i.d
 /* ---------- Tageslauf ---------- */
 export async function run({ db, args = {}, files = {}, now = Date.now(), opt = {} }) {
   const at = new Date(now).toISOString(), today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Zurich' }).format(now);
+  // Radar und Messungen liegen gesammelt in kanal/radar und kanal/quellen, damit ein Lauf nur wenige Dokumente schreibt.
+  const old = { ...db.radar, ...Object.fromEntries(Object.entries(((db.kanal.radar || {}).data || {}).items || {}).map(([id, data]) => [id, { data }])) };
   const docs = [], log = [], data = (c, id) => (db[c][id] ? db[c][id].data : null);
   const put = (p, d, op = 'set') => { const [c, id] = p.split('/'), v = db[c][id] && db[c][id].version; docs.push({ op: op === 'merge' && !v ? 'set' : op, path: p, data: d, ...(v ? { ifVersion: v } : {}) }); };
   const meta = { ...(data('kanal', 'meta') || {}) }, library = structuredClone((data('kanal', 'library') || {}).items || {}), pub = structuredClone((data('kanal', 'public') || {}).rows || {});
@@ -103,7 +106,8 @@ export async function run({ db, args = {}, files = {}, now = Date.now(), opt = {
   const own = meta.channelId;
   if (own) try {
     const f = parseFeed(await get(`${FEED}channel_id=${own}`, opt));
-    for (const v of f.videos) { if (v.views !== null) pub[v.id] = { views: v.views, likes: v.likes }; const o = library[v.id] || {}; library[v.id] = { ...o, title: v.title, publishedAt: v.publishedAt }; }
+    for (const v of f.videos) { if (v.views !== null) { const d = Math.floor((now - Date.parse(v.publishedAt)) / DAY), was = pub[v.id] || {}, n = Math.max(v.views, was.views || 0); // YouTube liefert je nach Server leicht ältere Stände
+      pub[v.id] = { views: n, likes: Math.max(v.likes || 0, was.likes || 0), days: { ...(was.days || {}), ...(SLOTS.includes(d) ? { [d]: n } : {}) } }; } const o = library[v.id] || {}; library[v.id] = { ...o, title: v.title, publishedAt: v.publishedAt }; }
     log.push(`Öffentliche Zahlen für ${f.videos.length} eigene Videos gelesen.`);
     const none = Object.keys({ ...(analytics.rows || {}), ...pub }).filter((id) => !(library[id] || {}).title).slice(0, 60);
     for (const id of none) try { const j = JSON.parse(await get(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent('https://www.youtube.com/watch?v=' + id)}`, { ...opt, tries: 1 })); if (j.title) { library[id] = { ...(library[id] || {}), title: j.title }; titles++; } } catch { /* privat oder gelöscht */ }
@@ -113,34 +117,38 @@ export async function run({ db, args = {}, files = {}, now = Date.now(), opt = {
   if (Object.keys(pub).length) put('kanal/public', { asOf: at, rows: pub });
 
   /* fremde Kanäle */
-  const fresh = [];
+  const fresh = [], seen = {};
   if (!blocked) for (const [id, q] of Object.entries(db.quellen)) {
-    const s = { ...q.data };
+    const last = (((db.kanal.quellen || {}).data || {}).items || {})[id] || {}, s = { channelId: q.data.channelId || last.channelId || null, name: last.name || q.data.name || null, median: last.median ?? null, checkedAt: null, error: null };
     try {
-      if (!s.channelId) s.channelId = await resolveHandle(s.handle || '@' + id, opt);
-      const f = await shorts(s.channelId, opt), r = radarOf(f, s.channelId, db.radar, now);
+      if (!s.channelId) s.channelId = await resolveHandle(q.data.handle || '@' + id, opt);
+      const f = await shorts(s.channelId, opt), r = radarOf(f, s.channelId, old, now);
       Object.assign(s, { name: f.name || s.name || null, median: r.median, checkedAt: at, error: null });
       fresh.push(...r.items);
     } catch (e) { s.error = e.message === 'Kanal nicht gefunden' ? 'Kanal nicht gefunden, bitte Schreibweise prüfen' : `Nicht erreichbar (${e.message})`; s.checkedAt = at; }
-    put('quellen/' + id, s);
+    seen[id] = s;
   }
-  if (files.viral) for (const x of E.normRadar(files.viral)) { const { id, ...d } = x; fresh.push({ id, data: { ...d, source: 'vidIQ', seenAt: at, why: (data('radar', id) || {}).why || null } }); }
-  const pick = fresh.filter((i) => i.data.source === 'vidIQ' || remarkable(i, now) || db.radar[i.id]).sort((a, b) => (b.data.times || 0) - (a.data.times || 0));
+  if (files.viral) for (const x of E.normRadar(files.viral)) { const { id, ...d } = x; fresh.push({ id, data: { ...d, source: 'vidIQ', seenAt: at, why: ((old[id] || {}).data || {}).why || null } }); }
+  const pick = fresh.filter((i) => i.data.source === 'vidIQ' || remarkable(i, now) || old[i.id]).sort((a, b) => (b.data.times || 0) - (a.data.times || 0));
   const chosen = pick.length > MAX_RADAR ? [...pick.slice(0, MAX_RADAR - 10), ...pick.slice(-10)] : pick;
-  for (const i of chosen) put('radar/' + i.id, i.data);
-  const remove = Object.entries(db.radar).filter(([id, r]) => !chosen.some((c) => c.id === id) && now - Date.parse(r.data.seenAt || r.data.publishedAt) > KEEP_DAYS * DAY).map(([id, r]) => ({ op: 'delete', path: 'radar/' + id, ifVersion: r.version }));
+  const age0 = (r) => now - Date.parse(r.seenAt || r.publishedAt), kept = Object.entries((((db.kanal.radar || {}).data || {}).items) || {}).filter(([, r]) => age0(r) < KEEP_DAYS * DAY);
+  const items = Object.fromEntries([...chosen.map((c) => [c.id, c.data]), ...kept.filter(([id]) => !chosen.some((c) => c.id === id)).sort((a, b) => age0(a[1]) - age0(b[1])).slice(0, 150 - chosen.length)]);
+  if (Object.keys(seen).length) put('kanal/quellen', { asOf: at, items: seen });
+  if (chosen.length) put('kanal/radar', { asOf: at, items });
+  const remove = Object.entries(db.radar).filter(([, r]) => age0(r.data) > KEEP_DAYS * DAY).map(([id, r]) => ({ op: 'delete', path: 'radar/' + id, ifVersion: r.version }));
   if (chosen.length) log.push(`Radar: ${chosen.length} auffällige Videos aus ${Object.keys(db.quellen).length} Kanälen.`);
 
   const st = data('agent', 'status') || {};
   put('agent/status', { ...st, lastRun: at, ...(E.num(args.credits) !== null ? { credits: E.num(args.credits), creditsAt: at } : {}), youtube: blocked ? 'gesperrt' : 'ok', log: [...(st.log || []), ...log.map((text) => ({ at, text }))].slice(-40) });
 
   /* Lagebild für die Analyse */
-  const videos = E.buildVideos({ library, analytics: analytics.rows, pub }, now), radar = Object.values({ ...Object.fromEntries(Object.entries(db.radar).map(([id, r]) => [id, { ...r.data, id }])), ...Object.fromEntries(chosen.map((c) => [c.id, { ...c.data, id: c.id }])) }).sort((a, b) => (b.times || 0) - (a.times || 0));
+  const videos = E.buildVideos({ library, analytics: analytics.rows, pub }, now), radar = Object.values({ ...Object.fromEntries(Object.entries(old).map(([id, r]) => [id, { ...r.data, id }])), ...Object.fromEntries(chosen.map((c) => [c.id, { ...c.data, id: c.id }])) }).sort((a, b) => (b.times || 0) - (a.times || 0));
   const list = (c) => Object.entries(db[c]).map(([id, x]) => ({ id, ...x.data })), days = [...list('verlauf').filter((d) => d.date !== today), ...(E.num(args.aufrufe) !== null ? [{ date: today, subs: meta.subs, views: meta.views }] : [])], g = E.growth(days).slice(-7);
   const age = analytics.asOf ? Math.floor((now - Date.parse(analytics.asOf)) / DAY) : null, noDate = videos.filter((v) => !v.publishedAt).length;
   const brief = [`# Lage am ${today}`, E.brief({ meta, videos, rules: list('regeln'), radar, tests: list('tests') }),
     `WACHSTUM (letzte Messungen):\n${g.map((x) => `- ${x.date}: ${E.fmt(x.views)} Aufrufe, ${E.fmt(x.subs, 1)} Abos pro Tag`).join('\n') || '- erst eine Messung'}`,
-    `RADAR OHNE «WARUM» (bitte ergänzen, höchstens 8):\n${radar.filter((r) => !r.why && r.times >= 3).slice(0, 8).map((r) => `- radar/${r.id}: «${r.title}» von ${r.channel}, ${r.times}-mal Kanalschnitt`).join('\n') || '- nichts'}`,
+    `GLEICHES ALTER (Aufrufe, volle Tage seit Veröffentlichung):\n${Object.entries(pub).filter(([, p]) => p.days && Object.keys(p.days).length).sort((x, y) => ((library[x[0]] || {}).publishedAt < (library[y[0]] || {}).publishedAt ? 1 : -1)).slice(0, 14).map(([i, p]) => `- ${(library[i] || {}).title || i}: ${Object.entries(p.days).map(([d, n]) => `Tag ${d}: ${E.fmt(n)}`).join(', ')}`).join('\n') || '- noch keine Messung'}`,
+    `RADAR OHNE «WARUM» (bitte ergänzen, höchstens 8):\n${radar.filter((r) => !r.why && r.times >= 3).slice(0, 8).map((r) => `- ${r.id}: «${r.title}» von ${r.channel}, ${r.times}-mal Kanalschnitt`).join('\n') || '- nichts'}`,
     `AUFGABEN:\n${list('todos').map((t) => `- [${t.done ? 'x' : ' '}] ${t.text}`).join('\n') || '- keine'}`,
     `LETZTE ANALYSE:\n${(list('berichte').sort((a, b) => (a.at < b.at ? 1 : -1))[0] || {}).text || 'keine'}`,
     `LETZTE NACHRICHTEN DES NUTZERS IM CHAT:\n${((data('chat', 'haupt') || {}).msgs || []).filter((m) => m.r === 'u').slice(-5).map((m) => `- ${m.t}`).join('\n') || '- keine'}`,

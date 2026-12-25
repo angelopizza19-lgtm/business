@@ -75,7 +75,7 @@ ul{margin:0;padding:0;list-style:none}
 .todo b{font-weight:600;display:block}.todo small{font-size:14px;color:var(--soft)}
 .todo+form{margin-top:14px}
 .rules li{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.rules li button{flex:none}.rules+form{margin-top:14px}
+.rules li button{flex:none}.rules li .link{flex:1 1 0}.rules+form{margin-top:14px}
 .rules small{display:block;font-size:14px;color:var(--soft)}
 
 .read{max-width:74ch}.read h3{margin:18px 0 6px}.read h3:first-child{margin-top:0}
@@ -96,7 +96,7 @@ th{text-align:left;font-size:14px;font-weight:600;color:var(--soft);padding:8px 
 td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
 th:not(:first-child),td:not(:first-child){text-align:right;white-space:nowrap}
 .filters{margin-bottom:12px}
-.link{border:0;background:none;padding:6px 0;text-align:left;color:var(--ink);font-weight:600;min-height:40px}
+.link{border:0;background:none;padding:6px 0;text-align:left;color:var(--ink);font-weight:600;min-height:40px;white-space:normal;overflow-wrap:anywhere}.rules li>:first-child{min-width:0}
 .link:hover{background:none;text-decoration:underline}.link small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
 .pts{display:inline-block;min-width:44px;text-align:center;font-weight:700;border-radius:8px;padding:3px 8px;background:var(--tint)}
 .pts.hi{background:var(--teal);color:light-dark(#fff,#04211e)}.pts.lo{background:none;box-shadow:inset 0 0 0 1.5px var(--hot);color:var(--hotink)}

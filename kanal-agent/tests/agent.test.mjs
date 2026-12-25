@@ -43,9 +43,12 @@ test('ganzer Tageslauf: Kanal finden, eigene Titel, Radar, Versionen', async () 
   const r = await run({ db: base(), args: { abos: '12', aufrufe: '1000', videos: '3', credits: '9' }, now: NOW, opt: { fetcher: f, pause: 0 } }), by = Object.fromEntries(r.docs.map((d) => [d.path, d]));
   assert.equal(r.blocked, false);
   assert.deepEqual([by['kanal/meta'].ifVersion, by['kanal/meta'].data.subs, by['verlauf/2026-06-15'].data.views, by['verlauf/2026-06-15'].ifVersion], [3, 12, 1000, undefined]);
+  assert.deepEqual(by['kanal/public'].data.rows[id('o', 1)], { views: 50, likes: 0, days: { 3: 50 } }); assert.match(r.brief, /Mein Video: Tag 3: 50/);
   assert.equal(by['kanal/library'].data.items[id('o', 1)].title, 'Mein Video');
-  assert.deepEqual([by['quellen/bob'].data.channelId, by['quellen/bob'].data.median, by['quellen/bob'].data.error], [OTHER, 100, null]);
-  assert.ok(by['radar/' + list[5].id] && by['radar/' + list[6].id] && !by['radar/' + list[0].id]);
+  const bob = by['kanal/quellen'].data.items.bob, radar = by['kanal/radar'].data.items;
+  assert.deepEqual([bob.channelId, bob.median, bob.error, bob.name], [OTHER, 100, null, 'Bob']);
+  assert.deepEqual(Object.keys(radar).sort(), [list[5].id, list[6].id].sort());
+  assert.ok(r.docs.length <= 7, 'wenige Dokumente pro Lauf');
   assert.equal(by['agent/status'].data.credits, 9); assert.match(r.brief, /RADAR OHNE «WARUM»[^]*Tom & the/);
   assert.ok(!JSON.stringify(r.docs).includes('undefined'));
 });
@@ -56,10 +59,16 @@ test('ohne YouTube läuft alles andere weiter, Quellen bleiben unberührt', asyn
 test('ein unbekannter Kanal meldet einen Fehler statt abzubrechen', async () => {
   const f = answer({ ['channel_id=' + OWN]: feed('Testkanal', []), 'youtube.com/@bob': '<html></html>' });
   const r = await run({ db: base(), now: NOW, opt: { fetcher: f, pause: 0 } });
-  assert.match(r.docs.find((d) => d.path === 'quellen/bob').data.error, /nicht gefunden/);
+  assert.match(r.docs.find((d) => d.path === 'kanal/quellen').data.items.bob.error, /nicht gefunden/);
 });
 test('altes Radar wird aufgeräumt, frisches bleibt', async () => {
   const db = base(); db.quellen = {}; db.radar = { alt: doc({ title: 'x', seenAt: day(120), times: 3 }, 7), neu: doc({ title: 'y', seenAt: day(5), times: 3 }, 1) };
   const r = await run({ db, now: NOW, opt: { fetcher: answer({ ['channel_id=' + OWN]: feed('T', []) }), pause: 0 } });
   assert.deepEqual(r.remove, [{ op: 'delete', path: 'radar/alt', ifVersion: 7 }]);
+});
+test('gesammeltes Radar behält ältere Treffer samt «Warum»', async () => {
+  const db = base(); db.quellen.bob.data.channelId = OTHER;
+  db.kanal.radar = doc({ items: { [list[5].id]: { title: 'x', views: 1520, seenAt: day(1), times: 15, why: 'Starker Einstieg' }, frueher: { title: 'y', views: 5, seenAt: day(20), times: 4 }, uralt: { title: 'z', views: 5, seenAt: day(200), times: 4 } } }, 5);
+  const r = await run({ db, now: NOW, opt: { pause: 0, fetcher: answer({ ['channel_id=' + OWN]: feed('T', []), ['playlist_id=UUSH' + 'b'.repeat(22)]: feed('Bob', list) }) } }), d = r.docs.find((x) => x.path === 'kanal/radar');
+  assert.equal(d.ifVersion, 5); assert.deepEqual(Object.keys(d.data.items).sort(), [list[5].id, list[6].id, 'frueher'].sort()); assert.equal(d.data.items[list[5].id].why, 'Starker Einstieg');
 });

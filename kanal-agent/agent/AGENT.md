@@ -24,7 +24,7 @@ Die App ist ein privates Artefakt mit eigenem Speicher. Slug und Kanal stehen im
    Meldet der Speicher eine veraltete Version, diese Sammlung neu holen, Schritt 4 wiederholen und nochmals schreiben. Nie ohne Version überschreiben.
 6. **Lage lesen.** `.work/heute/lage.md` enthält Befunde, Radar, Tests, Aufgaben und die letzten Fragen im Chat.
 7. **Warum ging es viral?** Für höchstens 8 Radar-Videos ohne «Warum» einen Satz ergänzen: Was im Titel oder Thema neugierig macht und wie es auf den eigenen Kanal passt.
-   Nur aus Titel, Länge und Zahlen ableiten und als Vermutung formulieren. Mit `db_write` (`update`, Feld `why`) speichern.
+   Nur aus Titel, Länge und Zahlen ableiten und als Vermutung formulieren. Gesammelt mit einem `db_write` speichern: `update` auf `kanal/radar`, Daten `{items: {<videoId>: {why: "…"}}}`, Version aus dem letzten Schreiben.
 8. **Analyse schreiben.** `berichte/<JJJJ-MM-TT>` mit `{at, by: "agent", text}`. Genau diese Überschriften:
    `## Das Wichtigste`, `## Läuft gut`, `## Läuft schlecht`, `## Vermutung`, `## Als Nächstes` (nummeriert, 1 bis 3 Punkte).
    Höchstens 200 Wörter. Jede Zahl muss in `lage.md` stehen. Belastbar, Tendenz und Vermutung klar trennen.

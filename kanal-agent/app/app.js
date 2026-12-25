@@ -80,13 +80,24 @@ function connect(db) {
   const timer = setTimeout(() => fail('Die Daten antworten noch nicht. Die Seite versucht es weiter.'), 10000);
   for (const c of COLLECTIONS) {
     db.collection(c).onSnapshot((snap) => {
-      S[c] = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
+      const docs = snap.docs.map((d) => ({ ...d.data(), id: d.id }));
+      if (c in raw) raw[c] = docs; else S[c] = docs;
       S.loaded.add(c);
       if (S.loaded.size === COLLECTIONS.length) clearTimeout(timer);
       if (c === 'kanal') rebuild();
+      if (c === 'kanal' || c in raw) merge();
       paint();
     }, () => { clearTimeout(timer); fail('Die Verbindung zum Speicher ist weg. Lade die Seite neu.'); });
   }
+}
+// Der Agent legt Radar und Messungen gesammelt unter «kanal» ab, die App schreibt einzelne Einträge. Hier kommt beides zusammen.
+const raw = { radar: [], quellen: [] };
+function merge() {
+  const by = {};
+  for (const r of [...raw.radar, ...Object.entries(one('kanal', 'radar').items || {}).map(([id, r]) => ({ ...r, id }))]) if (!by[r.id] || (r.seenAt || '') > (by[r.id].seenAt || '')) by[r.id] = { ...r, why: r.why || (by[r.id] || {}).why || null };
+  S.radar = Object.values(by);
+  const seen = one('kanal', 'quellen').items || {};
+  S.quellen = raw.quellen.map((q) => ({ ...q, ...(seen[q.id] || {}) }));
 }
 function fail(text) { S.error = text; paint(); }
 function rebuild() {
@@ -304,15 +315,17 @@ async function fetchTitles() {
 
 /* ---------- Überblick ---------- */
 function scene(list) {
-  const v = list.filter((x) => !x.young && x.views).map((x) => x.views), max = v.length ? Math.max(...v) : 1, G = 262, T = 58;
-  const steps = v.length ? Array.from({ length: 9 }, (_, i) => E.quantile(v, i / 8)) : [];
+  // Die Decke ist das bisher Übliche. Ausgebrochene Videos stossen als orange Balken hindurch.
+  const top = E.breakouts(list).slice(0, 2).map((x) => x.views).reverse(), v = list.filter((x) => !x.young && x.views && !top.includes(x.views)).map((x) => x.views), limit = v.length ? Math.max(...v) : 1, max = top.length ? top[top.length - 1] : limit, G = 262, T = top.length ? 40 : 58;
+  const steps = v.length ? [...Array.from({ length: 9 - top.length }, (_, i) => E.quantile(v, i / (8 - top.length))), ...top] : [], ceil = G - (limit / max) * (G - T);
   const ink = '#0a2b2a', limb = (d, c) => [sv('path', { d, fill: 'none', stroke: ink, 'stroke-width': 22, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }), sv('path', { d, fill: 'none', stroke: c, 'stroke-width': 14, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })];
   const hoodie = '#d3dcdb', skin = '#ffe9d2';
   return sv('svg', { viewBox: '0 0 540 270' },
     sv('path', { d: `M0 ${G}h540v8H0z`, fill: '#04403b' }),
-    steps.map((x, i) => { const h = (x / max) * (G - T); return sv('rect', { x: 6 + i * 38, y: G - h, width: 31, height: h, rx: 5, fill: i === 8 ? '#ff8a45' : '#a9e0d8' }); }),
-    sv('line', { x1: 0, x2: 540, y1: T, y2: T, stroke: '#fff', 'stroke-width': 3, 'stroke-dasharray': '10 8' }),
-    steps.length ? sv('text', { x: 0, y: 42, fill: '#fff', style: 'font:600 22px Fredoka,sans-serif' }, `Bisher höchstens ${fmt(max)} Aufrufe`) : null,
+    steps.map((x, i) => { const h = (x / max) * (G - T); return sv('rect', { x: 6 + i * 38, y: G - h, width: 31, height: h, rx: 5, fill: i >= (top.length ? 9 - top.length : 8) ? '#ff8a45' : '#a9e0d8' }); }),
+    sv('line', { x1: 0, x2: top.length ? 352 : 540, y1: ceil, y2: ceil, stroke: '#fff', 'stroke-width': 3, 'stroke-dasharray': '10 8' }),
+    steps.length ? sv('text', { x: 0, y: ceil - 16, fill: '#fff', style: 'font:600 22px Fredoka,sans-serif' }, `${top.length ? 'Sonst' : 'Bisher'} höchstens ${fmt(limit)}${top.length ? '' : ' Aufrufe'}`) : null,
+    top.length ? sv('text', { x: 341, y: T - 12, 'text-anchor': 'end', fill: '#fff', style: 'font:600 24px Fredoka,sans-serif' }, fmt(max)) : null,
     sv('ellipse', { cx: 446, cy: G + 2, rx: 62, ry: 7, fill: '#032f2b' }),
     sv('g', { class: 'jump' },
       limb('M436 214v36', '#3f5f8f'), limb('M460 214v36', '#3f5f8f'),
@@ -326,9 +339,9 @@ function scene(list) {
       sv('path', { d: 'M409 130a39 39 0 0 1 78 0z', fill: '#19b5a5', stroke: ink, 'stroke-width': 4.5, 'stroke-linejoin': 'round' }),
       sv('path', { d: 'M407 124h82v11h-82z', fill: '#0c8f83', stroke: ink, 'stroke-width': 4, 'stroke-linejoin': 'round' }),
       sv('circle', { cx: 448, cy: 88, r: 11, fill: '#ff7a2f', stroke: ink, 'stroke-width': 4 }),
-      sv('path', { d: 'M428 145l12 5M468 145l-12 5', stroke: ink, 'stroke-width': 4, 'stroke-linecap': 'round' }),
+      sv('path', { d: top.length ? 'M428 146q6-6 12-1M456 145q6-5 12 1' : 'M428 145l12 5M468 145l-12 5', fill: 'none', stroke: ink, 'stroke-width': 4, 'stroke-linecap': 'round' }),
       sv('circle', { cx: 436, cy: 154, r: 3.6, fill: ink }), sv('circle', { cx: 460, cy: 154, r: 3.6, fill: ink }),
-      sv('rect', { x: 438, y: 161, width: 20, height: 7, rx: 3, fill: '#fff', stroke: ink, 'stroke-width': 2.5 })));
+      top.length ? sv('path', { d: 'M435 160h26q-2 13-13 13t-13-13z', fill: '#fff', stroke: ink, 'stroke-width': 3, 'stroke-linejoin': 'round' }) : sv('rect', { x: 438, y: 161, width: 20, height: 7, rx: 3, fill: '#fff', stroke: ink, 'stroke-width': 2.5 })));
 }
 const kpi = (name, value, sub) => el('div', null, el('dt', null, name), el('dd', null, value), sub ? el('dd', null, sub) : null);
 function overview() {
@@ -338,26 +351,26 @@ function overview() {
     $('u-titel').textContent = S.loaded.has('kanal') || S.error ? 'Hier steht bald, was du ändern musst' : 'Einen Moment';
     $('u-fakt').textContent = S.loaded.has('kanal') ? 'Geh auf «Agent» und hol deine Zahlen.' : '';
   } else {
-    const a = one('kanal', 'analytics');
-    $('u-stand').textContent = `${m.title || 'Dein Kanal'}, Zahlen vom ${when(a.asOf || m.asOf)}${S.error ? '. ' + S.error : ''}`;
+    const a = one('kanal', 'analytics'), p = one('kanal', 'public');
+    $('u-stand').textContent = `${m.title || 'Dein Kanal'}, Zahlen vom ${when([a.asOf, m.asOf, p.asOf].filter(Boolean).sort().pop())}${S.error ? '. ' + S.error : ''}`;
     $('u-titel').textContent = d[0].title; $('u-fakt').textContent = d[0].fact;
     $('u-tun').textContent = d[0].action; $('u-tun').hidden = false;
   }
   fill($('u-bild'), scene(v));
   const per = (x) => (last && x !== null && x !== undefined ? `${x >= 0 ? '+' : '−'}${fmt(Math.abs(x), x % 1 && Math.abs(x) < 10 ? 1 : 0)} pro Tag` : null);
   fill($('u-kpi'), v.length ? [kpi('Abos', fmt(E.num(m.subs)), last ? per(last.subs) : null), kpi('Aufrufe insgesamt', fmt(E.num(m.views)), last ? per(last.views) : null),
-    kpi('Echte Aufrufe, mittleres Video', fmt(E.median(done.map((x) => x.engaged)))), kpi('Abos pro 1000 Aufrufe', fmt((E.sum(done.map((x) => x.subs)) / (E.sum(done.map((x) => x.views)) || 1)) * 1000, 1))] : []);
+    kpi('Echte Aufrufe, mittleres Video', fmt(E.median(done.map((x) => x.engaged)))), kpi('Abos pro 1000 Aufrufe', fmt((E.sum(done.map((x) => x.subs)) / (E.sum(done.map((x) => x.measured)) || 1)) * 1000, 1))] : []);
 
   const metric = $('u-zahl').value, byDate = $('u-folge').value === 'date';
   let list = v.filter((x) => x[metric] !== null && x[metric] !== undefined);
   const missing = byDate ? list.filter((x) => !x.publishedAt).length : 0;
   if (byDate) list = list.filter((x) => x.publishedAt).sort((a, b) => (a.publishedAt < b.publishedAt ? -1 : 1)); else list.sort((a, b) => b[metric] - a[metric]);
   if (list.length) {
-    const best = Math.max(...list.map((x) => x[metric])), med = E.median(list.filter((x) => !x.young).map((x) => x[metric]));
+    const best = Math.max(...list.filter((x) => metric === 'views' || !x.young).map((x) => x[metric])), med = E.median(list.filter((x) => !x.young).map((x) => x[metric]));
     const name = metric === 'score' ? 'Punkte' : E.METRICS[metric].name;
-    bars($('u-balken'), list.map((x) => ({ v: x[metric], big: val(metric, x[metric]), lines: [nameOf(x), x.publishedAt ? day(x.publishedAt) : null, x.young ? 'noch nicht ausgewertet' : null], tone: x.young ? 'dim' : x[metric] === best ? 'hot' : '', pick: () => openVideo(x.id) })),
+    bars($('u-balken'), list.map((x) => ({ v: x[metric], big: val(metric, x[metric]), lines: [nameOf(x), x.publishedAt ? day(x.publishedAt) : null, x.young ? 'noch nicht ausgewertet' : null], tone: x[metric] === best ? 'hot' : x.young ? 'dim' : '', pick: () => openVideo(x.id) })),
       { ref: med !== null ? { v: med, name: 'Mitte' } : null, label: `${name} für ${list.length} Videos, Mitte ${val(metric, med)}, bestes ${val(metric, best)}` });
-    $('u-balken-text').textContent = `${list.length} Videos. Antippen zeigt die Details. Blass heisst noch zu jung für ein Urteil.${missing ? ` Bei ${missing} Videos fehlt das Datum.` : ''}`;
+    $('u-balken-text').textContent = `${list.length} Videos. Antippen zeigt die Details. Blass heisst: noch zu jung für ein Urteil.${missing ? ` Bei ${missing} Videos fehlt das Datum.` : ''}`;
   } else { charts.delete($('u-balken')); fill($('u-balken'), el('p', { class: 'empty' }, missing ? 'Für diese Ansicht fehlen noch die Veröffentlichungsdaten. Hol sie unter «Videos».' : 'Sobald Zahlen da sind, siehst du hier jedes Video als Balken.')); $('u-balken-text').textContent = ''; }
 
   todos(d);
@@ -373,7 +386,7 @@ function todos(d) {
   const open = S.todos.filter((t) => !t.done).sort((a, b) => (a.rank || 9) - (b.rank || 9) || (a.at < b.at ? 1 : -1)), done = S.todos.filter((t) => t.done).sort((a, b) => ((a.doneAt || '') < (b.doneAt || '') ? 1 : -1)).slice(0, 2);
   const row = (t) => el('li', null, el('input', { type: 'checkbox', checked: !!t.done, 'data-k': t.id, 'aria-label': t.done ? 'Wieder öffnen' : 'Erledigt', onchange: (e) => quietly(save('todos/' + t.id, { done: e.target.checked, doneAt: e.target.checked ? new Date().toISOString() : null })) }),
     el('div', null, t.done ? el('s', null, t.text) : el('b', null, t.text), t.why && !t.done ? el('small', null, t.why) : null));
-  const known = new Set(S.todos.map((t) => t.text)), tips = d.filter((x) => x.action && !known.has(x.action)).slice(0, Math.max(0, 3 - open.length));
+  const known = new Set(S.todos.map((t) => t.text)), tips = d.filter((x) => x.action && !known.has(x.action)).slice(0, open.length > 1 ? 0 : 3 - open.length);
   fill($('u-todos'), open.slice(0, 5).map(row), tips.map((x) => el('li', null, el('span'), el('div', null, el('b', null, x.action), el('small', null, x.title), el('div', null, el('button', { class: 'quiet', 'data-k': 'tip-' + x.id, onclick: () => quietly(save('todos/' + newId(), { text: x.action, why: x.title, at: new Date().toISOString(), done: false })) }, 'Als Aufgabe merken'))))),
     done.map(row), !open.length && !tips.length && !done.length ? el('li', null, el('span'), 'Nichts offen.') : null);
 }
@@ -445,7 +458,7 @@ function drawVideo() {
   fill($('d-link'), el('a', { href: yt(v.id), target: '_blank', rel: 'noopener' }, 'Auf YouTube ansehen'), v.publishedAt ? `, veröffentlicht ${when(v.publishedAt)}` : null);
   const num = (n, x) => el('div', null, el('dt', null, n), el('dd', null, x));
   fill($('d-werte'), el('dl', { class: 'nums' }, num('Punkte', v.score === null ? '–' : String(v.score)), num('Aufrufe', fmt(v.views)), num('Echte Aufrufe', fmt(v.engaged)), num('Neue Abos', fmt(v.subs)), num('Länge', val('length', v.length)), num('Kommentare', fmt(v.comments))),
-    v.young ? el('p', { class: 'empty' }, 'Noch zu jung oder kaum ausgespielt. Punkte gibt es ab etwa 3 Tagen.') : el('div', { class: 'bars' }, Object.entries(v.parts).map(([k, p]) => el('div', null, el('b', null, E.METRICS[k].name), el('span', null, val(k, v[k])), el('div', { class: 'track' }, el('i', { style: `width:${Math.max(1, p)}%` })), el('small', null, `besser als ${p} % deiner Videos, Mitte ${val(k, med(k))}`)))));
+    v.young ? el('p', { class: 'empty' }, 'Noch keine Punkte: Die privaten Zahlen von YouTube kommen 2 bis 3 Tage verspätet.') : el('div', { class: 'bars' }, Object.entries(v.parts).map(([k, p]) => el('div', null, el('b', null, E.METRICS[k].name), el('span', null, val(k, v[k])), el('div', { class: 'track' }, el('i', { style: `width:${Math.max(1, p)}%` })), el('small', null, `besser als ${p} % deiner Videos, Mitte ${val(k, med(k))}`)))));
 }
 
 /* ---------- Was wirkt ---------- */
@@ -482,7 +495,7 @@ function viral() {
     .filter((r) => (mode === 'all' ? true : mode === 'low' ? r.times !== null && r.times <= 0.7 && !(old(r) < 3) : r.times === null || r.times >= 1.5))
     .sort((a, b) => (mode === 'low' ? a.times - b.times : (b.times || 0) - (a.times || 0)));
   fill($('r-karten'), list.length ? list.slice(0, 48).map((r) => el('article', { class: 'card' }, el('div', { class: 'big' }, r.times === null || r.times === undefined ? `${fmt(r.views)} ` : `${fmt(r.times, r.times < 10 ? 1 : 0)}× `, el('small', null, r.times === null || r.times === undefined ? 'Aufrufe' : 'so viel wie üblich')),
-    el('h3', null, r.title), el('p', null, [r.channel, `${fmt(r.views)} Aufrufe`, age(r.publishedAt), r.vph ? `${fmt(r.vph)} pro Stunde` : null].filter(Boolean).join(', ')), r.why ? el('p', null, el('b', null, 'Warum: '), r.why) : null,
+    el('h3', null, r.title), el('p', null, [r.channel, `${fmt(r.views)} Aufrufe`, age(r.publishedAt), r.vph ? `${fmt(r.vph)} pro Stunde` : null].filter(Boolean).join(', ')), r.why ? el('p', null, el('b', null, 'Vermutlich: '), r.why) : null,
     el('div', { class: 'row' }, el('button', { 'data-k': 'i' + r.id, onclick: (e) => fromRadar(r, e.currentTarget) }, 'Idee für mich'), el('a', { href: yt(r.id), target: '_blank', rel: 'noopener' }, 'Ansehen')), el('div', { class: 'read', id: 'ri-' + r.id })))
     : el('p', { class: 'empty' }, S.radar.length ? 'Nichts in dieser Auswahl.' : 'Der Radar ist noch leer. Starte oben eine Suche oder füge unten Kanäle hinzu, die der Agent täglich anschaut.'));
   groupBars($('r-gruppen'), E.groups(S.radar.map((r) => ({ ...r, theme: E.seriesOf(r.title), times: E.num(r.times) })), $('r-merkmal').value, 'times'), 'times', 'Ab den ersten Radar-Videos siehst du hier, welche Titel und Themen über dem Kanalschnitt liegen.');
