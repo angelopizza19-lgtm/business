@@ -1,7 +1,7 @@
 {
  "versione": 5,
  "inizio": "2026-12-22",
- "ultimo_giorno": "2026-12-24",
+ "ultimo_giorno": "2026-12-25",
  "mese": "2026-12",
  "tendenze": {
   "SPY": 0.4,
@@ -31,7 +31,7 @@
    },
    "operazioni": 5,
    "costi": 15.925,
-   "massimo": 10007.30955868063
+   "massimo": 10021.80396019401
   },
   "mix_v4": {
    "contanti": 3700.0,
@@ -43,7 +43,7 @@
    },
    "operazioni": 4,
    "costi": 12.6,
-   "massimo": 10025.290285147837
+   "massimo": 10062.81045254966
   },
   "azioni": {
    "contanti": 0.0,
@@ -52,7 +52,7 @@
    },
    "operazioni": 1,
    "costi": 20.0,
-   "massimo": 10060.462881880298
+   "massimo": 10139.775119893051
   },
   "solo_btc": {
    "contanti": 10000.0,
@@ -68,7 +68,7 @@
    },
    "operazioni": 1,
    "costi": 85.0,
-   "massimo": 10000.0
+   "massimo": 10361.381449735518
   }
  }
 }
