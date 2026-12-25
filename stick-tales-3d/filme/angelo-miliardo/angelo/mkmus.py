@@ -17,7 +17,7 @@ sfx=[[c('s2',.3),'pop',.5],[w('s2','portafoglio',-.35),'pop',.6],[w('s2','vuoto'
 [c('t2',.2),'click' if False else 'cork',.8],[c('t3',-.1),'down',.8],[c('t4',.5),'thump',.7],[w('t4','riprova',.18),'cork',.8],[c('t5',.1),'up',.7],[c('t5',1.6),'ding',.5],[c('y1'),'ding',.4],[w('y2','iscrivetevi',.1),'pop',.6]]+[[w('y3','undici',-.2+.42*i),'pop',.5] for i in range(4)]+[[w('y4','dieci',-.6),'swell',.5],[w('y4','dieci',-.1),'crash',.5],[w('y4','dieci'),'up',.7],
 [c('r1',.1),'sleigh',.4],[c('r2'),'whoosh',.4],[w('r2','piscina',-.1),'splash',.5],[w('r2','macchina',-.1),'whoosh',.6],[w('r4','cento'),'thump',.6],[w('r4','cinquecento'),'thump',.7],[w('r4','miliardo',-.1),'crash',.55],[w('r4','miliardo'),'bell',.6],
 [c('c1',.2),'gong',.3],[w('c1','mattia'),'boom',.5],[c('c3'),'boom',.5],[w('c4','no',-.05),'slap',1.0],[c('c5',1.2),'ratchet',.8],[c('c5',1.35),'slide:900:350:0.4',.25],[c('c7',.45),'whoosh',.35],[c('c8',.45),'whoosh',.35],[c('c9',.1),'guiro',.5],[c('h2',.75),'boom',.7],
-[c('h4',.55),'clink',.7],[c('h6'),'whoosh',.6],[c('h6',.05),'boing',.6],[e('h6',.8),'thump',.8],[c('h8',1.35),'pop',.6],[w('h9','pizza'),'ding',.6],[e('e3',.35),'bell',.6],[e('e3',.35),'crash',.35]])
+[c('h4',.55),'clink',.7],[c('h6'),'whoosh',.6],[c('h6',.05),'boing',.6],[e('h6',.8),'thump',.8],[c('h8',1.35),'pop',.6],[w('h9','peroni'),'ding',.6],[e('e3',.35),'bell',.6],[e('e3',.35),'crash',.35]])
 json.dump(m,open(Z+'music.json','w'))
 # V2: due scoppi irregolari per giro (45 gradi)
 sr=48000; n=int(T['dur']*sr); t=np.arange(n)/sr; def_=lambda P:np.interp(t,[p[0] for p in P],[p[1] for p in P])

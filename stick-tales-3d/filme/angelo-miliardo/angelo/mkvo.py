@@ -2,7 +2,7 @@ import json,sys,os
 Z=os.path.dirname(os.path.abspath(__file__))+'/'; sys.path.insert(0,Z+'../kit')
 # solo voci italiane (Nicola, Sara) + una goccia di timbro diverso per Mattia; fonemi sempre italiani
 V=dict(N=('im_nicola*.85+if_sara*.15',0,.97),A=('im_nicola*.6+if_sara*.4',1,1.0),M=('im_nicola*.7+hm_omega*.3',0,.92),C=('im_nicola*1',-2.5,.92))
-IRP={"Uagliò! Posa sta pistola. Mo mo!":"/waʎʎˈɔ! pˈɔza sta pistˈɔla! mˈɔ, mˈɔ!/","Io so Cumbandonio. E mo te porto a fà nu giro.":"/ˈio sˈɔ kumbandˈɔnjə. e mˈɔ, te pˈɔrtə a fˈa nu dʒˈirə./","Statte quieto, Angelo. A chisto ce penzo io.":"/stˈatte kwjˈetə, ˈandʒelo. a kkˈistə, tʃe pˈɛndzə ˈio./","No. M'abbasta na pizza.":"/nˈɔ! m abbˈasta, na pˈittsa./"}
+IRP={"Uagliò! Posa sta pistola. Mo mo!":"/waʎʎˈɔ! pˈɔza sta pistˈɔla! mˈɔ, mˈɔ!/","Io so Cumbandonio. E mo te porto a fà nu giro.":"/ˈio sˈɔ kumbandˈɔnjə. e mˈɔ, te pˈɔrtə a fˈa nu dʒˈirə./","Statte quieto, Angelo. A chisto ce penzo io.":"/stˈatte kwjˈetə, ˈandʒelo. a kkˈistə, tʃe pˈɛndzə ˈio./","No. A me m'abbasta na birra Peroni.":"/nˈɔ! m abbˈasta, na pˈittsa./"}
 L=[ # id, chi, testo, pausa dopo, extra
 ('s1','N',"Questa è la storia di Angelo.",.15),
 ('s2','N',"Occhiali neri, capelli marroni, e il portafoglio vuoto.",.45),
@@ -44,7 +44,7 @@ L=[ # id, chi, testo, pausa dopo, extra
 ('h6','M',"No, no! Mettimi giù!",.9),
 ('h7','C',"Statte quieto, Angelo. A chisto ce penzo io.",.4),
 ('h8','A',"Grazie, Cumbandonio! Vuoi un milione?",.4),
-('h9','C',"No. M'abbasta na pizza.",.9),
+('h9','C',"No. A me m'abbasta na birra Peroni.",.9),
 ('e1','N',"E così Cumbandonio porta via Mattia, e Angelo è salvo.",.6),
 ('e2','N',"Perché i soldi vanno e vengono.",.3),
 ('e3','N',"Ma un amico con una Harley vale più di un miliardo.",.4)]
