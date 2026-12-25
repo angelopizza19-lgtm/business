@@ -1,11 +1,11 @@
 {
-"narrator": "sup:8",
+"narrator": "im_nicola*.85+if_sara*.15",
 "speed": 1.0,
 "tail": 3.2,
 "lines": [
 {
 "t": "Questa è la storia di Angelo.",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.15,
@@ -13,7 +13,7 @@
 },
 {
 "t": "Occhiali neri, capelli marroni, e il portafoglio vuoto.",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.45,
@@ -21,7 +21,7 @@
 },
 {
 "t": "Ciao a tutti! Io sono Angelo, e oggi ho esattamente due euro.",
-"v": "sup:5",
+"v": "im_nicola*.6+if_sara*.4",
 "pitch": 1,
 "sp": 1.0,
 "gap": 0.4,
@@ -29,7 +29,7 @@
 },
 {
 "t": "Ma vi giuro una cosa: io divento ricco!",
-"v": "sup:5",
+"v": "im_nicola*.6+if_sara*.4",
 "pitch": 1,
 "sp": 1.0,
 "gap": 0.5,
@@ -37,7 +37,7 @@
 },
 {
 "t": "Così Angelo comincia a lavorare. Consegna pizze.",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.2,
@@ -45,7 +45,7 @@
 },
 {
 "t": "Con il sole, al tramonto,",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.12,
@@ -53,7 +53,7 @@
 },
 {
 "t": "e perfino sotto la neve.",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.4,
@@ -61,7 +61,7 @@
 },
 {
 "t": "Cento euro! È un inizio.",
-"v": "sup:5",
+"v": "im_nicola*.6+if_sara*.4",
 "pitch": 1,
 "sp": 1.0,
 "gap": 0.5,
@@ -69,7 +69,7 @@
 },
 {
 "t": "Poi scopre il trading.",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.25,
@@ -77,7 +77,7 @@
 },
 {
 "t": "Compro!",
-"v": "sup:5",
+"v": "im_nicola*.6+if_sara*.4",
 "pitch": 1,
 "sp": 1.0,
 "gap": 0.35,
@@ -85,7 +85,7 @@
 },
 {
 "t": "No, no, no! Perché scende?",
-"v": "sup:5",
+"v": "im_nicola*.6+if_sara*.4",
 "pitch": 1,
 "sp": 1.0,
 "gap": 0.45,
@@ -93,7 +93,7 @@
 },
 {
 "t": "La prima volta perde quasi tutto. Però lui studia, sbaglia, e riprova.",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.35,
@@ -101,7 +101,7 @@
 },
 {
 "t": "Sale! Sale! Guardate come sale!",
-"v": "sup:5",
+"v": "im_nicola*.6+if_sara*.4",
 "pitch": 1,
 "sp": 1.0,
 "gap": 0.6,
@@ -109,7 +109,7 @@
 },
 {
 "t": "E ogni sera racconta tutto su YouTube.",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.3,
@@ -117,7 +117,7 @@
 },
 {
 "t": "Ragazzi, benvenuti sul mio canale! Iscrivetevi!",
-"v": "sup:5",
+"v": "im_nicola*.6+if_sara*.4",
 "pitch": 1,
 "sp": 1.0,
 "gap": 0.4,
@@ -125,7 +125,7 @@
 },
 {
 "t": "Il primo video fa dodici visualizzazioni. Undici sono di sua mamma.",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.5,
@@ -133,7 +133,7 @@
 },
 {
 "t": "Poi, una mattina, dieci milioni!",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.7,
@@ -141,7 +141,7 @@
 },
 {
 "t": "E arrivano i soldi. Tanti soldi.",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.3,
@@ -149,7 +149,7 @@
 },
 {
 "t": "La villa, la piscina, la macchina d'oro.",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.35,
@@ -157,7 +157,7 @@
 },
 {
 "t": "Mamma! Ce l'ho fatta!",
-"v": "sup:5",
+"v": "im_nicola*.6+if_sara*.4",
 "pitch": 1,
 "sp": 1.0,
 "gap": 0.45,
@@ -165,7 +165,7 @@
 },
 {
 "t": "Cento milioni. Cinquecento milioni. E alla fine, un miliardo!",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 1.0,
@@ -173,7 +173,7 @@
 },
 {
 "t": "Ma proprio in quel momento arriva un signore. Si chiama Mattia.",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.5,
@@ -181,23 +181,23 @@
 },
 {
 "t": "Ciao, Angelo. Che bella montagna di soldi.",
-"v": "sup:7",
-"pitch": -0.5,
-"sp": 0.93,
+"v": "im_nicola*.7+hm_omega*.3",
+"pitch": 0,
+"sp": 0.92,
 "gap": 0.35,
 "db": 0
 },
 {
 "t": "Dammi un miliardo.",
-"v": "sup:7",
-"pitch": -0.5,
-"sp": 0.93,
+"v": "im_nicola*.7+hm_omega*.3",
+"pitch": 0,
+"sp": 0.92,
 "gap": 0.6,
 "db": 0
 },
 {
 "t": "Un miliardo? No!",
-"v": "sup:5",
+"v": "im_nicola*.6+if_sara*.4",
 "pitch": 1,
 "sp": 1.0,
 "gap": 0.6,
@@ -205,15 +205,15 @@
 },
 {
 "t": "No? Allora te lo chiedo un'altra volta.",
-"v": "sup:7",
-"pitch": -0.5,
-"sp": 0.93,
+"v": "im_nicola*.7+hm_omega*.3",
+"pitch": 0,
+"sp": 0.92,
 "gap": 0.9,
 "db": 0
 },
 {
 "t": "Angelo ha paura.",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.4,
@@ -221,7 +221,7 @@
 },
 {
 "t": "Angelo guarda a destra.",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.6,
@@ -229,7 +229,7 @@
 },
 {
 "t": "Poi guarda a sinistra.",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.6,
@@ -237,7 +237,7 @@
 },
 {
 "t": "Non c'è nessuno.",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.4,
@@ -245,7 +245,7 @@
 },
 {
 "t": "Aiuto! Qualcuno mi aiuti!",
-"v": "sup:5",
+"v": "im_nicola*.6+if_sara*.4",
 "pitch": 1,
 "sp": 1.0,
 "gap": 1.3,
@@ -253,15 +253,15 @@
 },
 {
 "t": "Che cos'è questo rumore?",
-"v": "sup:7",
-"pitch": -0.5,
-"sp": 0.93,
+"v": "im_nicola*.7+hm_omega*.3",
+"pitch": 0,
+"sp": 0.92,
 "gap": 1.0,
 "db": 0
 },
 {
 "t": "È lui. Cumbandonio!",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.3,
@@ -269,7 +269,7 @@
 },
 {
 "t": "Il presidente del motoclub Easy Rider!",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 1.5,
@@ -277,47 +277,47 @@
 },
 {
 "t": "Uagliò! Posa sta pistola. Mo mo!",
-"v": "sup:6",
-"pitch": -3.5,
-"sp": 0.88,
+"v": "im_nicola*1",
+"pitch": -2.5,
+"sp": 0.92,
 "gap": 0.5,
 "db": 1
 },
 {
 "t": "E tu, chi saresti?",
-"v": "sup:7",
-"pitch": -0.5,
-"sp": 0.93,
+"v": "im_nicola*.7+hm_omega*.3",
+"pitch": 0,
+"sp": 0.92,
 "gap": 0.4,
 "db": 0
 },
 {
 "t": "Io so Cumbandonio. E mo te porto a fà nu giro.",
-"v": "sup:6",
-"pitch": -3.5,
-"sp": 0.88,
+"v": "im_nicola*1",
+"pitch": -2.5,
+"sp": 0.92,
 "gap": 0.6,
 "db": 1
 },
 {
 "t": "No, no! Mettimi giù!",
-"v": "sup:7",
-"pitch": -0.5,
-"sp": 0.93,
+"v": "im_nicola*.7+hm_omega*.3",
+"pitch": 0,
+"sp": 0.92,
 "gap": 0.9,
 "db": 0
 },
 {
 "t": "Statte quieto, Angelo. A chisto ce penzo io.",
-"v": "sup:6",
-"pitch": -3.5,
-"sp": 0.88,
+"v": "im_nicola*1",
+"pitch": -2.5,
+"sp": 0.92,
 "gap": 0.4,
 "db": 1
 },
 {
 "t": "Grazie, Cumbandonio! Vuoi un milione?",
-"v": "sup:5",
+"v": "im_nicola*.6+if_sara*.4",
 "pitch": 1,
 "sp": 1.0,
 "gap": 0.4,
@@ -325,15 +325,15 @@
 },
 {
 "t": "No. M'abbasta na pizza.",
-"v": "sup:6",
-"pitch": -3.5,
-"sp": 0.88,
+"v": "im_nicola*1",
+"pitch": -2.5,
+"sp": 0.92,
 "gap": 0.9,
 "db": 1
 },
 {
 "t": "E così Cumbandonio porta via Mattia, e Angelo è salvo.",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.6,
@@ -341,7 +341,7 @@
 },
 {
 "t": "Perché i soldi vanno e vengono.",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.3,
@@ -349,7 +349,7 @@
 },
 {
 "t": "Ma un amico con una Harley vale più di un miliardo.",
-"v": "sup:8",
+"v": "im_nicola*.85+if_sara*.15",
 "pitch": 0,
 "sp": 0.97,
 "gap": 0.4,

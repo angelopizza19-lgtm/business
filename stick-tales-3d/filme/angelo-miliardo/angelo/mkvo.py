@@ -1,6 +1,8 @@
 import json,sys,os
 Z=os.path.dirname(os.path.abspath(__file__))+'/'; sys.path.insert(0,Z+'../kit')
-V=dict(N=('sup:8',0,.97),A=('sup:5',1,1.0),M=('sup:7',-.5,.93),C=('sup:6',-3.5,.88))
+# solo voci italiane (Nicola, Sara) + una goccia di timbro diverso per Mattia; fonemi sempre italiani
+V=dict(N=('im_nicola*.85+if_sara*.15',0,.97),A=('im_nicola*.6+if_sara*.4',1,1.0),M=('im_nicola*.7+hm_omega*.3',0,.92),C=('im_nicola*1',-2.5,.92))
+IRP={"Uagliò! Posa sta pistola. Mo mo!":"/waʎʎˈɔ! pˈɔza sta pistˈɔla! mˈɔ, mˈɔ!/","Io so Cumbandonio. E mo te porto a fà nu giro.":"/ˈio sˈɔ kumbandˈɔnjə. e mˈɔ, te pˈɔrtə a fˈa nu dʒˈirə./","Statte quieto, Angelo. A chisto ce penzo io.":"/stˈatte kwjˈetə, ˈandʒelo. a kkˈistə, tʃe pˈɛndzə ˈio./","No. M'abbasta na pizza.":"/nˈɔ! m abbˈasta, na pˈittsa./"}
 L=[ # id, chi, testo, pausa dopo, extra
 ('s1','N',"Questa è la storia di Angelo.",.15),
 ('s2','N',"Occhiali neri, capelli marroni, e il portafoglio vuoto.",.45),
@@ -46,29 +48,20 @@ L=[ # id, chi, testo, pausa dopo, extra
 ('e1','N',"E così Cumbandonio porta via Mattia, e Angelo è salvo.",.6),
 ('e2','N',"Perché i soldi vanno e vengono.",.3),
 ('e3','N',"Ma un amico con una Harley vale più di un miliardo.",.4)]
-import voice,voice_alt as VA,hashlib,numpy as np
+import voice,hashlib,numpy as np
 from concurrent.futures import ProcessPoolExecutor as P
 os.makedirs(Z+'cache',exist_ok=True)
 def raw(a):
-    t,v,q=a; f=Z+'cache/'+hashlib.md5(repr(a).encode()).hexdigest()+'.npy'
+    import voce_it as I
+    t,v,q=a;f=Z+'cache/it_'+hashlib.md5(repr((a,I.fon(IRP.get(t,t)))).encode()).hexdigest()+'.npy'
     if os.path.exists(f): return np.load(f)
-    global E
-    try: E
-    except NameError: E=VA.Super()
-    import scipy.signal as g
-    best=None
-    for seed in (3,11,29,47):
-        x=E.say(t,int(v[4:]),q,seed=seed); x=g.resample_poly(x,80,147).astype(np.float32); x=x/np.abs(x).max()*.5
-        e=np.array([np.abs(x[i:i+240]).max() for i in range(0,len(x),240)]); on=np.where(e>.02)[0]; x=x[max(0,on[0]*240-360):min(len(x),on[-1]*240+1200)].copy()
-        if best is None or len(x)<len(best): best=x
-        if len(x)/24000<.095*len(t)/q+.9: break
-    np.save(f,best); return best
+    x=I.dire(v,IRP.get(t,t),q);np.save(f,x);return x
 if __name__!='__main__': L=[]
 voice.say=lambda t,v,q: raw((t,v,q))
 if __name__=="__main__":
     with P(4) as ex: list(ex.map(raw,[(t,V[w][0],V[w][2]*1.0) for _,w,t,g in L]))
 def main():
-    sp=dict(narrator='sup:8',speed=1.0,tail=3.2,lines=[dict(t=t,v=V[w][0],pitch=V[w][1],sp=V[w][2],gap=g,db=1 if w=='C' else 0) for _,w,t,g in L])
+    sp=dict(narrator='im_nicola*.85+if_sara*.15',speed=1.0,tail=3.2,lines=[dict(t=t,v=V[w][0],pitch=V[w][1],sp=V[w][2],gap=g,db=1 if w=='C' else 0) for _,w,t,g in L])
     json.dump(sp,open(Z+'vo.json','w'),ensure_ascii=False,indent=0)
     print('dur',voice.build(sp,Z+'vo.wav',Z+'tl.json'))
     T=json.load(open(Z+'tl.json'))
