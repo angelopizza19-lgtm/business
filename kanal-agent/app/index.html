@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>Kanal-Agent</title>
+<meta name="claude:search" content="Persönliche YouTube-Analyse-App für Shorts, ähnlich wie vidIQ. Zeigt Kanalzahlen, Punkte pro Video, was wirkt und was nicht, einen Viral-Radar für andere Kanäle, einen Ideen- und Titelprüfer und einen Chat mit Claude über die eigenen Daten. Türkises Kopfband mit gezeichnetem Strichmännchen, Balkendiagramm und Aufgabenliste.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#ueberblick">
+    <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="24" r="12" fill="#ffe9d2" stroke="#0a2b2a" stroke-width="2.5"/><path d="M7.5 21a12.500 12.500 0 0 1 25 0z" fill="#19b5a5" stroke="#0a2b2a" stroke-width="2.500" stroke-linejoin="round"/><circle cx="20" cy="6.500" r="4" fill="#ff7a2f" stroke="#0a2b2a" stroke-width="2.500"/><circle cx="16" cy="26" r="1.700" fill="#0a2b2a"/><circle cx="24" cy="26" r="1.700" fill="#0a2b2a"/></svg>
+    <span>Kanal-Agent</span>
+  </a>
+  <nav id="nav" aria-label="Bereiche">
+    <a href="#ueberblick">Überblick</a><a href="#videos">Videos</a><a href="#was-wirkt">Was wirkt</a><a href="#viral">Viral</a><a href="#ideen">Ideen</a><a href="#agent">Agent</a>
+  </nav>
+</header>
+<p id="note" role="status" hidden></p>
+<main>
+
+<section id="s-ueberblick">
+  <div class="hero band">
+    <div class="hero-in">
+      <div class="say">
+        <p class="stand" id="u-stand">Deine Zahlen werden geladen</p>
+        <h1 id="u-titel">Einen Moment</h1>
+        <p id="u-fakt"></p>
+        <p id="u-tun" class="do" hidden></p>
+      </div>
+      <div class="scene" id="u-bild" aria-hidden="true"></div>
+    </div>
+    <dl class="kpi" id="u-kpi"></dl>
+  </div>
+  <div class="band two">
+    <div class="wide">
+      <div class="head"><h2>Alle Videos im Vergleich</h2>
+        <div class="row">
+          <label class="sr" for="u-zahl">Zahl</label>
+          <select id="u-zahl"><option value="views">Aufrufe</option><option value="engaged">Echte Aufrufe</option><option value="avp">Angesehen %</option><option value="subs">Neue Abos</option><option value="score">Punkte</option></select>
+          <label class="sr" for="u-folge">Reihenfolge</label>
+          <select id="u-folge"><option value="value">nach Grösse</option><option value="date">nach Datum</option></select>
+        </div>
+      </div>
+      <div class="chart" id="u-balken"></div>
+      <p class="hint" id="u-balken-text"></p>
+    </div>
+    <div>
+      <h2>Als Nächstes verbessern</h2>
+      <ul class="todo" id="u-todos"></ul>
+      <form id="todo-form" class="row"><label class="sr" for="todo-text">Eigene Aufgabe</label><input id="todo-text" placeholder="Eigene Aufgabe" maxlength="200" autocomplete="off"><button>Merken</button></form>
+    </div>
+  </div>
+  <div class="band tint">
+    <div class="head"><h2>Neuste Analyse</h2><button id="b-bericht" class="main">Jetzt neu analysieren</button></div>
+    <div id="u-bericht" class="read"></div>
+  </div>
+  <div class="band two even">
+    <div>
+      <h2>Wachstum pro Tag</h2>
+      <div class="chart" id="u-wachstum" style="height:200px"></div>
+      <p class="hint" id="u-wachstum-text"></p>
+    </div>
+    <div>
+      <h2>Weg zu den ersten Einnahmen</h2>
+      <div id="u-geld"></div>
+    </div>
+  </div>
+</section>
+
+<section id="s-videos" hidden>
+  <div class="band">
+    <h1>Videos</h1>
+    <p class="lead">Jedes Video bekommt 0 bis 100 Punkte im Vergleich mit deinem eigenen Kanal: echte Aufrufe zählen 40 %, Angesehen 25 %, Abos 20 %, Likes 15 %.</p>
+    <div id="v-titel-hinweis" class="call" hidden><p></p><button id="b-titel">Titel holen (5 Credits)</button></div>
+    <div class="row filters">
+      <label class="sr" for="v-suche">Suchen</label><input id="v-suche" type="search" placeholder="Titel, Thema oder ID suchen" autocomplete="off">
+      <label class="sr" for="v-sort">Sortieren</label>
+      <select id="v-sort"><option value="score">Beste Punkte zuerst</option><option value="-score">Schwächste zuerst</option><option value="date">Neuste zuerst</option><option value="views">Meiste Aufrufe</option><option value="engaged">Meiste echte Aufrufe</option><option value="avp">Am längsten angesehen</option><option value="subs">Meiste neue Abos</option><option value="length">Längste zuerst</option></select>
+    </div>
+    <table class="stack" id="v-tab"><thead><tr><th>Video</th><th>Punkte</th><th>Aufrufe</th><th>Echte Aufrufe</th><th>Angesehen</th><th>Abos</th><th>Likes</th><th>Länge</th></tr></thead><tbody id="v-body"></tbody></table>
+    <p class="hint" id="v-text"></p>
+  </div>
+</section>
+
+<section id="s-was-wirkt" hidden>
+  <div class="band">
+    <h1>Was wirkt und was nicht</h1>
+    <p class="lead">«Belastbar» heisst: Reiner Zufall schafft das in weniger als 1 von 100 Fällen. «Tendenz» heisst: weiter beobachten, noch nicht darauf bauen.</p>
+    <div id="w-befunde" class="finds"></div>
+  </div>
+  <div class="band tint">
+    <h2>Dein bestes gegen dein schwächstes Drittel</h2>
+    <div id="w-drittel"></div>
+  </div>
+  <div class="band two even">
+    <div>
+      <div class="head"><h2>Nach Merkmal vergleichen</h2>
+        <div class="row">
+          <label class="sr" for="w-merkmal">Merkmal</label>
+          <select id="w-merkmal"><option value="length">Länge</option><option value="theme">Geschichte</option><option value="kind">Wahr oder erfunden</option><option value="person">Ich-Form im Titel</option><option value="number">Zahl im Titel</option><option value="titleLength">Titellänge</option><option value="day">Wochentag</option><option value="hour">Uhrzeit</option></select>
+          <label class="sr" for="w-zahl">Zahl</label>
+          <select id="w-zahl"><option value="engaged">Echte Aufrufe</option><option value="views">Aufrufe</option><option value="avp">Angesehen %</option><option value="subsPer1k">Abos pro 1000</option><option value="likesPer1k">Likes pro 1000</option></select>
+        </div>
+      </div>
+      <div id="w-gruppen"></div>
+    </div>
+    <div>
+      <div class="head"><h2>Hängt das zusammen?</h2>
+        <div class="row">
+          <label class="sr" for="w-x">Waagrecht</label>
+          <select id="w-x"><option value="length">Länge</option><option value="avp">Angesehen %</option><option value="likesPer1k">Likes pro 1000</option></select>
+          <label class="sr" for="w-y">Senkrecht</label>
+          <select id="w-y"><option value="engaged">Echte Aufrufe</option><option value="views">Aufrufe</option><option value="avp">Angesehen %</option><option value="subsPer1k">Abos pro 1000</option></select>
+        </div>
+      </div>
+      <div class="chart" id="w-punkte" style="height:280px"></div>
+      <p class="hint" id="w-punkte-text"></p>
+    </div>
+  </div>
+  <div class="band tint two even">
+    <div>
+      <h2>Tests</h2>
+      <p>Immer nur eine Sache ändern. Videos ordnest du in ihrer Detailansicht einer Seite zu.</p>
+      <div id="w-tests"></div>
+      <form id="test-form" class="grid">
+        <div><label for="t-name">Was testest du?</label><input id="t-name" placeholder="Stimme" maxlength="60" required autocomplete="off"></div>
+        <div><label for="t-a">Seite A</label><input id="t-a" placeholder="Fenrir" maxlength="40" required autocomplete="off"></div>
+        <div><label for="t-b">Seite B</label><input id="t-b" placeholder="Super" maxlength="40" required autocomplete="off"></div>
+        <button>Test anlegen</button>
+      </form>
+    </div>
+    <div>
+      <h2>Deine Regeln</h2>
+      <p>Claude hält sich bei jeder Idee und jeder Antwort daran.</p>
+      <ul id="w-regeln" class="rules"></ul>
+      <form id="regel-form" class="row"><label class="sr" for="regel-text">Neue Regel</label><input id="regel-text" placeholder="Neue Regel" maxlength="240" autocomplete="off"><button>Merken</button></form>
+    </div>
+  </div>
+</section>
+
+<section id="s-viral" hidden>
+  <div class="band">
+    <h1>Was gerade viral geht</h1>
+    <p class="lead">Entscheidend ist nicht die Zahl der Aufrufe, sondern wie weit ein Video über dem Schnitt seines eigenen Kanals liegt.</p>
+    <div class="two even">
+      <form id="such-form" class="panel">
+        <h3>Suche in vidIQ</h3>
+        <div class="row"><label class="sr" for="r-wort">Thema auf Englisch</label><input id="r-wort" placeholder="stick figure story" maxlength="120" required autocomplete="off">
+        <label class="sr" for="r-zeit">Zeitraum</label><select id="r-zeit"><option value="thisWeek">diese Woche</option><option value="thisMonth" selected>diesen Monat</option><option value="threeMonths">3 Monate</option></select></div>
+        <button>Suchen (5 Credits)</button><p class="hint" id="r-such-text">Holt Shorts, die weit über ihrem Kanalschnitt liegen.</p>
+      </form>
+      <form id="trend-form" class="panel">
+        <h3>Trends suchen mit Claude</h3>
+        <div class="row"><label class="sr" for="r-trend">Frage</label><input id="r-trend" value="Animierte Kurzgeschichten mit einfachen Figuren" maxlength="200" autocomplete="off"></div>
+        <button>Im Web suchen (0 Credits)</button><p class="hint">Claude sucht aktuelle Quellen. Deine privaten Zahlen gehen dabei nicht mit.</p>
+      </form>
+    </div>
+    <div id="r-antwort" class="read"></div>
+  </div>
+  <div class="band tint">
+    <div class="head"><h2>Radar</h2>
+      <div class="row">
+        <label class="sr" for="r-stufe">Stärke</label><select id="r-stufe"><option value="top">Was gut läuft</option><option value="low">Was schlecht läuft</option><option value="all">Alles</option></select>
+        <label class="sr" for="r-kanal">Kanal</label><select id="r-kanal"><option value="">Alle Kanäle</option></select>
+      </div>
+    </div>
+    <div id="r-karten" class="cards"></div>
+  </div>
+  <div class="band two even">
+    <div>
+      <div class="head"><h2>Was in der Nische wirkt</h2>
+        <div class="row"><label class="sr" for="r-merkmal">Merkmal</label><select id="r-merkmal"><option value="theme">Geschichte</option><option value="person">Ich-Form im Titel</option><option value="number">Zahl im Titel</option><option value="titleLength">Titellänge</option><option value="day">Wochentag</option></select></div>
+      </div>
+      <div id="r-gruppen"></div>
+    </div>
+    <div>
+      <h2>Beobachtete Kanäle</h2>
+      <ul id="r-quellen" class="rules"></ul>
+      <form id="quelle-form" class="row"><label class="sr" for="q-link">Kanal</label><input id="q-link" placeholder="@name oder Kanal-Link" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Beobachten</button></form>
+      <p class="hint" id="q-text">Der Agent schaut diese Kanäle jeden Morgen an.</p>
+    </div>
+  </div>
+</section>
+
+<section id="s-ideen" hidden>
+  <div class="band">
+    <h1>Ideen und Texte</h1>
+    <form id="ideen-form" class="row big">
+      <label class="sr" for="i-thema">Thema</label><input id="i-thema" placeholder="Thema oder Wunsch (leer lassen geht auch)" maxlength="300" autocomplete="off">
+      <label class="sr" for="i-art">Art</label><select id="i-art"><option value="beste">Mehr von dem, was bei mir läuft</option><option value="viral">Vom Viral-Radar abgeleitet</option><option value="neu">Ganz neuer Einstieg</option><option value="wahr">Wahre Geschichte</option></select>
+      <button class="main">5 Ideen holen</button>
+    </form>
+    <div id="i-neu"></div>
+  </div>
+  <div class="band tint two even">
+    <form id="titel-form">
+      <h2>Titel prüfen</h2>
+      <label class="sr" for="c-titel">Titel</label><input id="c-titel" placeholder="In this town, nobody can hide a thought" maxlength="150" autocomplete="off">
+      <div id="c-titel-aus" class="check"></div>
+      <button>Bessere Varianten von Claude</button>
+      <div id="c-titel-ki" class="read"></div>
+    </form>
+    <form id="text-form">
+      <h2>Sprechtext prüfen</h2>
+      <label class="sr" for="c-text">Sprechtext</label><textarea id="c-text" rows="6" placeholder="Englischen Sprechtext hier einfügen" maxlength="6000"></textarea>
+      <div id="c-text-aus" class="check"></div>
+      <button>Claude soll ihn verbessern</button>
+      <div id="c-text-ki" class="read"></div>
+    </form>
+  </div>
+  <div class="band">
+    <div class="head"><h2>Gemerkte Ideen</h2><div class="row"><label class="sr" for="i-filter">Status</label><select id="i-filter"><option value="offen">Offen</option><option value="alle">Alle</option><option value="veröffentlicht">Veröffentlicht</option><option value="verworfen">Verworfen</option></select></div></div>
+    <div id="i-liste" class="cards"></div>
+  </div>
+</section>
+
+<section id="s-agent" hidden>
+  <div class="band chatband">
+    <div class="chat">
+      <div class="head"><h1>Frag deinen Agenten</h1><button id="b-leeren" class="quiet">Chat leeren</button></div>
+      <div id="a-verlauf" class="log" aria-live="polite"></div>
+      <div id="a-schnell" class="quick"></div>
+      <form id="chat-form">
+        <label class="sr" for="a-frage">Frage</label><textarea id="a-frage" rows="2" placeholder="Was soll ich als Nächstes ändern?" maxlength="4000"></textarea>
+        <div class="row"><label class="tick"><input type="checkbox" id="a-web"> Websuche statt Kanaldaten</label><button class="main" id="b-senden">Senden</button><button type="button" id="b-stopp" hidden>Stopp</button></div>
+      </form>
+    </div>
+    <aside>
+      <h2>Der Agent</h2>
+      <dl class="facts" id="a-status"></dl>
+      <div class="grid">
+        <button id="b-zahlen">Neue Zahlen holen (5 Credits)</button>
+        <button id="b-credits">Gratis-Credits abholen</button>
+        <button id="b-app" hidden>Als App auf dem Computer installieren</button>
+      </div>
+      <p class="hint" id="a-text"></p>
+      <h3>Protokoll</h3>
+      <ul id="a-log" class="rules"></ul>
+    </aside>
+  </div>
+  <div class="band tint">
+    <h2>Alle Analysen</h2>
+    <div id="a-berichte"></div>
+  </div>
+</section>
+
+</main>
+
+<dialog id="dlg" aria-labelledby="d-titel">
+  <div class="head"><h2 id="d-titel"></h2><button id="d-zu" class="quiet">Schliessen</button></div>
+  <p id="d-link"></p>
+  <div id="d-werte"></div>
+  <div id="d-ki" class="read"></div>
+  <button id="b-warum" class="main">Claude fragen: Warum lief das so?</button>
+  <form id="d-form" class="grid">
+    <div class="full"><label for="d-name">Titel</label><input id="d-name" maxlength="150" autocomplete="off"></div>
+    <div><label for="d-thema">Geschichte oder Serie</label><input id="d-thema" list="themen" maxlength="60" autocomplete="off"><datalist id="themen"></datalist></div>
+    <div><label for="d-art">Art</label><select id="d-art"><option value="">offen</option><option value="erfunden">erfunden</option><option value="wahr">wahr</option></select></div>
+    <div class="full"><label for="d-hook">Erster Satz</label><input id="d-hook" maxlength="200" autocomplete="off"></div>
+    <div><label for="d-test">Test</label><select id="d-test"><option value="">kein Test</option></select></div>
+    <button>Speichern</button>
+  </form>
+</dialog>
+<div id="tip" role="tooltip" hidden></div>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
