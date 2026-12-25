@@ -14,6 +14,8 @@ Die App ist ein privates Artefakt mit eigenem Speicher. Slug und Kanal stehen im
 1. **Speicher holen.** `db_list` mit `as_file: true` für: kanal, verlauf, radar, quellen, berichte, todos, ideen, tests, regeln, chat, agent.
    Jede Datei nach `kanal-agent/.work/db/<sammlung>.txt` kopieren. Leere Sammlungen liefern keine Datei, das ist in Ordnung.
 2. **vidIQ, gratis zuerst.** `vidiq_daily_credits_claim`, dann `vidiq_user_channels` (Abos, Aufrufe, Videos), dann `vidiq_balance`.
+   Sind die vidIQ-Werkzeuge nicht geladen: Schritte 2 und 3 überspringen, die Angaben beim Aufruf in Schritt 4 weglassen und es in der Schlussmeldung nennen.
+   Im Bericht nur erwähnen, wenn die privaten Zahlen dadurch älter als 4 Tage sind.
 3. **Private Zahlen, 5 Credits.** Nur wenn `kanal/analytics.asOf` mindestens 2 Tage alt ist und mindestens 10 Credits da sind:
    `vidiq_channel_analytics` mit Dimension `video` und den Messwerten views, engagedViews, averageViewPercentage, averageViewDuration,
    estimatedMinutesWatched, subscribersGained, likes, comments, shares, ab dem gespeicherten `start` bis heute, sortiert nach `-views`, höchstens 200.

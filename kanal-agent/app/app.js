@@ -84,7 +84,7 @@ function connect(db) {
       if (c in raw) raw[c] = docs; else S[c] = docs;
       S.loaded.add(c);
       if (S.loaded.size === COLLECTIONS.length) clearTimeout(timer);
-      if (c === 'kanal') rebuild();
+      if (c === 'kanal') { rebuild(); autoMeta(); }
       if (c === 'kanal' || c in raw) merge();
       paint();
     }, () => { clearTimeout(timer); fail('Die Verbindung zum Speicher ist weg. Lade die Seite neu.'); });
@@ -285,6 +285,13 @@ async function paid(btn, out, cost, job) {
     out.textContent = text + (left === null ? '' : ` Noch ${left} Credits.${left < RESERVE ? ' Für den Upload-Agenten sollten 5 übrig bleiben.' : ''}`);
   } catch (e) { out.textContent = vidErr(e); }
   finally { S.busy.delete(btn.id); btn.disabled = false; }
+}
+// Beim Öffnen einmal Abos und Aufrufe nachführen (0 Credits), falls der Agent heute noch keine hatte.
+let metaTried = false;
+function autoMeta() {
+  if (metaTried || !S.mcp || !S.loaded.has('kanal') || !one('kanal', 'meta').channelId || Date.now() - Date.parse(one('kanal', 'meta').asOf || 0) < 10 * 36e5) return;
+  metaTried = true;
+  refreshMeta().catch(() => {});
 }
 async function refreshMeta() {
   const p = await vidiq('vidiq_user_channels'), old = one('kanal', 'meta'), list = p.channels || [];
@@ -724,7 +731,7 @@ route(); checkT(); checkS();
 if (window.claude && window.claude.use) {
   window.claude.use('db').then(connect, () => connect(null));
   window.claude.use('desktop').then(installable, () => {});
-  window.claude.use('mcp').then((m) => { S.mcp = m; }, () => {});
+  window.claude.use('mcp').then((m) => { S.mcp = m; autoMeta(); }, () => {});
   window.claude.use('sample').then(async (s) => { S.sample = s; if (s) S.limits = (await s.limits().catch(() => null)) || {}; if (!s || !S.limits.webSearch) { $('trend-form').hidden = true; $('a-web').closest('label').hidden = true; } }, () => {});
 } else fail('Diese Seite funktioniert nur in Claude, dort liegen deine Daten.');
 }
