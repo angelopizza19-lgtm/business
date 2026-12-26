@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Cumba Antonio</title>
+<meta name="claude:search" content="Cumba Antonio: gioco 3D da giocare nel browser, in italiano e dialetto. Antonio, presidente del motoclub Easy Rider Baronia, gira l'Irpinia con la sua Harley nera insieme ad Angelo, parla con la gente scegliendo una risposta divertente, aggressiva o intelligente, e porta tutti al motoraduno. Dura circa 20 minuti, con comandi touch per telefono e tablet.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0b0b0d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css"><script type="importmap">{"imports":{"three":"./lib/three.min.js"}}</script></head>
+<body>
+<canvas id="c" aria-label="Gioco 3D"></canvas>
+<div id="pad" aria-hidden="true"></div>
+<div id="hud" hidden>
+  <button id="mini" aria-label="Apri la mappa"><canvas id="mm" width="240" height="240"></canvas><b id="mmd"></b></button>
+  <div id="obj"><i></i><span></span></div>
+  <div id="top"><div id="resp"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.3l7.1-.7z"/></svg><b>0</b></div><button id="bPhoto" aria-label="Modalità foto"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 011 1v11a1 1 0 01-1 1H4a1 1 0 01-1-1V8a1 1 0 011-1zm8 2.5a4 4 0 100 8 4 4 0 000-8z"/></svg></button><button id="bPause" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div>
+  <div id="stick"><i></i></div>
+  <div id="btns"></div>
+  <div id="spd"><b>0</b><span>km/h</span></div>
+  <div id="fight" hidden><div class="foe"><span></span><div class="bar"><i></i></div></div><div class="me"><span>Antonio</span><div class="bar"><i></i></div><div class="bar sp"><i></i></div></div><div class="combo"></div></div>
+  <div id="pops"></div>
+</div>
+<div id="mini-game" hidden></div>
+<div id="dlg" hidden><div class="who"></div><p></p><em>tocca per continuare</em></div>
+<div id="cho" hidden></div>
+<div id="toast" aria-live="polite"></div>
+<div id="title" hidden><small></small><h2></h2><p></p></div>
+<div id="fade"></div>
+<div id="bigmap" hidden><canvas width="1024" height="1024"></canvas><button class="x" aria-label="Chiudi la mappa">Chiudi</button></div>
+<div id="photo" hidden><div class="bar2"><button data-a="f">Filtro</button><button data-a="p">Posa</button><button data-a="s" class="hot">Scatta</button><button data-a="x">Esci</button></div><div id="shot" hidden><img alt="La tua foto"><p>Tieni premuto sulla foto per salvarla</p><button>Chiudi</button></div></div>
+<div id="menu"><div id="load"><canvas width="640" height="560"></canvas><div class="bar"><i></i></div><p>Scaldo il motore…</p></div><div id="mbody" hidden></div></div>
+<noscript>Per giocare serve JavaScript.</noscript>
+<script type="module" src="src/main.js"></script>
+</body></html>
