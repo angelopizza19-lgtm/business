@@ -10,10 +10,11 @@ export const texUrl = n => new URL(`../assets/tex/${n}.webp`, import.meta.url).h
 export async function loadPeople(progress = () => { }) {
   const u = f => new URL('../assets/' + f, import.meta.url).href;
   H = await (await fetch(u('people.json'))).json(); H.bones.forEach((b, i) => BI[b] = i);
-  const r = await fetch(u('people.bin')); const total = H.size || 6400000; let got = 0; const parts = [];
+  const r = await fetch(u('people-data.json')); const total = H.size; let got = 0; const parts = [];
   if (r.body && r.body.getReader) { const rd = r.body.getReader(); for (; ;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; progress(Math.min(.8, got / total * .8)); } }
   else parts.push(new Uint8Array(await r.arrayBuffer()));
-  const all = new Uint8Array(parts.reduce((a, b) => a + b.length, 0)); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; } BUF = all.buffer;
+  const all = new Uint8Array(parts.reduce((a, b) => a + b.length, 0)); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
+  const out = new Uint8Array(H.bytes); o = 0; for (const c of JSON.parse(new TextDecoder().decode(all))) { const s = atob(c); for (let i = 0; i < s.length; i++) out[o++] = s.charCodeAt(i); } BUF = out.buffer;
   const names = ['middleage_caucasian_male', 'middleage_caucasian_female', 'old_caucasian_male', 'old_caucasian_female', 'young_caucasian_male', 'young_caucasian_female',
     'male_casualsuit02', 'male_casualsuit04', 'male_casualsuit05', 'male_casualsuit06', 'male_worksuit01', 'male_elegantsuit01', 'female_casualsuit01', 'female_elegantsuit01',
     'male_casualsuit02_n', 'male_casualsuit04_n', 'male_casualsuit05_n', 'male_casualsuit06_n', 'male_worksuit01_n', 'female_casualsuit01_n', 'female_elegantsuit01_n',
@@ -101,7 +102,7 @@ export class Person extends THREE.Group {
       }); addMorphs(g0, t, hs);
       this.face = mk(g0, g1, mat('skin' + c.skin, () => new THREE.MeshStandardMaterial({ map: TEX[c.skin], roughness: .58, metalness: 0, vertexColors: true, envMapIntensity: .55 })), 'skin', true);
       const te = P.teeth, tt = H.topo[te.topo]; const [t0] = two(te, tt); addMorphs(t0, tt, hs);
-      this.teeth = mk(t0, null, mat('teeth', () => { const k = canvas(4, 1), g = k.getContext('2d'); g.fillStyle = '#efe9dc'; g.fillRect(0, 0, 2, 1); g.fillStyle = '#a4504c'; g.fillRect(2, 0, 2, 1); const x = tex(k); x.magFilter = THREE.NearestFilter; return new THREE.MeshStandardMaterial({ map: x, roughness: .35, side: 2 }); }), 'teeth');
+      this.teeth = mk(t0, null, mat('teeth', () => { const k = canvas(4, 1), g = k.getContext('2d'); g.fillStyle = '#d6cdbb'; g.fillRect(0, 0, 2, 1); g.fillStyle = '#4e2020'; g.fillRect(2, 0, 2, 1); const x = tex(k); x.magFilter = THREE.NearestFilter; return new THREE.MeshStandardMaterial({ map: x, roughness: .55, side: 2 }); }), 'teeth');
     }
     { const e = P.eyes, t = H.topo[e.topo]; mk(...two(e, t), mat(D.eye, () => new THREE.MeshStandardMaterial({ map: TEX[D.eye], roughness: .12, envMapIntensity: 1.1 })), 'eyes'); }
     { const e = P.lash, t = H.topo[e.topo]; mk(...two(e, t), mat('lash', () => new THREE.MeshStandardMaterial({ map: TEX.lash, color: '#111', alphaTest: .35, side: 2, roughness: 1 })), 'lash'); }
