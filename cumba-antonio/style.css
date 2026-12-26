@@ -107,3 +107,6 @@ button:focus-visible{outline:3px solid var(--g);outline-offset:2px}
 @media (orientation:landscape){.mg.panel{left:auto!important;right:calc(12px + var(--sr));transform:none!important;width:min(47vw,470px)}}
 @media (max-height:520px){.mg.panel{gap:5px;padding:8px 12px 10px;bottom:calc(8px + var(--sb))}.mg.panel h3{font-size:22px}.rw{font-size:17px}.rw button{min-height:40px;font-size:17px;padding:0 11px}.rw .sw{width:38px;height:38px;min-height:38px}.mg.panel .go{padding:7px;font-size:20px}}
 @media (orientation:landscape){#menu.play #mbody{max-width:min(42vw,440px)}}
+@media (min-width:561px),(orientation:landscape){#obj{right:calc(216px + var(--sr))}}
+@media (max-width:350px){#btns{transform:scale(.82)!important}}
+@media (max-height:520px){.mg{gap:8px;bottom:calc(14px + var(--sb))}.mg .tap{width:104px;height:104px;font-size:22px}.lane{height:80px}}

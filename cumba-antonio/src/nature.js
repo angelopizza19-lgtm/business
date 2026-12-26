@@ -41,6 +41,8 @@ export class Sky {
     if (!this.envs[name]) { const s = new THREE.Scene(), g = new THREE.Mesh(new THREE.SphereGeometry(40, 24, 8, 0, 7, PI / 2 + .02, PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(T.hg).multiplyScalar(T.moon ? .4 : .85), side: 2, toneMapped: false })); s.add(g); const d = this.dome.clone(); d.material = this.mat.clone(); d.material.uniforms = this.U; s.add(d); const tm = this.r.toneMapping; this.r.toneMapping = THREE.NoToneMapping; this.envs[name] = this.pm.fromScene(s, .012, .1, 100).texture; this.r.toneMapping = tm; }
     this.scene.environment = this.envs[name]; this.scene.environmentIntensity = T.env;
   }
+  // dopo una perdita del contesto grafico (telefono in secondo piano) la luce ambiente va rifatta
+  restore() { for (const k in this.envs) this.envs[k].dispose(); this.envs = {}; this.pm = new THREE.PMREMGenerator(this.r); this.set(this.name); }
   follow(p) { const k = this.span * 2 / this.sun.shadow.mapSize.x, S = this.sun; const x = Math.round(p.x / k) * k, y = Math.round(p.y / k) * k, z = Math.round(p.z / k) * k; S.target.position.set(x, y, z); S.position.set(x, y, z).addScaledVector(this.dir, 100); }
 }
 

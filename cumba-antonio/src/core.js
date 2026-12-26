@@ -28,7 +28,7 @@ export function moveActor(p, dt) {
   if (g) { const dx = g.x - p.position.x, dz = g.z - p.position.z, d = Math.hypot(dx, dz); if (d < g.r) { p.goal = null; } else { sp = Math.min(g.run ? 4.6 : 1.65, d * 4 + .4); wy = Math.atan2(dx, dz); } }
   if (p.ctlV !== undefined && p.ctlV !== null) { sp = p.ctlV; wy = p.ctlYaw; }
   p.spd = lerp(p.spd, sp, 1 - Math.exp(-dt * 9)); if (wy !== null && sp > .05) { p.yaw = turn(p.yaw, wy, 1 - Math.exp(-dt * 10)); p.wantYaw = null; } else if (p.wantYaw != null) { p.yaw = turn(p.yaw, p.wantYaw, 1 - Math.exp(-dt * 8)); }
-  if (p.spd > .06) { const dr = wy !== null ? wy : p.yaw; p.position.x += Math.sin(dr) * p.spd * dt; p.position.z += Math.cos(dr) * p.spd * dt; if (!(g && g.free)) collide(p.position, .34); }
+  if (p.spd > .06) { const dr = wy !== null ? wy : p.yaw; p.position.x += Math.sin(dr) * p.spd * dt; p.position.z += Math.cos(dr) * p.spd * dt; if (!(g && g.free)) collide(p.position, .34); if (p === G.A && !G.inside) { const L = HALF - 40; p.position.x = cl(p.position.x, -L, L); p.position.z = cl(p.position.z, -L, L); } }
   p.phase = (p.phase + p.spd * dt / (p.spd > 2.5 ? 1.95 : 1.08) / p.scaleH) % 1000; if (p.fixY === undefined) { const y = groundY(p.position.x, p.position.z); p.position.y = Math.abs(p.position.y - y) > 1.2 ? y : lerp(p.position.y, y, 1 - Math.exp(-dt * 14)); }
   p.rotation.y = p.yaw; const mv = p.spd > .18 ? (p.scared ? 'run_away' : p.spd > 2.5 ? 'run' : 'walk') : null; if (!DUR[p.anim] || p.at > DUR[p.anim]) { if (mv) { if (p.anim !== mv) play(p, mv); } else if (['walk', 'run', 'run_away'].includes(p.anim)) play(p, p.base); }
 }
