@@ -7,10 +7,10 @@
  "varianten_mit_optimistisch": 3091,
  "train_positiv": 74,
  "train_signifikant": 5,
- "test_positiv": 96,
+ "test_positiv": 95,
  "test_signifikant": 2,
  "train_und_test_signifikant": 0,
- "top20_train_im_test_positiv": 9,
+ "top20_train_im_test_positiv": 8,
  "paar_strategien_test_positiv": 0,
  "paar_strategien": 1302,
  "beste": {

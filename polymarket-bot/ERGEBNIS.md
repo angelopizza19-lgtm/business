@@ -21,13 +21,13 @@ Testzeitraum 16.11.–27.12.2026 (42 Tage), 20 Anteile je Seite (ca. $19 je Mark
 
 | Markt | Märkte | beide Seiten | nur eine Seite | Ergebnis je Markt | 95 %-Bereich | je Tag |
 |---|---|---|---|---|---|---|
-| BTC 5 Min | 6'503 | 81 % | 19 % | **−$0.95** | −1.05 bis −0.85 | −$147 |
-| BTC 15 Min | 3'159 | 82 % | 18 % | **−$0.88** | −1.02 bis −0.75 | −$66 |
-| ETH 5 Min | 6'478 | 77 % | 23 % | **−$1.42** | −1.54 bis −1.29 | −$218 |
-| ETH 15 Min | 3'171 | 81 % | 19 % | **−$0.95** | −1.08 bis −0.82 | −$72 |
-| SOL 5 Min | 6'719 | 74 % | 26 % | **−$1.73** | −1.87 bis −1.59 | −$277 |
-| SOL 15 Min | 3'205 | 80 % | 20 % | **−$1.09** | −1.23 bis −0.95 | −$83 |
-| XRP 5 Min | 6'792 | 73 % | 27 % | **−$1.82** | −1.91 bis −1.72 | −$294 |
+| BTC 5 Min | 6'504 | 81 % | 19 % | **−$0.95** | −1.05 bis −0.85 | −$147 |
+| BTC 15 Min | 3'160 | 82 % | 18 % | **−$0.88** | −1.02 bis −0.75 | −$66 |
+| ETH 5 Min | 6'479 | 77 % | 23 % | **−$1.42** | −1.54 bis −1.29 | −$218 |
+| ETH 15 Min | 3'172 | 81 % | 19 % | **−$0.95** | −1.08 bis −0.82 | −$72 |
+| SOL 5 Min | 6'720 | 74 % | 26 % | **−$1.73** | −1.87 bis −1.59 | −$277 |
+| SOL 15 Min | 3'206 | 80 % | 20 % | **−$1.09** | −1.23 bis −0.95 | −$83 |
+| XRP 5 Min | 6'793 | 73 % | 27 % | **−$1.82** | −1.91 bis −1.72 | −$294 |
 
 - **Kein einziger** der 42 Testtage war mit dieser Regel im Plus, bei keinem Markt.
 - Auch optimistisch gerechnet (Berührung des Preises genügt) bleibt es im Minus: BTC 5 Min −$0.51 je Markt.
@@ -59,7 +59,17 @@ BTC 5 Min, 21.–23.12.2026:
 - Von 4'911 Wallets mit mindestens 20 Sofortkäufen waren 40 % im Plus. Der mittlere Wert lag bei −$5, der beste bei +$22'986, der schlechteste bei −$21'017.
 
 ### 5. Live-Test mit Spielgeld
-LIVE_TABELLE
+28.12.2026, 21:10–22:22 UTC (72 Minuten), echte Orderbücher, je Konto $1'000 Spielgeld:
+
+| Konto | Märkte | beide Seiten | nur eine | Ergebnis |
+|---|---|---|---|---|
+| «45 + 50» BTC 5 Min | 8 | 5 | 3 | **−$22.00** |
+| «45 + 50» ETH 5 Min | 9 | 7 | 2 | **−$11.00** |
+| Beste Zwei-Seiten-Regel, BTC 15 Min | 1 | 0 | 1 | −$7.80 |
+| Favorit ETH 15 Min | 0 | – | – | $0 (kein Kauf ausgelöst) |
+| **Nichts tun** | – | – | – | **$0** |
+
+Beide Seiten füllten live in 12 von 17 Märkten (71 %). Der Backtest erwartet 77 bis 81 %, das passt zusammen. 72 Minuten sind aber viel zu kurz für einen eigenen Beweis. Das Urteil stützt sich auf den Backtest. Alle Märkte stehen in `ergebnisse/live.csv`. Der Bot rechnete mit Warteschlange und 0.25 s Verzögerung.
 
 ### 6. Regeln und Gebühren heute
 - Gebühr beim Sofortkauf: Anteile × Satz × Preis × (1 − Preis). Satz 0.05 für BTC 5/15 Min, 0.01 für die übrigen Coins. Bei 50 Cent sind das 1.25 bzw. 0.25 Cent. Der Satz steht so in der Polymarket-Schnittstelle (`feeSchedule`, abgefragt am 28.12.2026).

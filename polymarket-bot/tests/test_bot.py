@@ -62,7 +62,7 @@ class Ablauf(unittest.TestCase):
         c, _ = s.spiel([(5, .48, False, 40), (9, .57, True, 40)], 0.0); s.assertAlmostEqual(c["geld"], 1001.0); s.assertEqual(c["beide"], 1)
 
     def test_nur_ein_bein_verliert(s):
-        c, _ = s.spiel([(5, .48, False, 40)], 0.0); s.assertAlmostEqual(c["geld"], 990.0); s.assertEqual((c["eine"], c["minus"]), (1, 1))
+        c, _ = s.spiel([(5, .48, False, 40)], 0.0); s.assertAlmostEqual(c["geld"], 990.0); s.assertEqual((c["eine"], c["minus"], c["tief"]), (1, 1, 10.0))
 
     def test_handel_kurz_vor_der_order_zaehlt_nicht(s):
         c, _ = s.spiel([(2, .48, False, 40)], 0.0); s.assertEqual(c["keine"], 1)             # Stempel +2 s = in Wahrheit schon vorher gehandelt

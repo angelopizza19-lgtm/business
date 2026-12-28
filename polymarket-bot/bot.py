@@ -213,7 +213,8 @@ class Bot:
             u, d = pos["up"] > 0, pos["down"] > 0; art = "beide" if u and d and abs(pos["up"] - pos["down"]) < 1e-6 else "eine" if u or d else "keine"
             c["n"] += 1; c[art] += 1; c["gebuehr"] += pos["geb"]; c["plus"] += g > 0; c["minus"] += g < 0
             if g: c["pech"] = c["pech"] + 1 if g < 0 else 0; c["pech_max"] = max(c["pech_max"], c["pech"])
-            c["spitze"] = max(c["spitze"], c["geld"]); c["tief"] = max(c["tief"], c["spitze"] - c["geld"])
+            wert = c["geld"] + sum(p["kosten"] + p["geb"] for q, p in s.z["offen"].items() if p["konto"] == pos["konto"] and q != key)   # offene Einsaetze sind noch kein Verlust
+            c["spitze"] = max(c["spitze"], wert); c["tief"] = max(c["tief"], c["spitze"] - wert)
             neu = not os.path.exists(f"{s.d}/maerkte.csv")
             with open(f"{s.d}/maerkte.csv", "a", newline="") as f:
                 w_ = csv.writer(f)
