@@ -1,0 +1,89 @@
+bpm 100
+key A minor
+seed 47
+music_db -9.0
+motif 0 1 0, 1 .5 2, 1.5 .5 4, 2.5 .5 3, 3 1 2, 4 1 1, 5 .5 2, 5.5 .5 4, 6.5 .5 1, 7 1 0
+s 0 panic i,VI,iv,V g=.75
+s a2 tick i g=1.2
+s a3 tiptoe i,iv,V,i lead=bsn
+s a4 float I,V,vi,IV mode=major
+s a5 tiptoe i,VI,iv,V lead=clar
+s a6 bounce i,iv,V,i lead=marimba
+s a7 tiptoe I,V,IV,V mode=major lead=clar
+s b1 bounce I,IV,V,I mode=major
+s b2 tick i
+s b3 hold i,VI,iv,V g=1.1
+s b3b tiptoe i,iv,VI,V lead=clar
+s b4 float i,VI,III,VII
+s b5 bounce I,V,vi,IV mode=major
+s b6 tiptoe I,vi,ii,V mode=major lead=oboe
+s c1 tiptoe i,iv,V,i lead=bsn
+s c2 float I,iii,IV,V mode=major
+s c3 bounce I,IV,V,I mode=major lead=marimba
+s c4 float I,V,vi,IV mode=major
+s c5 tick I mode=major
+s d1 panic i,V g=.8
+s d2 tiptoe i,VI,iv,V lead=bsn
+s d3 bounce I,V,IV,V mode=major
+s d5 tiptoe i,iv,VI,V lead=clar
+s d6 hold i,iv,VI,V g=1.1
+s d7 bounce I,V,I,V mode=major lead=xylo
+s o1 float i,VI,III,VII
+s o2 tiptoe i,iv,V,i lead=bsn
+s o3 float vi,IV,I,V mode=major
+s e1 tick i g=1.2
+s e2 hold i,VI,iv,V g=1.1
+s e3 tiptoe i,iv,V,i lead=clar
+s e4 float I,V,vi,IV mode=major g=1.1
+s e5 tiptoe i,VI,iv,V lead=bsn
+s e6 float I,iii,IV,V mode=major
+s e7 float IV,I,V,vi mode=major
+s e8 bounce I,V,vi,IV mode=major
+s f1 hold i,bII g=1.2
+s f2 tiptoe i,iv,V,i lead=bsn
+s f3 tiptoe i,VI,iv,V lead=clar
+s f4 float I,V,vi,IV mode=major
+s f5 bounce I,IV,V,I mode=major
+s f6 hold i,VI,iv,V
+s f7 tiptoe i,iv,V,i lead=bsn
+s g1 tick i g=1.1
+s g2 float i,VI,III,VII
+s g3 hold i,iv,VI,V g=1.1
+s g4 hold i,bII g=1.2
+s g5 bounce I,V,vi,IV mode=major
+s g6 float I,iii,IV,V mode=major
+s g8 float vi,IV,I,V mode=major
+s g7 tiptoe I,vi,ii,V mode=major lead=oboe
+s h1 float i,VI,iv,V
+s h2 float I,V,vi,IV mode=major
+s h3 float IV,V,I,I mode=major
+s h5 float vi,IV,I,V mode=major g=.9
+s h6 tiptoe I,vi,ii,V mode=major lead=clar
+s h7 float I,IV,I,I mode=major
+h a2 stab i
+h f1 stab i
+x a1/cut slap .4
+x a4/lived up .35
+x a7/injured wah .4
+x b2/stepped slap .7
+x b3b/almost swell .3
+x b6/trick ding .3
+x c2/orangutan wood .4
+x c5 wah .35
+x d1 vibra .3
+x d6/scraped guiro .5
+x o1/joints ratchet .4
+x o3/tattoos up .3
+x e1 gong .4
+x e3 impact .5
+x e3/crocodile slap .5
+x e5/bleeding ding .3
+x f4/smooth up .35
+x f7 swell .3
+x g3/hit impact .8
+x g4 gong .35
+x g5/forties applause .4
+x g6/warned vibra .4
+x h2 crickets .25
+x h3/idea swell .3
+x h7 bell .3

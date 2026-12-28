@@ -1,0 +1,57 @@
+a1 | Thirty-one thousand years ago, somebody cut off a child's foot. | gap=.3
+a2 | With a stone. | gap=.4
+a3 | No hospital. No pharmacy. And no idea that germs exist.
+a4 | And the child lived. For years. | gap=.4
+a5 | We know that, because we found the bones. And they're not even the strangest thing in this video.
+a6 | There's a Neanderthal with a toothache. There are skulls with holes in them. And there's a patient who was half blind, mostly deaf, and had one good arm. And he still grew old.
+a7 | So how good was Stone Age medicine, really? Let's get you injured, and find out. | gap=.55
+b1 | This is you, about thirty thousand years ago. You're strong. You're a great tracker. You know every plant in the valley.
+b2 | And you just stepped on something sharp. | gap=.4
+b3 | First, the bad news. A dirty cut could kill you. And nobody could tell you why. The enemy was invisible.
+b3b | It took humans until the eighteen hundreds to work out that tiny germs cause disease. So for almost all of our history, people were fighting something they couldn't see.
+b4 | In the hunter-gatherer groups that scientists have studied, around four in ten children never reached the age of fifteen.
+b5 | Now the good news. If you made it past fifteen, you had a real chance to see sixty. Even seventy.
+b6 | That thing about everybody dropping dead at thirty is a math trick. If one person dies as a baby, and one dies at sixty, the average is thirty. And nobody died at thirty. | gap=.55
+c1 | So. Your foot hurts. What do you do? You look for the right leaves.
+c2 | And that idea may be older than humans. In twenty twenty-two, scientists in Sumatra were watching a wild orangutan, with a fresh wound on his face.
+c3 | He picked the leaves of one particular vine. He chewed them up. And he pressed the mush right onto the cut.
+c4 | People in that region use the very same plant as medicine. About a month later, all that was left was a faint scar.
+c5 | Nobody ever showed him a textbook. | gap=.55
+d1 | Next problem. Toothache.
+d2 | In a cave in Spain, scientists found a Neanderthal with a nasty infection in his jaw. And in the old plaque on his teeth, they found traces of what he'd been chewing.
+d3 | Poplar. A tree that contains a natural painkiller, a close relative of aspirin. And next to it, traces of the mold that gives us penicillin.
+d5 | Did he know what he was doing? We can't be sure. Maybe he just ate some old salad. But the healthy ones they tested didn't have it. | gap=.4
+d6 | And it gets braver. Fourteen thousand years ago, in what is now Italy, somebody scraped out a rotten tooth with a tiny, pointed stone. The owner was still using it.
+d7 | It's one of the oldest dentist visits we know of. There were no magazines in the waiting room. | gap=.55
+o1 | And then there's Ötzi. He died in the Alps about five thousand three hundred years ago, and the ice kept him in pretty good shape. His joints were not.
+o2 | He had worn-out knees, worms in his gut, and two lumps of a mushroom in his bag, that may have been his medicine.
+o3 | And he had sixty-one tattoos. Simple little lines. Many of them sit right where his body must have hurt. Some researchers think that's not decoration. It's pain treatment. | gap=.55
+e1 | Okay. Now, the leg.
+e2 | In twenty twenty, archaeologists were digging in a cave on Borneo. They found a skeleton, thirty-one thousand years old. Everything was in place. Except the left foot.
+e3 | A falling rock would have crushed the bone. A crocodile would have left it in splinters. But this cut was clean.
+e4 | And the bone had healed over. The patient had lived for another six to nine years. | gap=.4
+e5 | Think about what that takes. You have to stop the bleeding. You have to get past the big blood vessels, and the nerves. And you have to keep the wound clean, in a hot, wet jungle, where everything wants to grow in it.
+e6 | And then, somebody has to feed you. And wash you. And carry you. For months.
+e7 | The researchers think these people may have known which plants fight infection. The rainforest is full of them.
+e8 | Before this, the oldest amputation we knew of was a farmer in France, about seven thousand years ago. This one beat it by twenty-four thousand years. | gap=.55
+f1 | Now, about those holes.
+f2 | Stone Age people scraped openings into skulls. While the owner was alive. On purpose. We've found them on almost every continent.
+f3 | Why? Maybe to treat a head injury. Maybe against headaches, or seizures. Maybe to let something out. They left us the holes, but not the reason.
+f4 | But here's the amazing part. Bone only heals if you're alive. And on many of these skulls, the edges are smooth and round. The patient got up, and walked away.
+f5 | In Peru, by the time of the Incas, around eight in ten patients survived it.
+f6 | Now jump ahead to the American Civil War. Steel tools. Real surgeons. And about half of the patients with skull surgery died.
+f7 | One likely reason? Crowded hospitals, and dirty fingers, going from one wound to the next. Nobody there knew about germs, either. | gap=.6
+g1 | But the best medicine of the Stone Age wasn't a plant. And it wasn't a knife.
+g2 | Meet Shanidar One. A Neanderthal, from what is now Iraq.
+g3 | When he was young, something hit him very hard in the head. He was probably blind in one eye. His right arm was withered, and part of it was missing. He limped. And he could barely hear.
+g4 | In a world full of things that wanted to eat him, you wouldn't give him a week. | gap=.35
+g5 | He made it into his forties. For a Neanderthal, that's old.
+g6 | And for many researchers, there's really only one way that works. Somebody shared food with him. Somebody warned him. Every day, for decades.
+g8 | He's not the only one. In Spain, there's a child from around half a million years ago, whose skull bones had grown together too early. That child needed extra care, and lived to be about ten.
+g7 | And it may go back even further. In Georgia, there's a skull that's almost one point eight million years old. He had lost every tooth except one, years before he died. And there were no blenders. | gap=.6
+h1 | So, back to your foot.
+h2 | Somebody cleans it. Somebody finds the right leaves. Somebody sits next to you, all night, and keeps the fire going.
+h3 | It's not a hospital. But it's the idea that every hospital is built on. | gap=.55
+h5 | Thirty-one thousand years ago, a child on Borneo lost a foot. Years later, when that young person died, someone laid them down carefully, and put stones above the grave.
+h6 | They didn't know about germs. They didn't know about blood types. But they got the most important part right. | gap=.5
+h7 | Somebody stayed. | gap=.3

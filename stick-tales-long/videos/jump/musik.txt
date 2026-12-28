@@ -1,0 +1,87 @@
+bpm 116
+key D major
+seed 21
+motif 0 .5 0, .5 .5 2, 1 1 4, 2.5 .5 5, 3 1 4, 4 .5 2, 4.5 .5 4, 5 1 7, 6.5 .5 5, 7 1 4
+s h1 bounce I,V,vi,IV
+s h3 float vi,IV mode=minor g=1.1
+s h4 tiptoe I,ii,V,I lead=clar
+s h5 tick I g=1.1
+s j2 bounce I,IV,V,I
+s j4 bounce IV,V,I,vi tr=2
+s e1 tiptoe i,iv,V,i mode=minor lead=bsn
+s j5 tiptoe I,V,IV,V lead=clar
+s j6b hold i,VI mode=minor g=1.1
+s j6c panic i,VI,VII,V mode=minor g=.8
+s j7 bounce I,V,vi,IV lead=marimba
+s j9 bounce IV,V,I,I tr=2
+s j9b tiptoe vi,ii,V,I lead=oboe
+s j11 bounce I,vi,IV,V
+s tv1 hold i,iv mode=minor
+s tv2 tiptoe i,iv,V,i mode=minor lead=bsn
+s tv4 bounce IV,V,I,I
+s j12 bounce I,V,IV,V tr=2
+s j13 float I,vi,IV,V
+s j14 bounce I,IV,V,I lead=xylo
+s j15 float i,VI,III,VII mode=minor
+s j16 float I,V,vi,IV tr=2
+s m1 tiptoe I,vi,ii,V lead=clar
+s m2 panic i,VI,VII,V mode=minor g=.75
+s j17 float i,VI,iv,V mode=minor
+s j17d hold i,VI mode=minor g=1.1
+s j18 float I,iii,IV,V
+s j19 float I,V,vi,IV tr=2 g=1.15
+s j19b tiptoe I,V lead=bsn
+s w1 bounce I,IV,V,I
+s w2 tiptoe vi,ii,V,I lead=oboe
+s w4 float IV,I,V,vi
+s w5 tick I
+s r1 panic i,VI,iv,V mode=minor g=.9
+s r3 tiptoe I,V lead=bsn
+s j24 float I,vi,IV,V
+s j24b tiptoe ii,V,I,vi lead=clar
+s j25 float IV,V,I,vi tr=2
+s j30 float vi,IV,I,V tr=2
+s s1 tick i mode=minor g=1.2
+s s2 tiptoe i,iv,VI,V mode=minor lead=clar
+s s4 float i,VI,III,VII mode=minor
+s s5 hold i,V mode=minor g=1.2
+s s6 float I,V,vi,IV g=1.15
+s j32 tiptoe I,vi,ii,V lead=oboe
+s j33 panic i,VI,VII,V mode=minor g=.8
+s j33b hold i,VI mode=minor g=1.1
+s j33c float I,iii,IV,V g=1.15
+s o1 float IV,V,vi,V tr=2
+s o2 bounce I,V,vi,IV
+s o3 tiptoe I,V,I,I lead=clar
+h j6c stab i
+h j19 stab I
+h s5 stab I
+h j33 stab i
+x h1 boing .4
+x h3 whoosh .6
+x j2 boing .5
+x j3 boing .5
+x j4 boing .55
+x e2 thump .5
+x j5 boing .5
+x j6 whoosh .5
+x j7 whoosh .5
+x j8 whoosh .45
+x j9 whoosh .5
+x j9/ten whoosh .6
+x j11 whoosh .5
+x tv1 wah .4
+x j12 whoosh .5
+x j13 splash .35
+x j15 breeze .4
+x j17 swell .4
+x j17d/fell whoosh .6
+x j19 up .5
+x j19b impact .7
+x r2 swell .5
+x r3 wah .4
+x j27 ding .3
+x j31 up .4
+x s5 boom .8
+x j33b swell .5
+x o3 cork .4
