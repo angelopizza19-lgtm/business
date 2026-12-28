@@ -1,0 +1,5 @@
+/* Aufruf: node malen_alle.js <ziel> <pixel pro 1/100 Zoll: 3 = 300 dpi> [szene,szene] */
+const fs = require('fs'), M = require('./malen.js'), F = require('./figuren.js')(M), W = require('./welt.js')(M, F), S = require('./szenen.js')(M, F, W);
+const [, , ziel, s = '3', nur, seiten = '32'] = process.argv, k = +s, liste = nur ? nur.split(',') : Object.keys(S), B = 1725 + (+seiten) * .2347; fs.mkdirSync(ziel, { recursive: true });
+const f = B - 862.5, L = [[60, 50, 740, 430]], FREI = { titel: [[890, 40, 1690, 350]], umschlag: [[70, 80, 800, 560], [f + 20, 30, f + 840, 350]], ende: [[90, 80, 770, 190], [80, 610, 780, 790]], still: [[60, 50, 740, 360], [420, 440, 800, 520]], hinterher: [[180, 40, 800, 330], [910, 40, 1560, 210]] };   // hier steht Text: keine Sterne
+for (const n of liste) { W.frei = FREI[n] || L; const t = Date.now(), um = n === 'umschlag', cv = M.start(um ? B : 1725, 875, k); S[n](B); M.papier(); fs.writeFileSync(`${ziel}/${n}.${um || k >= 3 ? 'png' : 'jpg'}`, um || k >= 3 ? cv.toBuffer('image/png') : cv.toBuffer('image/jpeg', 88)); console.log(n, cv.width, cv.height, Date.now() - t, 'ms'); }
