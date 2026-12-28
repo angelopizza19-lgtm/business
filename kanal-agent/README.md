@@ -30,6 +30,7 @@ Jede Aussage trennt Fakt, Vermutung und Empfehlung. «Belastbar» heisst: Zufall
 - `eigen/server.js`: Server der eigenen Version (Speicher, YouTube, Tageslauf, Claude)
 - `eigen/host.js`: gibt der App im Browser die Dienste, die sie sonst von Claude bekommt
 - `eigen/bau.mjs`: fügt alles zu `Code.gs`, `Index.html` und `appsscript.json` zusammen und baut die Einrichtungsseite
+- `../stick-tales-3d/verbinder/plan.mjs`: gibt die neuesten Erkenntnisse an die Videoproduktion weiter
 - `tests/`: Tests mit erfundenen Daten, `google.mjs` baut die Google-Dienste nach
 
 ```bash
