@@ -1,0 +1,114 @@
+# Every Ocean Depth, If You Just Kept Sinking. Fakten: D_fakten_ozean.md, Quellen in upload.md
+@voice = am_fenrir
+@speed = 0.98
+@gap = 0.3
+
+== Zero meters
+a1 | This is the deepest hole on Earth. And you are about to fall into it.
+a2 | Eleven kilometers. Straight down. At walking speed. | gap=0.35
+a3 | At the bottom, there's something waiting for you. And you've probably owned one. | gap=0.35
+a4 | Now, don't worry. I'm giving you one superpower. You can't die.
+a5 | You can only sink. And complain. | gap=0.35
+a6 | Oh. And hold this foam cup. You'll see why. | gap=0.6
+
+== Ten meters
+b1 | Funny thing. Right now, you can't even sink.
+b2 | With your lungs full of air, you float. Scientists once checked this with ninety-eight men. Every single one floated.
+b3 | So you kick, and you swim down. And the water starts squeezing.
+b4 | Ten meters. The pressure has doubled. Your lungs are half the size.
+b5 | Less air means less float. And somewhere around here, the ocean stops pushing you up, | gap=0.12
+b6 | and starts pulling you down. | gap=0.4
+b7 | You can stop swimming now. Divers call this the free fall. | gap=0.35
+b8 | Say goodbye to your red scarf. Water swallows red light first. It isn't red anymore. It's just... sad. | gap=0.55
+
+== Thirty meters
+c1 | Thirty meters. Divers who breathe normal air start to feel drunk around here. It's the nitrogen.
+c2 | They giggle. They forget things. One classic story is the diver who offers his air to a fish. | gap=0.45
+c3 | You have no tank. So you stay sober. Sorry.
+c4 | But your body is doing something clever. It pulls blood out of your arms and legs, and packs it around your lungs, so they don't cave in.
+c5 | Seals do this. And so do you. | gap=0.55
+
+== One hundred thirty-six meters
+d1 | A hundred and thirty-six meters. A man swam down here, and back up, on one single breath. With a fin, and nothing else.
+d2 | At two hundred and fourteen, another man came down on a weighted sled. Later, he went even deeper, and it nearly killed him.
+d3 | At three hundred and thirty-two, we find the deepest scuba diver in the record book. | gap=0.4
+d4 | You wave. He waves. You keep sinking. | gap=0.4
+d5 | And at five hundred and thirty-four meters, in nineteen eighty-eight, French divers did something amazing down here. | gap=0.3
+d6 | Plumbing. | gap=0.4
+d7 | They worked on pipes. That's still the deepest job anybody ever had in the open sea. | gap=0.55
+
+== One thousand meters
+e1 | One thousand meters. You've been falling for seventeen minutes.
+e1a | The top was sunny. Then came the twilight. And this, right here, is the edge.
+e2 | Look up. That tiny bit of blue is the last sunlight. Below this line, there is none. There never was. | gap=0.6
+e3 | It's four degrees. It's black. And it's quiet. | gap=0.7
+e4 | And then, the lights come on. | gap=0.5
+e5 | Out here in the open water, about three out of four animals can glow.
+e6 | They glow to hunt. They glow to hide. They glow to flirt. It's the biggest light show on the planet, and nobody bought a ticket. | gap=0.4
+e7 | How's your cup? | gap=0.35
+e8 | Oh. | gap=0.55
+
+== Two thousand meters
+n1 | Two thousand meters. If Mount Everest was standing on the bottom of this hole, this is where its top would be. | gap=0.3
+n2 | You are now floating past the highest point on Earth. Downwards. | gap=0.55
+
+== Three thousand meters
+f1 | Three thousand meters. Something huge just went past you.
+f2 | That's a beaked whale. It breathes air. Like you. It's down here on one breath. | gap=0.3
+f3 | One of them stayed under for three hours and forty-two minutes.
+f4 | You got tired at the pool. | gap=0.5
+f5 | Three thousand eight hundred. The Titanic.
+f6 | You needed an hour to get here. She did it in about six minutes. | gap=0.65
+
+== Four thousand five hundred meters
+o1 | Four and a half thousand. This is as cold as it gets. From here on down, the water gets a tiny bit warmer again.
+o2 | Not because of lava. Because of the weight. Squeeze water hard enough, and it warms up.
+o3 | And no, you won't get stuck halfway, floating around forever. The water gets thicker. But you get squeezed too. | gap=0.3
+o4 | So down you go. | gap=0.55
+
+== Six thousand meters
+g1 | Six thousand meters. Let's talk about the squishing.
+g2 | You've probably heard that the deep sea would crush you flat, like a soda can. | gap=0.3
+g3 | It wouldn't. | gap=0.4
+g4 | You're mostly water. And water hardly squeezes. What gets crushed is air. Your lungs. Your ears. Your sinuses. The rest of you gets a few percent smaller.
+g5 | That's how fish can live down here. They're soft, squishy, and completely relaxed. Because there's no air inside them. | gap=0.35
+g6 | Your cup, on the other hand, was full of tiny air bubbles. | gap=0.3
+g7 | Now, it's a thimble. | gap=0.55
+
+== Eight thousand three hundred meters
+h1 | Eight thousand three hundred and thirty-six meters. Meet the deepest fish ever filmed.
+h2 | It's small. It's pale. And it looks like it just got out of bed. | gap=0.35
+h3 | Every fish down here carries a chemical that protects its body from the pressure. The deeper it lives, the more it needs.
+h4 | A bit below this, it would need so much, that the sea itself would start flooding into its body.
+h5 | So scientists think this is the line. | gap=0.3
+h6 | From here on down, no more fish. | gap=0.6
+
+== Nine thousand meters
+i1 | Nine thousand meters. In nineteen sixty, two men sat right here, inside a steel ball. Jacques Piccard, and Don Walsh.
+i2 | They'd been sinking for hours. And then... | gap=0.5
+i3 | Bang. | gap=0.6
+i4 | The whole ship shook. An outer window had cracked. They had almost two kilometers left to go.
+i5 | They looked at each other. They checked the gauges. | gap=0.4
+i6 | And they kept going. | gap=0.6
+
+== The bottom
+j1 | Ten thousand nine hundred and thirty-five meters. | gap=0.35
+j2 | Your feet touch the mud. Three hours. You made it. | gap=0.4
+j2a | A famous movie director came here once, all alone, in his own submarine. It took him two and a half hours. You were almost as fast. In socks. | gap=0.45
+j3 | There is an elephant standing on every part of you that's as big as a postage stamp. All that air you brought from the surface? It would fit in a spoon.
+j4 | By twenty twenty-two, fewer than thirty people had ever been down here. | gap=0.35
+j5 | And you're not alone. A little shrimp-like creature is walking over your shoe. It wears a coat made of aluminum. It makes the metal itself. Out of mud. | gap=0.35
+j6 | You're standing in the least touched place on the planet. You look around. | gap=0.45
+j7 | And there it is. | gap=0.4
+j8 | The thing that was waiting for you. | gap=0.8
+
+== What was waiting
+k1 | In twenty nineteen, an explorer came all the way down here. And he reported what looked like a plastic bag. | gap=0.35
+k2 | And candy wrappers. | gap=0.7
+k3 | People have seen about one thousandth of one percent of the deep sea floor with their own eyes. | gap=0.3
+k4 | And our garbage got here first. | gap=0.7
+k5 | So. You wanted to know what's at the bottom of the ocean. | gap=0.35
+k6 | It's us. | gap=0.8
+k7 | Pick it up, please. You're going back up anyway. | gap=0.4
+k8 | And bring the cup.
+@tail = 1.8
