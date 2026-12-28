@@ -80,7 +80,7 @@ function einspielen(text) {
 }
 
 /* ---------- Speicher: liegt in deinem Google-Konto, nur dieses Programm sieht ihn ---------- */
-const SAMMLUNGEN = ['kanal', 'verlauf', 'radar', 'quellen', 'berichte', 'todos', 'ideen', 'tests', 'regeln', 'chat', 'agent'];
+const SAMMLUNGEN = ['kanal', 'verlauf', 'radar', 'quellen', 'berichte', 'todos', 'ideen', 'tests', 'regeln', 'chat', 'agent', 'rezepte', 'lernen'];
 const STUECK = 8000; // ein Eintrag darf bei Google höchstens 9 KB haben, grössere werden gezippt und geteilt
 const lager_ = () => PropertiesService.getScriptProperties();
 function pruefe_(pfad) {

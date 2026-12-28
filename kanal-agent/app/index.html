@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kanal-Agent</title>
-<meta name="claude:search" content="Persönliche YouTube-Analyse-App für Shorts, ähnlich wie vidIQ. Zeigt Kanalzahlen, Punkte pro Video, was wirkt und was nicht, einen Viral-Radar für andere Kanäle, einen Ideen- und Titelprüfer und einen Chat mit Claude über die eigenen Daten. Türkises Kopfband mit gezeichnetem Strichmännchen, Balkendiagramm und Aufgabenliste.">
+<meta name="claude:search" content="Persönliche YouTube-Analyse-App für Shorts, ähnlich wie vidIQ. Zeigt Kanalzahlen, Punkte pro Video, was wirkt und was nicht, einen Viral-Radar für andere Kanäle, einen Bereich «Produktion» mit den nächsten empfohlenen Videos, Vorhersage und Wirklichkeit, einen Ideen- und Titelprüfer und einen Chat mit Claude über die eigenen Daten. Türkises Kopfband mit gezeichnetem Strichmännchen, Balkendiagramm und Aufgabenliste.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -15,7 +15,7 @@
     <span>Kanal-Agent</span>
   </a>
   <nav id="nav" aria-label="Bereiche">
-    <a href="#ueberblick">Überblick</a><a href="#videos">Videos</a><a href="#was-wirkt">Was wirkt</a><a href="#viral">Viral</a><a href="#ideen">Ideen</a><a href="#agent">Agent</a>
+    <a href="#ueberblick">Überblick</a><a href="#produktion">Produktion</a><a href="#videos">Videos</a><a href="#was-wirkt">Was wirkt</a><a href="#viral">Viral</a><a href="#ideen">Ideen</a><a href="#agent">Agent</a>
   </nav>
 </header>
 <p id="note" role="status" hidden></p>
@@ -35,6 +35,7 @@
     <dl class="kpi" id="u-kpi"></dl>
   </div>
   <div class="band" id="u-warn" data-nur="eigen" hidden><p class="call"></p></div>
+  <div class="band slim" id="u-weiter" hidden><div class="call"><p></p><button>Zur Produktion</button></div></div>
   <div class="band two">
     <div class="wide">
       <div class="head"><h2>Alle Videos im Vergleich</h2>
@@ -69,6 +70,43 @@
       <h2>Weg zu den ersten Einnahmen</h2>
       <div id="u-geld"></div>
     </div>
+  </div>
+</section>
+
+<section id="s-produktion" hidden>
+  <div class="band">
+    <h1>Produktion</h1>
+    <p class="lead" id="p-stand"></p>
+    <div id="p-signale"></div>
+    <h2>Die nächsten Videos</h2>
+    <div id="p-karten" class="cards"></div>
+    <p class="hint" id="p-text"></p>
+  </div>
+  <div class="band tint">
+    <h2>Neue Videos im gleichen Alter</h2>
+    <p>Ein Video von gestern hat immer weniger Aufrufe als eines von letzter Woche. Darum zählt hier nur, was auf deinem Kanal in diesem Alter üblich ist.</p>
+    <table class="stack" id="p-jung"><thead><tr><th>Video</th><th>Alter</th><th>Aufrufe</th><th>Üblich</th><th>Vergleich</th><th>Urteil</th></tr></thead><tbody id="p-jung-body"></tbody></table>
+    <p class="hint" id="p-lang"></p>
+  </div>
+  <div class="band two">
+    <div>
+      <h2>Vorhersage gegen Wirklichkeit</h2>
+      <div id="p-vergleich"></div>
+    </div>
+    <div>
+      <h2>Wie gut ist die Vorhersage?</h2>
+      <div id="p-guete"></div>
+    </div>
+  </div>
+  <div class="band tint">
+    <h2>Mechaniken: was bei dir zieht</h2>
+    <table class="stack" id="p-mech"><thead><tr><th>Mechanik</th><th>Videos</th><th>Ausbrüche</th><th>Mitte, Tag 7</th><th>Nächstes Video</th><th>Chance</th><th>Stand</th></tr></thead><tbody id="p-mech-body"></tbody></table>
+    <p class="hint" id="p-mech-text"></p>
+  </div>
+  <div class="band">
+    <h2>Was der Agent sonst gelernt hat</h2>
+    <p>Jedes Merkmal einzeln, der Einfluss der anderen ist herausgerechnet. 1-mal heisst: kein Unterschied. Bei wenigen Videos bleibt der Wert absichtlich nah bei 1.</p>
+    <div id="p-effekte"></div>
   </div>
 </section>
 
@@ -279,6 +317,7 @@
     <div class="full"><label for="d-name">Titel</label><input id="d-name" maxlength="150" autocomplete="off"></div>
     <div><label for="d-thema">Geschichte oder Serie</label><input id="d-thema" list="themen" maxlength="60" autocomplete="off"><datalist id="themen"></datalist></div>
     <div><label for="d-art">Art</label><select id="d-art"><option value="">offen</option><option value="erfunden">erfunden</option><option value="wahr">wahr</option></select></div>
+    <div class="full"><label for="d-mechanik">Mechanik</label><select id="d-mechanik"></select></div>
     <div class="full"><label for="d-hook">Erster Satz</label><input id="d-hook" maxlength="200" autocomplete="off"></div>
     <div><label for="d-test">Test</label><select id="d-test"><option value="">kein Test</option></select></div>
     <button>Speichern</button>
@@ -287,6 +326,7 @@
 <div id="tip" role="tooltip" hidden></div>
 
 <script src="engine.js"></script>
+<script src="lernen.js"></script>
 <script src="app.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>

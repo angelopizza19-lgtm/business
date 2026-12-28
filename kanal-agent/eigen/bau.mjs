@@ -21,7 +21,7 @@ export function baue(kanal = '') {
   let html = lies('../app/index.html');
   html = einmal(html, '<link rel="stylesheet" href="style.css">', `<style>\n${lies('../app/style.css')}</style>`);
   html = html.replace(/<meta name="claude:search"[^>]*>\n/, '').replace(/<script type="module">[\s\S]*?<\/script>\n/, '');
-  html = einmal(html, '<script src="engine.js"></script>\n<script src="app.js"></script>', [engine, lies('host.js'), lies('../app/app.js')].map(skript).join('\n'));
+  html = einmal(html, '<script src="engine.js"></script>\n<script src="lernen.js"></script>\n<script src="app.js"></script>', [engine, lies('../app/lernen.js'), lies('host.js'), lies('../app/app.js')].map(skript).join('\n'));
   const code = einmal(lies('server.js'), "const KANAL = '';", `const KANAL = '${kanal}';`) + '\n/* ---------- Rechenkern, der gleiche wie in der App ---------- */\n' + engine;
   return { 'Code.gs': code, 'Index.html': html, 'appsscript.json': lies('appsscript.json') };
 }

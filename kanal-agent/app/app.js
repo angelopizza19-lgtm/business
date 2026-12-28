@@ -1,14 +1,14 @@
 'use strict';
 {
-const E = window.Engine, fmt = E.fmt, $ = (id) => document.getElementById(id);
+const E = window.Engine, L = window.Lernen, fmt = E.fmt, $ = (id) => document.getElementById(id);
 const VIDIQ = 'vidIQ', TZ = 'Europe/Zurich', RESERVE = 5; // 5 Credits bleiben für den Upload-Agenten
 // Die gleiche App läuft in Claude (window.claude) und als eigene Version in Google Apps Script (window.KanalHost).
 const EIGEN = window.KanalHost || null, HOST = EIGEN || window.claude;
 for (const n of document.querySelectorAll('[data-nur]')) if ((n.dataset.nur === 'eigen') !== !!EIGEN) n.remove();
 if (EIGEN) for (const n of document.querySelectorAll('[data-eigen]')) n.textContent = n.dataset.eigen;
 const NO_AI = EIGEN ? 'Dafür braucht die App einen Claude-Schlüssel. Du kannst ihn unter «Agent» dazuschalten.' : 'Claude ist auf dieser Ansicht nicht verfügbar. Öffne die Seite angemeldet in Claude.';
-const NAMES = { ueberblick: overview, videos: videoList, 'was-wirkt': patterns, viral: viral, ideen: ideas, agent: agent };
-const COLLECTIONS = ['kanal', 'verlauf', 'radar', 'quellen', 'berichte', 'todos', 'ideen', 'tests', 'regeln', 'chat', 'agent'];
+const NAMES = { ueberblick: overview, produktion: production, videos: videoList, 'was-wirkt': patterns, viral: viral, ideen: ideas, agent: agent };
+const COLLECTIONS = ['kanal', 'verlauf', 'radar', 'quellen', 'berichte', 'todos', 'ideen', 'tests', 'regeln', 'chat', 'agent', 'rezepte', 'lernen'];
 const S = { videos: [], loaded: new Set(), tab: 'ueberblick', open: null, busy: new Set(), db: null, mcp: null, sample: null, limits: {}, credits: null };
 for (const c of COLLECTIONS) S[c] = [];
 const one = (coll, id) => S[coll].find((x) => x.id === id) || {};
@@ -108,7 +108,7 @@ function fail(text) { S.error = text; paint(); }
 function rebuild() {
   S.videos = E.buildVideos({ library: one('kanal', 'library').items, analytics: one('kanal', 'analytics').rows, pub: one('kanal', 'public').rows, curves: one('kanal', 'kurven').items });
 }
-const context = () => E.brief({ meta: one('kanal', 'meta'), videos: S.videos, rules: S.regeln, radar: [...S.radar].sort((a, b) => (b.times || 0) - (a.times || 0)), tests: S.tests });
+const context = () => { const s = known(); return E.brief({ meta: one('kanal', 'meta'), videos: S.videos, rules: S.regeln, radar: [...S.radar].sort((a, b) => (b.times || 0) - (a.times || 0)), tests: S.tests }) + (s ? '\n\n' + L.text(s, { kurz: true }) : ''); };
 
 /* ---------- Diagramme ---------- */
 const charts = new Map();
@@ -379,8 +379,13 @@ function scene(list) {
 const kpi = (name, value, sub) => el('div', null, el('dt', null, name), el('dd', null, value), sub ? el('dd', null, sub) : null);
 // Die eigene Version bekommt echte Tageszahlen von YouTube, sonst zählt der Abstand zwischen zwei Messungen.
 const daily = () => { const r = one('kanal', 'tage').rows; return r && r.length ? r.map((x) => ({ date: x.date, views: x.views, subs: x.subs, gap: 1 })) : E.growth(S.verlauf); };
+// Befunde und Vorschläge dürfen sich nicht widersprechen: Nach einem Ausbruch gilt die Empfehlung aus der Produktion.
+function findings(v) {
+  const s = known(), e = s && s.empfehlungen[0], m = s && s.signale.find((x) => x.typ === 'müde');
+  return E.diagnose(v).map((d) => (d.id !== 'breakout' || !e ? d : { ...d, action: `Als Nächstes: ${e.title ? `«${e.title}»` : `eine neue Geschichte mit der Mechanik «${e.mechanikName}»`}. ${m && m.mechanik !== e.mechanik ? `Mit «${L.mechanikName(m.mechanik)}» 2 Tage Pause machen.` : 'Sonst nichts ändern.'}` }));
+}
 function overview() {
-  const m = one('kanal', 'meta'), v = S.videos, d = v.length ? E.diagnose(v) : [], done = v.filter((x) => !x.young), g = daily(), last = g[g.length - 1];
+  const m = one('kanal', 'meta'), v = S.videos, d = v.length ? findings(v) : [], done = v.filter((x) => !x.young), g = daily(), last = g[g.length - 1];
   if ($('u-warn')) {
     const st = one('agent', 'status'), t = st.youtube === 'falscher_kanal' ? `Deine privaten Zahlen fehlen: Google hat ${st.verbunden ? `den Kanal «${st.verbunden}»` : 'ein Konto ohne Kanal'} verbunden statt «${m.title}». Führe in Apps Script «neuVerbinden» und dann «einrichten» aus und wähle im Google-Fenster «${m.title}».` : st.youtube === 'gesperrt' ? 'YouTube hat beim letzten Lauf keine privaten Zahlen geliefert. Hier siehst du den letzten guten Stand. Der Grund steht unter «Agent» im Protokoll.' : '';
     $('u-warn').hidden = !t; $('u-warn').firstElementChild.textContent = t;
@@ -391,10 +396,11 @@ function overview() {
     $('u-fakt').textContent = S.loaded.has('kanal') ? 'Geh auf «Agent» und hol deine Zahlen.' : '';
   } else {
     const a = one('kanal', 'analytics'), p = one('kanal', 'public');
-    $('u-stand').textContent = `${m.title || 'Dein Kanal'}, Zahlen vom ${when([a.asOf, m.asOf, p.asOf].filter(Boolean).sort().pop())}${S.error ? '. ' + S.error : ''}`;
+    $('u-stand').textContent = `${m.title || 'Dein Kanal'}, ${p.asOf ? `Aufrufe vom ${when(p.asOf)}${p.genau === false ? ' (gerundet)' : ''}${Date.now() - Date.parse(p.asOf) > 36 * 36e5 ? '. Seither hat YouTube keine neuen Zahlen geliefert' : ''}` : `Zahlen vom ${when([a.asOf, m.asOf].filter(Boolean).sort().pop())}`}${S.error ? '. ' + S.error : ''}`;
     $('u-titel').textContent = d[0].title; $('u-fakt').textContent = d[0].fact;
     $('u-tun').textContent = d[0].action; $('u-tun').hidden = false;
   }
+  nextVideo();
   fill($('u-bild'), scene(v));
   const per = (x) => (last && x !== null && x !== undefined ? `${x >= 0 ? '+' : '−'}${fmt(Math.abs(x), x % 1 && Math.abs(x) < 10 ? 1 : 0)} pro Tag` : null);
   fill($('u-kpi'), v.length ? [kpi('Abos', fmt(E.num(m.subs)), last ? per(last.subs) : null), kpi('Aufrufe insgesamt', fmt(E.num(m.views)), last ? per(last.views) : null),
@@ -429,6 +435,11 @@ function todos(d) {
   const known = new Set(S.todos.map((t) => t.text)), tips = d.filter((x) => x.action && !known.has(x.action)).slice(0, open.length > 1 ? 0 : 3 - open.length);
   fill($('u-todos'), open.slice(0, 5).map(row), tips.map((x) => el('li', null, el('span'), el('div', null, el('b', null, x.action), el('small', null, x.title), el('div', null, el('button', { class: 'quiet', 'data-k': 'tip-' + x.id, onclick: () => quietly(save('todos/' + newId(), { text: x.action, why: x.title, at: new Date().toISOString(), done: false })) }, 'Als Aufgabe merken'))))),
     done.map(row), !open.length && !tips.length && !done.length ? el('li', null, el('span'), 'Nichts offen.') : null);
+}
+// Das Wichtigste aus der Produktion schon im Überblick: ein frischer Ausbruch, sonst das nächste empfohlene Video.
+function nextVideo() {
+  const s = known(), box = $('u-weiter'), hot = s && s.signale.find((x) => x.typ === 'nachfolger'), e = s && s.empfehlungen[0]; box.hidden = !hot && !e; if (box.hidden) return;
+  fill(box.querySelector('p'), el('span', { class: 'tag ' + (hot ? 't-solid' : 't-hint') }, hot ? 'Jetzt nachlegen' : 'Nächstes Video'), hot ? hot.text : `${e.title ? `«${e.title}»` : `eine neue Idee mit der Mechanik «${e.mechanikName}»`}, Chance auf einen Ausbruch etwa ${e.chance} %.`);
 }
 const nextSteps = (text) => { const m = /als nächstes[^\n]*\n([\s\S]*)/i.exec(text || ''); return m ? m[1].split('\n').map((l) => /^\s*(?:[-*•]|\d+[.)])\s+(.*)/.exec(l)).filter(Boolean).map((x) => x[1].replace(/\*\*/g, '').trim()).slice(0, 5) : []; };
 function taskButton(text) {
@@ -488,6 +499,8 @@ function openVideo(id) {
   const v = S.videos.find((x) => x.id === id); if (!v) return;
   S.open = id;
   $('d-name').value = v.title || ''; $('d-thema').value = v.theme || ''; $('d-art').value = v.kind || ''; $('d-hook').value = v.hook || '';
+  const lib = (one('kanal', 'library').items || {})[id] || {}, auto = L.rezeptAus({ ...v, desc: lib.desc });
+  fill($('d-mechanik'), el('option', { value: '' }, `automatisch: ${L.mechanikName(auto.mechanik)}`), Object.keys(L.MECHANIKEN).map((k) => el('option', { value: k, selected: lib.mechanik === k }, L.mechanikName(k))));
   fill($('themen'), [...new Set(S.videos.map((x) => x.theme).filter(Boolean))].map((t) => el('option', { value: t })));
   fill($('d-test'), el('option', { value: '' }, 'kein Test'), S.tests.flatMap((t) => [['a', t.nameA], ['b', t.nameB]].map(([s, n]) => el('option', { value: `${t.id}|${s}`, selected: (t[s] || []).includes(id) }, `${t.name}: ${n}`))));
   fill($('d-ki')); S.kurve = null; if ($('b-kurve')) { $('b-kurve').hidden = false; $('d-kurve-bild').hidden = true; $('d-kurve-text').textContent = ''; } drawVideo();
@@ -515,10 +528,59 @@ async function drawCurve() {
   finally { b.disabled = false; }
 }
 
+/* ---------- Produktion ---------- */
+// Der Tageslauf speichert das Gelernte unter «lernen/stand». Sind Zahlen, Ideen oder Mechaniken neuer, rechnet die App mit dem gleichen Kern selbst.
+const learn = { key: null, s: null, busy: false }, openIdeas = () => S.ideen.filter((i) => ['neu', 'in Arbeit'].includes(i.status));
+function saved() {
+  const st = one('lernen', 'stand'), lib = one('kanal', 'library').items || {}, was = one('rezepte', 'abgeleitet').items || {}; if (!st.genug || st.zahlenVom !== (one('kanal', 'public').asOf || null)) return null;
+  const ids = new Set(openIdeas().map((i) => i.id)), out = new Set(S.videos.map((v) => L.plain(v.title)));
+  return openIdeas().every((i) => st.ideen[i.id] || out.has(L.plain(i.title))) && st.empfehlungen.every((e) => !e.ideeId || ids.has(e.ideeId)) && Object.entries(lib).every(([id, l]) => !l.mechanik || (was[id] || {}).mechanik === l.mechanik) ? st : null;
+}
+const known = () => saved() || learn.s || (one('lernen', 'stand').genug ? one('lernen', 'stand') : null);
+const learnKey = () => JSON.stringify([one('kanal', 'public').asOf, S.ideen.map((i) => [i.id, i.status, i.title, i.mechanik]), Object.entries(one('kanal', 'library').items || {}).map(([, l]) => l.mechanik || 0).join(''), S.rezepte.length]);
+function learned() {
+  const st = saved(), key = learnKey(); if (st) return st; if (learn.key === key) return learn.s;
+  if (!learn.busy) { learn.busy = true; setTimeout(() => { learn.busy = false; learn.key = key; learn.s = L.lernen({ library: one('kanal', 'library').items, analytics: one('kanal', 'analytics'), pub: one('kanal', 'public'), rezepte: S.rezepte.filter((r) => r.id !== 'abgeleitet'), ideen: S.ideen, tests: S.tests }); paint(); }, 30); }
+  return learn.s;
+}
+// Zeilen mit Spanne und Punkt auf logarithmischer Skala. Die Zahlen stehen immer auch als Text da.
+function spans(rows, { min, max, ref }) {
+  const x = (v) => Math.max(0, Math.min(100, (Math.log(Math.max(v, min) / min) / Math.log(max / min)) * 100));
+  return rows.map((r) => el('div', null, r.head, el('div', { class: 'span', 'aria-hidden': 'true' }, ref ? el('s', { style: `left:${x(ref)}%` }) : null, el('i', { style: `left:${x(r.von)}%;width:${Math.max(1, x(r.bis) - x(r.von))}%` }), el('b', { style: `left:${x(r.punkt)}%` })), el('small', null, r.text)));
+}
+const SIGNAL = { nachfolger: ['t-solid', 'Jetzt nachlegen'], müde: ['t-hint', 'Lässt nach'], stopp: ['t-none', 'Stopp'] }, STAND = { Sieger: 't-hint', müde: 't-solid' }, URTEIL = { Ausbruch: 't-solid', stark: 't-hint' };
+const ago = (h) => (h < 48 ? `${fmt(Math.max(1, h))} Std.` : `${fmt(h / 24)} Tage`), mal = (x) => `${fmt(x, x < 10 ? 1 : 0)}-mal`;
+function production() {
+  const s = learned(), p = one('kanal', 'public'), td = (l, x) => el('td', { 'data-l': l }, x), none = (id, text) => fill($(id), el('p', { class: 'empty' }, text));
+  const ready = s && s.genug, wait = !S.loaded.has('kanal') ? 'Deine Zahlen werden geladen.' : !s ? 'Der Agent rechnet gerade.' : s.text;
+  $('p-stand').textContent = ready ? `Gelernt aus ${vids(s.n)}, Aufrufe vom ${when(s.zahlenVom)}${p.genau === false ? ' (von YouTube gerundet)' : ''}. Üblich sind bei dir ${fmt(s.ueblich)} Aufrufe nach 7 Tagen, als Ausbruch zählt ein Video ab ${fmt(s.latte)}.` : wait;
+  if (!ready) { for (const id of ['p-signale', 'p-karten', 'p-jung-body', 'p-vergleich', 'p-guete', 'p-mech-body', 'p-effekte']) fill($(id)); $('p-text').textContent = $('p-mech-text').textContent = $('p-lang').textContent = ''; return none('p-karten', s ? wait : 'Hier stehen gleich die nächsten Videos.'); }
+  fill($('p-signale'), s.signale.filter((x) => SIGNAL[x.typ]).map((x) => el('div', { class: 'call' }, el('span', { class: 'tag ' + SIGNAL[x.typ][0] }, SIGNAL[x.typ][1]), el('p', null, x.text))));
+  fill($('p-karten'), s.empfehlungen.length ? s.empfehlungen.map((e, i) => el('article', { class: 'card' }, el('span', { class: 'tag ' + (e.art.startsWith('nachfolger') ? 't-solid' : e.art.startsWith('test') ? 't-few' : 't-hint') }, L.ARTEN[e.art] || e.art),
+    el('h3', null, e.title || `Neue Geschichte mit der Mechanik «${e.mechanikName}»`), el('p', { class: 'big' }, `${e.chance} % `, el('small', null, 'Chance auf einen Ausbruch')), el('p', null, `Erwartet: ${L.spanne(e)} Aufrufe nach 7 Tagen.`), e.ab ? el('p', null, el('b', null, `Frühestens: ${day(e.ab)}`)) : null,
+    el('p', null, e.grund), el('p', { class: 'hint' }, `${e.aendern} Gleich bleibt: ${e.gleich}.${e.hinweis ? ' ' + e.hinweis : ''}`),
+    el('div', { class: 'row' }, el('button', { class: i ? '' : 'main', 'data-k': 'p-a' + i, onclick: () => copy(L.auftrag(e, s)) }, 'Auftrag kopieren'), el('button', { class: 'quiet', 'data-k': 'p-i' + i, onclick: () => { if (!e.ideeId) $('i-thema').value = `Mechanik «${e.mechanikName}», ${e.gleich}`.slice(0, 300); go('ideen'); } }, e.ideeId ? 'Zur Idee' : 'Ideen dazu holen')))) : el('p', { class: 'empty' }, 'Es gibt keine offene Idee. Hol dir unter «Ideen» neue.'));
+  $('p-text').textContent = 'Die Spanne soll in etwa 8 von 10 Fällen stimmen. Ob sie das tut, steht weiter unten. Füge den kopierten Auftrag in Claude ein. Nach dem Upload vergleicht der Agent hier Vorhersage und Wirklichkeit.';
+  fill($('p-jung-body'), s.jung.map((x) => el('tr', null, td('', el('button', { class: 'link', 'data-k': 'p' + x.id, onclick: () => openVideo(x.id) }, x.title, el('small', null, L.mechanikName(x.mechanik)))), td('Alter', ago(x.alter)), td('Aufrufe', fmt(x.views)), td('Üblich', fmt(x.soll)), td('Vergleich', mal(x.mal)), td('Urteil', el('span', { class: 'tag ' + (URTEIL[x.urteil] || 't-few') }, x.urteil)))), s.jung.length ? null : el('tr', null, el('td', { colspan: 6 }, 'In den letzten 4 Tagen kam kein neues Video dazu.')));
+  $('p-lang').textContent = (s.lang || []).length ? `Lange Videos zählen separat: ${s.lang.slice(0, 5).map(L.langText).join('. ')}.` : '';
+  const g = s.pruefung, v = s.vergleich, all = v.flatMap((x) => [x.von, x.bis, x.wirklich]).filter((x) => x > 0), n = (k, x) => el('div', null, el('dt', null, k), el('dd', null, x));
+  fill($('p-vergleich'), v.length ? [el('p', { class: 'key' }, el('span', null, el('i'), 'Spanne der Vorhersage'), el('span', null, el('b'), 'wirklich, auf 7 Tage gerechnet')),
+    el('div', { class: 'spans' }, spans(v.map((x) => ({ von: x.von, bis: x.bis, punkt: x.wirklich, head: el('button', { class: 'link', 'data-k': 'pv' + x.id, onclick: () => openVideo(x.id) }, x.title), text: `${fmt(x.von)} bis ${fmt(x.bis)} erwartet, ${x.reif ? `${fmt(x.wirklich)} geworden, ${x.treffer ? 'getroffen' : x.wirklich > x.bis ? 'viel besser' : 'schlechter'}` : `Stand jetzt etwa ${fmt(x.wirklich)}, noch zu jung`}${x.quelle === 'vorher' ? '. Vor dem Upload gespeichert' : ''}` })), { min: Math.min(...all) * 0.9, max: Math.max(...all) * 1.1 })),
+    el('p', { class: 'hint' }, v.some((x) => x.quelle === 'vorher') ? 'Ohne Vermerk ist es ein Rückblick: gerechnet nur mit den Videos davor.' : 'Das ist ein Rückblick: Jedes Video wurde nur mit den Videos davor vorhergesagt. Sobald Rezepte aus der Produktion kommen, steht hier die Vorhersage von vor dem Upload.')] : el('p', { class: 'empty' }, 'Noch keine Vorhersagen.'));
+  fill($('p-guete'), el('p', null, g.text), g.vorwaerts.fehler ? el('dl', { class: 'nums' }, n('Fehler der Vorhersage', `Faktor ${fmt(g.vorwaerts.fehler, 2)}`), n('Fehler «immer Mitte»', `Faktor ${fmt(g.vorwaerts.fehlerMedian, 2)}`), g.neu.rho !== null ? n(`Reihenfolge, letzte ${g.neu.n}`, fmt(g.neu.rho, 2)) : null, n('In der Spanne', `${g.drin} von ${g.von}`)) : null,
+    el('p', { class: 'hint' }, 'Faktor 1.5 heisst: Im Schnitt liegt die Vorhersage um die Hälfte daneben. Reihenfolge 1 wäre perfekt, 0 ist Raten.'));
+  const seen = s.mechaniken.filter((m) => m.n), neu = s.mechaniken.filter((m) => !m.n);
+  fill($('p-mech-body'), seen.map((m) => el('tr', null, el('td', { 'data-l': '' }, el('b', null, m.name)), td('Videos', fmt(m.n)), td('Ausbrüche', fmt(m.ausbrueche)), td('Mitte, Tag 7', fmt(m.mitte)), td('Nächstes', L.spanne(m.prognose)), td('Chance', `${m.prognose.chance} %`), td('Stand', el('span', { class: 'tag ' + (STAND[m.status] || 't-few') }, m.status)))));
+  $('p-mech-text').textContent = `${neu.length ? `Noch nie gemacht: ${neu.map((m) => `«${m.name}»`).join(', ')}. ` : ''}Die Mechanik wird aus dem Titel gelesen. Stimmt sie nicht, änderst du sie in der Detailansicht eines Videos.`;
+  const eff = s.effekte.filter((e) => e.f !== 'mechanik'), w = eff.flatMap((e) => e.stufen.flatMap((x) => [x.von, x.bis])), top = Math.max(2, ...w, 1 / Math.min(1, ...w)) * 1.05;
+  fill($('p-effekte'), eff.length ? [el('p', { class: 'key' }, el('span', null, el('b'), 'geschätzte Wirkung'), el('span', null, el('i'), 'unsicherer Bereich'), el('span', null, el('s'), 'kein Unterschied')),
+    el('div', { class: 'spans cols2' }, eff.map((e) => [el('h3', null, e.name), spans(e.stufen.map((x) => ({ von: x.von, bis: x.bis, punkt: x.faktor, head: el('div', null, x.name, ' ', ['solid', 'hint'].includes(x.trust.id) ? tag(x.trust) : null), text: `${fmt(x.faktor, 2)}-mal (${fmt(x.von, 2)} bis ${fmt(x.bis, 2)}), ${vids(x.n)}` })), { min: 1 / top, max: top, ref: 1 })]))] : el('p', { class: 'empty' }, 'Noch zu wenig Unterschiede zwischen deinen Videos.'));
+}
+
 /* ---------- Was wirkt ---------- */
 function patterns() {
   const v = S.videos, empty = 'Dafür fehlen noch Daten. Mit Titeln und Terminen unter «Videos» füllt sich das.';
-  fill($('w-befunde'), v.length ? E.diagnose(v).map((d) => el('article', null, el('h2', null, d.title), el('p', null, el('b', null, 'Fakt'), d.fact), d.guess ? el('p', null, el('b', null, 'Vermutung'), d.guess) : null, el('p', { class: 'act' }, el('b', null, 'Empfehlung'), d.action))) : el('p', { class: 'empty' }, 'Noch keine Zahlen.'));
+  fill($('w-befunde'), v.length ? findings(v).map((d) => el('article', null, el('h2', null, d.title), el('p', null, el('b', null, 'Fakt'), d.fact), d.guess ? el('p', null, el('b', null, 'Vermutung'), d.guess) : null, el('p', { class: 'act' }, el('b', null, 'Empfehlung'), d.action))) : el('p', { class: 'empty' }, 'Noch keine Zahlen.'));
   const c = E.contrast(v);
   if (c) {
     const names = (l) => el('ul', { class: 'rules' }, l.slice(0, 5).map((x) => el('li', null, el('button', { class: 'link', 'data-k': 'w' + x.id, onclick: () => openVideo(x.id) }, nameOf(x), el('small', null, `${fmt(x.engaged)} echte Aufrufe, ${val('avp', x.avp)} angesehen, ${val('length', x.length)}`)), points(x))));
@@ -576,8 +638,9 @@ ${context()}`, 'Claude überträgt die Mechanik auf deinen Kanal.');
 
 /* ---------- Ideen ---------- */
 function ideaCard(i, buttons) {
+  const s = known(), f = s && i.id ? (s.ideen || {})[i.id] : null;
   return el('article', { class: 'card' }, el('h3', null, i.title), el('p', null, el('b', null, `«${i.hook}»`)), el('p', null, i.story), i.why ? el('p', { class: 'hint' }, i.why) : null,
-    el('p', { class: 'hint' }, [i.seconds ? `${fmt(i.seconds)} Sekunden` : null, i.kind, `Titeltest ${E.checkTitle(i.title).score} von 100`].filter(Boolean).join(', ')), i.script ? el('details', null, el('summary', null, 'Sprechtext'), el('pre', null, i.script)) : null, buttons);
+    el('p', { class: 'hint' }, [i.seconds ? `${fmt(i.seconds)} Sekunden` : null, i.kind, `Titeltest ${E.checkTitle(i.title).score} von 100`].filter(Boolean).join(', ')), f && f.mitte ? el('p', null, `${L.mechanikName(f.mechanik)}: ${L.spanne(f)} Aufrufe erwartet, Chance auf einen Ausbruch ${f.chance} %`) : null, i.script ? el('details', null, el('summary', null, 'Sprechtext'), el('pre', null, i.script)) : null, buttons);
 }
 const copy = async (text) => {
   let ok = true;
@@ -637,13 +700,14 @@ SCHON VORHANDEN: ${S.ideen.map((i) => i.title).slice(0, 60).join('; ') || 'nicht
 /* ---------- Agent ---------- */
 const QUICK = ['Was soll ich als Nächstes ändern?', 'Warum komme ich nicht über das Plateau?', 'Vergleiche mein bestes mit meinem schwächsten Video', 'Welche Serie soll ich weiterführen?'];
 function bubble(m) { return el('div', { class: 'msg' + (m.r === 'u' ? ' me' : '') }, m.r === 'u' ? m.t : md(m.t), (m.did || []).map((d) => el('p', { class: 'did' }, d)), m.r === 'a' ? sourceList(m.src) : null); }
+const YT = { ok: 'antwortet', gerundet: 'nur gerundete Zahlen', gestört: 'antwortet nicht', gesperrt: 'hier gesperrt' };
 function agent() {
   const st = one('agent', 'status'), msgs = one('chat', 'haupt').msgs || [];
   if (!S.busy.has('chat')) { const box = $('a-verlauf'); fill(box, msgs.length ? msgs.map(bubble) : el('div', { class: 'msg' }, el('p', null, EIGEN && !S.sample ? NO_AI : 'Ich kenne deine Videos, deine Regeln, den Radar und deine Tests. Ich kann Videos nachschlagen, Gruppen vergleichen und dir Ideen, Aufgaben oder Regeln direkt speichern.'))); box.scrollTop = box.scrollHeight; }
   fill($('a-schnell'), QUICK.map((q, i) => el('button', { 'data-k': 'f' + i, onclick: () => send(q) }, q)));
   const credits = S.credits !== null ? S.credits : E.num(st.credits), a = one('kanal', 'analytics');
   const fact = (k, v) => [el('dt', null, k), el('dd', null, v)];
-  fill($('a-status'), fact('Letzter Lauf', st.lastRun ? when(st.lastRun) : 'noch keiner'), fact('Zahlen vom', when(a.asOf)), EIGEN ? fact('Claude diesen Monat', EIGEN.claude().da ? `${EIGEN.claude().usd.toFixed(2)} von höchstens ${EIGEN.claude().deckel} Dollar` : 'nicht dazugeschaltet') : fact('vidIQ-Credits', credits === null ? 'unbekannt' : String(credits)), fact('Beobachtete Kanäle', String(S.quellen.length)), fact('Videos im Radar', String(S.radar.length)));
+  fill($('a-status'), fact('Letzter Lauf', st.lastRun ? when(st.lastRun) : 'noch keiner'), fact('Aufrufe vom', when(one('kanal', 'public').asOf)), fact('Private Zahlen vom', when(a.asOf)), !EIGEN && YT[st.youtube] ? fact('YouTube', YT[st.youtube]) : [], EIGEN ? fact('Claude diesen Monat', EIGEN.claude().da ? `${EIGEN.claude().usd.toFixed(2)} von höchstens ${EIGEN.claude().deckel} Dollar` : 'nicht dazugeschaltet') : fact('vidIQ-Credits', credits === null ? 'unbekannt' : String(credits)), fact('Beobachtete Kanäle', String(S.quellen.length)), fact('Videos im Radar', String(S.radar.length)));
   fill($('a-log'), (st.log || []).slice(-8).reverse().map((l) => el('li', null, el('span', null, l.text, el('small', null, when(l.at))))), !(st.log || []).length ? el('li', null, 'Noch keine Einträge.') : null);
   if (EIGEN) { $('b-key-weg').hidden = !EIGEN.claude().da; if (document.activeElement !== $('k-deckel')) $('k-deckel').value = EIGEN.claude().deckel; }
   const open = new Set([...document.querySelectorAll('#a-berichte details[open]')].map((d) => d.dataset.k));
@@ -713,6 +777,7 @@ function route() {
 const on = (id, ev, f) => { if ($(id)) $(id).addEventListener(ev, f); };
 const form = (id, f) => on(id, 'submit', (e) => { e.preventDefault(); f(e); });
 addEventListener('hashchange', route);
+$('u-weiter').querySelector('button').addEventListener('click', () => go('produktion'));
 if (EIGEN) document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); go(a.hash.slice(1)); } });
 for (const id of ['u-zahl', 'u-folge', 'v-sort', 'w-merkmal', 'w-zahl', 'w-x', 'w-y', 'r-stufe', 'r-kanal', 'r-merkmal', 'i-filter']) on(id, 'change', paint);
 on('v-suche', 'input', paint); on('c-titel', 'input', checkT); on('c-text', 'input', checkS);
@@ -793,7 +858,7 @@ on('dlg', 'click', (e) => { if (e.target === $('dlg')) $('dlg').close(); });
 on('b-warum', 'click', () => { const v = S.videos.find((x) => x.id === S.open); if (v) write('warum', $('d-ki'), $('b-warum'), `${HOUSE}\n\nErkläre, warum dieses Video im Vergleich zum Kanal so lief. Höchstens 130 Wörter: erst Fakten mit Zahlen, dann die Vermutung, dann eine Änderung für das nächste Video. Du hast das Video nicht gesehen, sag das, wenn es wichtig ist.\n\nVIDEO: ${JSON.stringify({ id: v.id, titel: v.title, ersterSatz: v.hook, thema: v.theme, laenge: v.length, aufrufe: v.views, echte: v.engaged, angesehen: v.avp, abos: v.subs, likes: v.likes, punkte: v.score, besserAlsProzent: v.parts, zuJung: v.young, ausstieg: S.kurve || undefined })}\n\nDATEN\n${context()}`); });
 form('d-form', async () => {
   const id = S.open, v = S.videos.find((x) => x.id === id); if (!v) return;
-  const theme = $('d-thema').value.trim(), item = { title: $('d-name').value.trim() || null, theme: theme && theme !== E.seriesOf($('d-name').value) ? theme : null, kind: $('d-art').value || null, hook: $('d-hook').value.trim() || null };
+  const theme = $('d-thema').value.trim(), item = { title: $('d-name').value.trim() || null, theme: theme && theme !== E.seriesOf($('d-name').value) ? theme : null, kind: $('d-art').value || null, hook: $('d-hook').value.trim() || null, mechanik: $('d-mechanik').value || null };
   const pick = $('d-test').value.split('|');
   try {
     await save('kanal/library', { items: { [id]: item } });

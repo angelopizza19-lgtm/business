@@ -369,7 +369,9 @@
   function addPublic(pub, v, now = Date.now()) {
     if (v.views === null || v.views === undefined) return pub;
     const d = Math.floor((now - Date.parse(v.publishedAt)) / DAY), was = pub[v.id] || {}, n = Math.max(v.views, was.views || 0);
-    pub[v.id] = { views: n, likes: Math.max(v.likes || 0, was.likes || 0), days: { ...(was.days || {}), ...(SLOTS.includes(d) ? { [d]: n } : {}) } };
+    // Gerundete Zahlen (Kanalseite, abgerundet) ersetzen nie eine genaue, höhere Zahl und bleiben als gerundet markiert.
+    const ca = v.gerundet && (n > (was.views || 0) || was.gerundet);
+    pub[v.id] = { views: n, likes: Math.max(v.likes || 0, was.likes || 0), days: { ...(was.days || {}), ...(SLOTS.includes(d) ? { [d]: n } : {}) }, ...(ca ? { gerundet: 1 } : {}) };
     return pub;
   }
 
