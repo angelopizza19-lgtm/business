@@ -1,0 +1,4 @@
+__pycache__/
+# Rohdaten, lassen sich jederzeit neu erzeugen
+*.csv
+live_stand.json
