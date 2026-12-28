@@ -1,0 +1,160 @@
+{
+ "daten": "millibook/polymarket-btc-5m-l2-3d, 21.-23.12.2026, 864 Maerkte",
+ "ms_simulation": {
+  "45+50 | Beruehrung": {
+   "pnl_je_markt": -0.288,
+   "ci": [
+    -0.502,
+    -0.076
+   ],
+   "beide": 0.713,
+   "unausgeglichen": 0.12,
+   "keine": 0.167,
+   "verlust_wenn_unausgeglichen": -8.32
+  },
+  "45+50 | Warteschlange 250ms": {
+   "pnl_je_markt": -0.621,
+   "ci": [
+    -0.928,
+    -0.333
+   ],
+   "beide": 0.632,
+   "unausgeglichen": 0.194,
+   "keine": 0.174,
+   "verlust_wenn_unausgeglichen": -6.45
+  },
+  "45+50 | nur Durchhandel 250ms": {
+   "pnl_je_markt": -0.715,
+   "ci": [
+    -1.028,
+    -0.407
+   ],
+   "beide": 0.624,
+   "unausgeglichen": 0.2,
+   "keine": 0.176,
+   "verlust_wenn_unausgeglichen": -6.69
+  },
+  "45+50 | Warteschlange 1s": {
+   "pnl_je_markt": -0.672,
+   "ci": [
+    -1.048,
+    -0.314
+   ],
+   "beide": 0.439,
+   "unausgeglichen": 0.345,
+   "keine": 0.216,
+   "verlust_wenn_unausgeglichen": -3.22
+  },
+  "48+48 | Beruehrung": {
+   "pnl_je_markt": -0.317,
+   "ci": [
+    -0.543,
+    -0.101
+   ],
+   "beide": 0.721,
+   "unausgeglichen": 0.11,
+   "keine": 0.169,
+   "verlust_wenn_unausgeglichen": -8.13
+  },
+  "48+48 | Warteschlange 250ms": {
+   "pnl_je_markt": -0.786,
+   "ci": [
+    -1.057,
+    -0.518
+   ],
+   "beide": 0.618,
+   "unausgeglichen": 0.2,
+   "keine": 0.182,
+   "verlust_wenn_unausgeglichen": -6.4
+  },
+  "48+48 | nur Durchhandel 250ms": {
+   "pnl_je_markt": -0.816,
+   "ci": [
+    -1.094,
+    -0.536
+   ],
+   "beide": 0.615,
+   "unausgeglichen": 0.204,
+   "keine": 0.182,
+   "verlust_wenn_unausgeglichen": -6.42
+  },
+  "48+48 | Warteschlange 1s": {
+   "pnl_je_markt": -0.7,
+   "ci": [
+    -1.134,
+    -0.272
+   ],
+   "beide": 0.402,
+   "unausgeglichen": 0.369,
+   "keine": 0.229,
+   "verlust_wenn_unausgeglichen": -2.77
+  },
+  "Mitte-2.5ct | Beruehrung": {
+   "pnl_je_markt": -0.544,
+   "ci": [
+    -0.799,
+    -0.294
+   ],
+   "beide": 0.839,
+   "unausgeglichen": 0.159,
+   "keine": 0.002,
+   "verlust_wenn_unausgeglichen": -8.72
+  },
+  "Mitte-2.5ct | Warteschlange 250ms": {
+   "pnl_je_markt": -0.775,
+   "ci": [
+    -1.069,
+    -0.481
+   ],
+   "beide": 0.777,
+   "unausgeglichen": 0.212,
+   "keine": 0.012,
+   "verlust_wenn_unausgeglichen": -7.32
+  },
+  "Mitte-2.5ct | nur Durchhandel 250ms": {
+   "pnl_je_markt": -0.775,
+   "ci": [
+    -1.064,
+    -0.488
+   ],
+   "beide": 0.775,
+   "unausgeglichen": 0.213,
+   "keine": 0.012,
+   "verlust_wenn_unausgeglichen": -7.28
+  },
+  "Mitte-2.5ct | Warteschlange 1s": {
+   "pnl_je_markt": -0.931,
+   "ci": [
+    -1.364,
+    -0.502
+   ],
+   "beide": 0.553,
+   "unausgeglichen": 0.406,
+   "keine": 0.041,
+   "verlust_wenn_unausgeglichen": -3.65
+  }
+ },
+ "buch_unter_1_dollar_ms": 0,
+ "gesamt_ms": 311040000,
+ "taker_brutto_je_tag": 41823,
+ "gebuehren_je_tag": 100909,
+ "maker_brutto_je_tag": -41823,
+ "maker_vorteil_ct_nach_sekunden": {
+  "0.0": 0.153,
+  "0.1": -0.08,
+  "0.2": -0.168,
+  "0.5": -0.235,
+  "1.0": -0.276,
+  "5.0": -0.282,
+  "30.0": -0.307
+ },
+ "taker_wallets": {
+  "wallets_ab_20_kaeufen": 4911,
+  "anteil_im_plus": 0.401,
+  "median": -5.03,
+  "summe": -163430,
+  "top1pct_summe": 198274,
+  "bester": 22986,
+  "schlechtester": -21017
+ }
+}

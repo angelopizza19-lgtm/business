@@ -56,5 +56,5 @@ gravity, what if, physics, g force, moon, black hole, what if gravity doubled, e
 - Nicht speziell für Kinder
 - Veränderte Inhalte: Nein (gezeichnete Figuren)
 - Untertitel: Englisch, `untertitel.srt` hochladen
-- Vorschaubild A: `schwere_a.jpg`. Falls YouTube «Testen und vergleichen» anbietet, zusätzlich B: `schwere_b.jpg`
+- Vorschaubild A (`schwere_a`). Falls YouTube «Testen und vergleichen» anbietet, zusätzlich B (`schwere_b`)
 - Titel zum Testen, erst nach 7 Tagen: What If Gravity Doubled Every Hour? / Gravity Doubles Every Hour. How Long Do You Last?

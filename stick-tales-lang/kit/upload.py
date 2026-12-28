@@ -13,7 +13,7 @@ V = {
   alt=['What If You Sank to the Deepest Point on Earth?', 'You Sink 10,935 Meters. Every Depth, Explained'],
   text='''You fall into the deepest hole on Earth at walking speed. You can't die. You can only sink, and complain. Something is waiting for you at the bottom, and you have probably owned one.''',
   kap=dict(a1='The deepest hole on Earth',b1='10 m: the ocean starts pulling',c1='30 m: drunk on air',d1='136 m: one breath',e1='1,000 m: the last light',n1='2,000 m: the top of Everest',f1='3,000 m: the beaked whale',o1='4,500 m: as cold as it gets',g1='6,000 m: the crushing myth',h1='8,336 m: the deepest fish',i1='9,000 m: the bang',j1='10,935 m: the bottom',k1='What was waiting'),
-  klein='''Small print: sinking speed is set to about 1 meter per second, that is why it takes 3 hours. "Three out of four animals glow" is for the open water off California. The explorer in 2019 reported what looked like a plastic bag. The "warmer again" part is less than one degree.''',
+  klein='''Small print: sinking speed is set to about 1 meter per second, that is why it takes 3 hours. "Three out of four animals glow" is for the open water off California. The explorer in 2019 reported what looked like a plastic bag. The "warmer again" part is a small effect.''',
   q=[('98 men and floating','https://www.semanticscholar.org/paper/Human-body-buoyancy:-a-study-of-98-men.-Donoghue-Minnigerode/a99a0dec2bed3ca2afa6de4a1e07a7a6b4f07106'),('Free fall in freediving','https://www.deeperblue.com/guide-to-freefalling-in-freediving/'),('Red light under water','https://oceanexplorer.noaa.gov/facts/red-color.html'),('Freediving records','https://www.deeperblue.com/freediving-world-records/'),('Deepest scuba dive','https://www.guinnessworldrecords.com/news/announcement/deepest-scuba-dive'),('534 m work dive','https://en.wikipedia.org/wiki/Hydreliox'),('Light in the ocean','https://oceanexplorer.noaa.gov/facts/light-distributed.html'),('Glowing animals','https://doi.org/10.1038/SREP45750'),('Longest whale dive','https://www.guinnessworldrecords.com/world-records/341455-longest-dive-by-a-mammal'),('Water temperature in the trench','https://www.nature.com/articles/s41598-018-30176-4'),('Why fish stop','https://ui.adsabs.harvard.edu/abs/2014PNAS..111.4461Y/abstract'),('The 1960 dive','https://www.livescience.com/29534-the-first-and-last-voyage-to-the-bottom-of-the-sea.html'),('The aluminum creature','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6449124/'),('0.001 percent seen','https://www.eurekalert.org/news-releases/1082535'),('Trash at the bottom','https://www.cnn.com/travel/article/victor-vescovo-deepest-dive-pacific/index.html')],
   komm='At which depth would you turn around? Just the number.', bild=('ozean_a','ozean_b'), tags='ocean, deep sea, mariana trench, challenger deep, ocean depth, deep sea creatures, what if, explained, animation'),
  'v1-gravity': dict(nr=3, tag='Donnerstag, 31.12.2026, 17:00', titel='Every Level of Gravity Until Earth Gives Up',
@@ -58,7 +58,7 @@ for v, d in V.items():
 - Nicht speziell für Kinder
 - Veränderte Inhalte: Nein (gezeichnete Figuren)
 - Untertitel: Englisch, `untertitel.srt` hochladen
-- Vorschaubild A: `{d['bild'][0]}.jpg`. Falls YouTube «Testen und vergleichen» anbietet, zusätzlich B: `{d['bild'][1]}.jpg`
+- Vorschaubild A (`{d['bild'][0]}`). Falls YouTube «Testen und vergleichen» anbietet, zusätzlich B (`{d['bild'][1]}`)
 - Titel zum Testen, erst nach 7 Tagen: {' / '.join(d['alt'])}
 """)
     print(v, len(besch), 'Zeichen,', len(kap), 'Kapitel')

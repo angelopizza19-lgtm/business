@@ -43,7 +43,7 @@ The aluminum creature: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6449124/
 0.001 percent seen: https://www.eurekalert.org/news-releases/1082535
 Trash at the bottom: https://www.cnn.com/travel/article/victor-vescovo-deepest-dive-pacific/index.html
 
-Small print: sinking speed is set to about 1 meter per second, that is why it takes 3 hours. "Three out of four animals glow" is for the open water off California. The explorer in 2019 reported what looked like a plastic bag. The "warmer again" part is less than one degree.
+Small print: sinking speed is set to about 1 meter per second, that is why it takes 3 hours. "Three out of four animals glow" is for the open water off California. The explorer in 2019 reported what looked like a plastic bag. The "warmer again" part is a small effect.
 
 Drawn, written and animated by Stick Tales.
 ```
@@ -62,5 +62,5 @@ ocean, deep sea, mariana trench, challenger deep, ocean depth, deep sea creature
 - Nicht speziell für Kinder
 - Veränderte Inhalte: Nein (gezeichnete Figuren)
 - Untertitel: Englisch, `untertitel.srt` hochladen
-- Vorschaubild A: `ozean_a.jpg`. Falls YouTube «Testen und vergleichen» anbietet, zusätzlich B: `ozean_b.jpg`
+- Vorschaubild A (`ozean_a`). Falls YouTube «Testen und vergleichen» anbietet, zusätzlich B (`ozean_b`)
 - Titel zum Testen, erst nach 7 Tagen: What If You Sank to the Deepest Point on Earth? / You Sink 10,935 Meters. Every Depth, Explained

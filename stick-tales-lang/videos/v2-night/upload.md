@@ -60,5 +60,5 @@ sleep, sleep facts, dreams, your body at night, sleep science, brain, why do we 
 - Nicht speziell für Kinder
 - Veränderte Inhalte: Nein (gezeichnete Figuren)
 - Untertitel: Englisch, `untertitel.srt` hochladen
-- Vorschaubild A: `nacht_a.jpg`. Falls YouTube «Testen und vergleichen» anbietet, zusätzlich B: `nacht_b.jpg`
+- Vorschaubild A (`nacht_a`). Falls YouTube «Testen und vergleichen» anbietet, zusätzlich B (`nacht_b`)
 - Titel zum Testen, erst nach 7 Tagen: What Your Body Does While You Sleep (Hour by Hour) / Your Body Tonight, Hour by Hour
