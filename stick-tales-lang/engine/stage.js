@@ -1,7 +1,7 @@
 /* Regie: Einstellungen nach Sprechzeiten, Uebergaenge, Zusatz-Ebene (Anzeige), Geraeuschliste.
    Szenendatei: module.exports = (X) => ({ shots: [ { at:'zeile' | ['zeile','wort',versatz], id, draw(l,T,t){}, tr:'cut|wipe|iris|slide|zoom|fade|page', d:.45, s:[[cue,'pop',.6],...] } ], hud(t,shot){} })
    X = alle Funktionen aus core.js und fig.js plus T(cue) = Zeitpunkt, L(id) = Zeile, dur. */
-const K = require('./core'), F = require('./fig'), Q = { ...require('./props'), ...require('./props2') };
+const K = require('./core'), F = require('./fig'), Q = { ...require('./props'), ...require('./props2'), ...require('./props3') };
 const { W, H } = K, norm = (w) => w.toLowerCase().replace(/[^a-z0-9]/g, '');
 function make(tl, scenes) {
   const byId = Object.fromEntries(tl.lines.map((l) => [l.id, l]));

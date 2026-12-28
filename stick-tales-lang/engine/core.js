@@ -50,7 +50,7 @@ const trace = (D, closed) => { C.beginPath(); D.forEach((p, i) => i ? C.lineTo(p
 /* ---------- Tintenstrich mit Druck: duenn an den Enden, lebendig in der Mitte ---------- */
 function stroke(D, o = {}) {
   const w = o.w ?? 6, seed = o.seed ?? 1, closed = o.closed, tap = closed ? 0 : (o.tap ?? .16), n = D.length; if (n < 2) return;
-  C.fillStyle = o.c || PAL.ink; C.globalAlpha *= o.a ?? 1;
+  C.fillStyle = o.c || PAL.ink; const ga = C.globalAlpha; C.globalAlpha *= o.a ?? 1;
   const L = [], R = [];
   for (let i = 0; i < n; i++) {
     const a = D[closed ? (i - 1 + n) % n : Math.max(0, i - 1)], b = D[closed ? (i + 1) % n : Math.min(n - 1, i + 1)]; let dx = b[0] - a[0], dy = b[1] - a[1]; const d = Math.hypot(dx, dy) || 1; dx /= d; dy /= d;
@@ -60,7 +60,7 @@ function stroke(D, o = {}) {
   C.beginPath();
   if (closed) { L.forEach((p, i) => i ? C.lineTo(...p) : C.moveTo(...p)); C.closePath(); R.reverse().forEach((p, i) => i ? C.lineTo(...p) : C.moveTo(...p)); C.closePath(); C.fill('evenodd'); }
   else { C.moveTo(...L[0]); for (let i = 1; i < n; i++) C.lineTo(...L[i]); C.arc(D[n - 1][0], D[n - 1][1], Math.hypot(L[n - 1][0] - D[n - 1][0], L[n - 1][1] - D[n - 1][1]), 0, 6.3); for (let i = n - 1; i >= 0; i--) C.lineTo(...R[i]); C.closePath(); C.fill(); C.beginPath(); C.arc(D[0][0], D[0][1], Math.hypot(L[0][0] - D[0][0], L[0][1] - D[0][1]), 0, 6.3); C.fill(); }
-  C.globalAlpha /= o.a ?? 1;
+  C.globalAlpha = ga;
 }
 /* ink: offene Linie. o.p = 0..1 zeichnet sie nach und nach */
 function ink(P, o = {}) { let D = shake(samp(P, false, o.poly), o.seed ?? 1, (o.wob ?? S.wob)); if (o.p !== undefined) { if (o.p <= 0) return; D = D.slice(0, Math.max(2, Math.ceil(D.length * clamp(o.p)))); } stroke(D, o); }
@@ -96,7 +96,7 @@ const rect = (x, y, w, h, o = {}) => shape(pts.rect(x, y, w, h, o.r || 0), { pol
 const poly = (P, o = {}) => shape(P, { poly: true, ...o });
 const line = (x0, y0, x1, y1, o = {}) => ink([[x0, y0], [x1, y1]], o);
 const dot = (x, y, r, c = PAL.ink) => { C.fillStyle = c; C.beginPath(); C.arc(x, y, Math.max(0, r), 0, 6.3); C.fill(); };
-const arrow = (P, o = {}) => { const p = o.p ?? 1; if (p <= 0) return; ink(P, { w: 8, ...o, p: Math.min(1, p / .75), tap: .05 }); if (p > .7) { const D = samp(P, false, o.poly), e = D[D.length - 1], q = D[Math.max(0, D.length - 5)], a = Math.atan2(e[1] - q[1], e[0] - q[0]), s = (o.head || 34) * ease((p - .7) / .3); for (const k of [-1, 1]) ink([[e[0], e[1]], [e[0] - Math.cos(a + k * .55) * s, e[1] - Math.sin(a + k * .55) * s]], { w: o.w || 8, c: o.c, tap: .1, seed: 3 + k }); } };
+const arrow = (P, o = {}) => { const p = o.p ?? 1; if (p <= 0) return; ink(P, { w: 8, ...o, p: Math.min(1, p / .75), tap: .05 }); if (p > .7) { const D = samp(P, false, o.poly), e = D[D.length - 1], q = D[Math.max(0, D.length - 5)], a = Math.atan2(e[1] - q[1], e[0] - q[0]), s = (o.head || Math.max(34, (o.w || 8) * 2.7)) * ease((p - .7) / .3); for (const k of [-1, 1]) ink([[e[0], e[1]], [e[0] - Math.cos(a + k * .55) * s, e[1] - Math.sin(a + k * .55) * s]], { w: o.w || 8, c: o.c, tap: .1, seed: 3 + k }); } };
 
 /* ---------- Gruppen ---------- */
 function at(x, y, o, fn) { if (typeof o === 'function') { fn = o; o = {}; } const s = o.s ?? 1, sx = o.sx ?? s, sy = o.sy ?? s; if (!sx || !sy) return; C.save(); C.translate(x, y); if (o.r) C.rotate(o.r); C.scale(sx, sy); if (o.a !== undefined) C.globalAlpha *= clamp(o.a); fn(); C.restore(); }
@@ -124,9 +124,9 @@ function tag(s, x, y, o = {}) { const z = o.size || 52, w = Math.max(...String(s
 /* ---------- Papier und Korn ---------- */
 let _grain, _wash, _vig;
 function textures() {
-  if (_grain) return; const R = (n) => hash(n * 1.37 + 5);
+  if (_grain) return; let zz = 7; const R = (n) => hash(n * 1.37 + 5);
   _grain = createCanvas(W, H); let g = _grain.getContext('2d'), im = g.createImageData(W, H), d = im.data;
-  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) { const a = Math.random(), v = 241 + a * 14; d[i] = v; d[i + 1] = v; d[i + 2] = v - 3; d[i + 3] = 255; }
+  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) { zz = (zz * 1664525 + 1013904223) >>> 0; const a = zz / 4294967296, v = 241 + a * 14; d[i] = v; d[i + 1] = v; d[i + 2] = v - 3; d[i + 3] = 255; }
   g.putImageData(im, 0, 0); g.globalAlpha = .5; g.filter = 'blur(1px)'; g.drawImage(_grain, .7, .4); g.filter = 'none'; g.globalAlpha = .075; g.strokeStyle = '#8a7a5c'; for (let i = 0; i < 900; i++) { const x = R(i) * W, y = R(i + .3) * H, a = R(i + .7) * 6.3; g.lineWidth = .6 + R(i + .1); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * 14, y + Math.sin(a) * 14, x + Math.cos(a + .6) * 26, y + Math.sin(a + .6) * 26); g.stroke(); }
   _wash = createCanvas(W / 4, H / 4); g = _wash.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); for (let i = 0; i < 90; i++) { const x = R(i + 9) * W / 4, y = R(i + 9.4) * H / 4, r = 30 + R(i + 9.8) * 90, q = g.createRadialGradient(x, y, 0, x, y, r); const v = i % 2 ? '120,105,90' : '255,255,255'; q.addColorStop(0, `rgba(${v},.04)`); q.addColorStop(.6, `rgba(${v},.022)`); q.addColorStop(1, `rgba(${v},0)`); g.fillStyle = q; g.fillRect(0, 0, W, H); }
   _vig = createCanvas(W / 4, H / 4); g = _vig.getContext('2d'); const q = g.createRadialGradient(W / 8, H / 8, H / 9, W / 8, H / 8, W / 7.2); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(1, 'rgba(196,186,208,1)'); g.fillStyle = q; g.fillRect(0, 0, W, H);
