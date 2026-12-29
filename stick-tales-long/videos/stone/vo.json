@@ -6,39 +6,30 @@
 "lines": [
 {
 "k": "a1",
-"t": "Thirty-one thousand years ago, somebody cut off a child's foot.",
-"gap": 0.3
-},
-{
-"k": "a2",
-"t": "With a stone.",
+"t": "You're about to lose your foot. And your surgeon is holding a stone.",
 "gap": 0.4
 },
 {
 "k": "a3",
-"t": "No hospital. No pharmacy. And no idea that germs exist."
+"t": "There's no hospital. No pharmacy. And nobody knows that germs exist."
+},
+{
+"k": "a2",
+"t": "Sounds like the end. But thirty-one thousand years ago, on Borneo, this really happened. To a child."
 },
 {
 "k": "a4",
-"t": "And the child lived. For years.",
+"t": "And the child lived. For years. We found the bones.",
 "gap": 0.4
 },
 {
-"k": "a5",
-"t": "We know that, because we found the bones. And they're not even the strangest thing in this video."
-},
-{
-"k": "a6",
-"t": "There's a Neanderthal with a toothache. There are skulls with holes in them. And there's a patient who was half blind, mostly deaf, and had one good arm. And he still grew old."
-},
-{
 "k": "a7",
-"t": "So how good was Stone Age medicine, really? Let's get you injured, and find out.",
+"t": "So. Same world. Same stone. Your turn. Would you survive?",
 "gap": 0.55
 },
 {
 "k": "b1",
-"t": "This is you, about thirty thousand years ago. You're strong. You're a great tracker. You know every plant in the valley."
+"t": "Day one. This is you, about thirty thousand years ago. You're strong. You're a great tracker. You know every plant in the valley."
 },
 {
 "k": "b2",
@@ -47,32 +38,28 @@
 },
 {
 "k": "b3",
-"t": "First, the bad news. A dirty cut could kill you. And nobody could tell you why. The enemy was invisible."
-},
-{
-"k": "b3b",
-"t": "It took humans until the eighteen hundreds to work out that tiny germs cause disease. So for almost all of our history, people were fighting something they couldn't see."
-},
-{
-"k": "b4",
-"t": "In the hunter-gatherer groups that scientists have studied, around four in ten children never reached the age of fifteen."
+"t": "It's a small cut. But a dirty cut can kill you here. And nobody can tell you why. The enemy is invisible."
 },
 {
 "k": "b5",
-"t": "Now the good news. If you made it past fifteen, you had a real chance to see sixty. Even seventy."
+"t": "You've made it past fifteen, and that was the hard part. From here, you'd have a real chance to see sixty. Even seventy."
 },
 {
 "k": "b6",
-"t": "That thing about everybody dropping dead at thirty is a math trick. If one person dies as a baby, and one dies at sixty, the average is thirty. And nobody died at thirty.",
-"gap": 0.55
+"t": "That thing about everybody dropping dead at thirty is a math trick. If one person dies as a baby, and one dies at sixty, the average is thirty. And nobody died at thirty."
+},
+{
+"k": "b7",
+"t": "So you have a lot to lose.",
+"gap": 0.5
 },
 {
 "k": "c1",
-"t": "So. Your foot hurts. What do you do? You look for the right leaves."
+"t": "Day two. Your foot is hot. What do you do? You look for the right leaves."
 },
 {
 "k": "c2",
-"t": "And that idea may be older than humans. In twenty twenty-two, scientists in Sumatra were watching a wild orangutan, with a fresh wound on his face."
+"t": "That idea may be older than humans. In twenty twenty-two, scientists in Sumatra were watching a wild orangutan, with a fresh wound on his face."
 },
 {
 "k": "c3",
@@ -83,13 +70,13 @@
 "t": "People in that region use the very same plant as medicine. About a month later, all that was left was a faint scar."
 },
 {
-"k": "c5",
-"t": "Nobody ever showed him a textbook.",
+"k": "c6",
+"t": "So you do the same. You press the leaves on your foot. And you hope you picked the right ones.",
 "gap": 0.55
 },
 {
 "k": "d1",
-"t": "Next problem. Toothache."
+"t": "Day four. And because one problem isn't enough, now you have a toothache."
 },
 {
 "k": "d2",
@@ -106,16 +93,21 @@
 },
 {
 "k": "d6",
-"t": "And it gets braver. Fourteen thousand years ago, in what is now Italy, somebody scraped out a rotten tooth with a tiny, pointed stone. The owner was still using it."
+"t": "Or you go to the dentist. Fourteen thousand years ago, in what is now Italy, somebody scraped out a rotten tooth with a tiny, pointed stone. The owner was still using it."
 },
 {
 "k": "d7",
-"t": "It's one of the oldest dentist visits we know of. There were no magazines in the waiting room.",
+"t": "There were no magazines in the waiting room.",
 "gap": 0.55
 },
 {
+"k": "o0",
+"t": "Day six. Your ankle is twice its normal size. And an old man offers you a tattoo.",
+"gap": 0.4
+},
+{
 "k": "o1",
-"t": "And then there's \u00d6tzi. He died in the Alps about five thousand three hundred years ago, and the ice kept him in pretty good shape. His joints were not."
+"t": "Don't laugh. This is \u00d6tzi. He died in the Alps about five thousand three hundred years ago, and the ice kept him in pretty good shape. His joints were not."
 },
 {
 "k": "o2",
@@ -127,8 +119,22 @@
 "gap": 0.55
 },
 {
+"k": "e0",
+"t": "Day eight. The leaves didn't work. Your toes are turning black. And a red line is climbing up your leg."
+},
+{
 "k": "e1",
-"t": "Okay. Now, the leg."
+"t": "The healer has stopped looking for plants. She picks up the stone. And she asks you one question.",
+"gap": 0.3
+},
+{
+"k": "e1b",
+"t": "Your foot, or your life?",
+"gap": 0.7
+},
+{
+"k": "e1c",
+"t": "Before you answer, look at the evidence."
 },
 {
 "k": "e2",
@@ -145,36 +151,25 @@
 },
 {
 "k": "e5",
-"t": "Think about what that takes. You have to stop the bleeding. You have to get past the big blood vessels, and the nerves. And you have to keep the wound clean, in a hot, wet jungle, where everything wants to grow in it."
-},
-{
-"k": "e6",
-"t": "And then, somebody has to feed you. And wash you. And carry you. For months."
+"t": "Think about what your healer has to do now. She has to stop the bleeding. She has to get past the big blood vessels, and the nerves. And she has to keep the wound clean, in a world full of dirt.",
+"gap": 0.4
 },
 {
 "k": "e7",
-"t": "The researchers think these people may have known which plants fight infection. The rainforest is full of them."
-},
-{
-"k": "e8",
-"t": "Before this, the oldest amputation we knew of was a farmer in France, about seven thousand years ago. This one beat it by twenty-four thousand years.",
-"gap": 0.55
+"t": "But the researchers think the people on Borneo may have known which plants fight infection. The rainforest is full of them.",
+"gap": 0.4
 },
 {
 "k": "f1",
-"t": "Now, about those holes."
+"t": "Still not sure? Then look at these holes."
 },
 {
 "k": "f2",
 "t": "Stone Age people scraped openings into skulls. While the owner was alive. On purpose. We've found them on almost every continent."
 },
 {
-"k": "f3",
-"t": "Why? Maybe to treat a head injury. Maybe against headaches, or seizures. Maybe to let something out. They left us the holes, but not the reason."
-},
-{
 "k": "f4",
-"t": "But here's the amazing part. Bone only heals if you're alive. And on many of these skulls, the edges are smooth and round. The patient got up, and walked away."
+"t": "And here's the amazing part. Bone only heals if you're alive. And on many of these skulls, the edges are smooth and round. The patient got up, and walked away."
 },
 {
 "k": "f5",
@@ -191,7 +186,8 @@
 },
 {
 "k": "g1",
-"t": "But the best medicine of the Stone Age wasn't a plant. And it wasn't a knife."
+"t": "But what really decides if you live isn't a plant. And it isn't a knife.",
+"gap": 0.4
 },
 {
 "k": "g2",
@@ -215,21 +211,37 @@
 "t": "And for many researchers, there's really only one way that works. Somebody shared food with him. Somebody warned him. Every day, for decades."
 },
 {
-"k": "g8",
-"t": "He's not the only one. In Spain, there's a child from around half a million years ago, whose skull bones had grown together too early. That child needed extra care, and lived to be about ten."
-},
-{
 "k": "g7",
 "t": "And it may go back even further. In Georgia, there's a skull that's almost one point eight million years old. He had lost every tooth except one, years before he died. And there were no blenders.",
 "gap": 0.6
 },
 {
 "k": "h1",
-"t": "So, back to your foot."
+"t": "So. It's still day eight. She's still waiting. The red line is almost at your knee.",
+"gap": 0.3
+},
+{
+"k": "h1a",
+"t": "What do you say?",
+"gap": 1.3
+},
+{
+"k": "h1b",
+"t": "You say yes.",
+"gap": 1.0
 },
 {
 "k": "h2",
-"t": "Somebody cleans it. Somebody finds the right leaves. Somebody sits next to you, all night, and keeps the fire going."
+"t": "Somebody holds you down. Somebody finds the right leaves. Somebody sits next to you, all night, and keeps the fire going."
+},
+{
+"k": "i1",
+"t": "Day nine. You're still here. Day thirty. The wound is closing. They bring you food. They carry you to the river."
+},
+{
+"k": "i2",
+"t": "And one morning, you stand up.",
+"gap": 0.6
 },
 {
 "k": "h3",

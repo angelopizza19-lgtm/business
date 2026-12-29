@@ -3,25 +3,18 @@ key A minor
 seed 47
 music_db -9.0
 motif 0 1 0, 1 .5 2, 1.5 .5 4, 2.5 .5 3, 3 1 2, 4 1 1, 5 .5 2, 5.5 .5 4, 6.5 .5 1, 7 1 0
-s 0 panic i,VI,iv,V g=.75
-s a2 tick i g=1.2
 s a3 tiptoe i,iv,V,i lead=bsn
 s a4 float I,V,vi,IV mode=major
-s a5 tiptoe i,VI,iv,V lead=clar
-s a6 bounce i,iv,V,i lead=marimba
 s a7 tiptoe I,V,IV,V mode=major lead=clar
 s b1 bounce I,IV,V,I mode=major
 s b2 tick i
 s b3 hold i,VI,iv,V g=1.1
-s b3b tiptoe i,iv,VI,V lead=clar
-s b4 float i,VI,III,VII
 s b5 bounce I,V,vi,IV mode=major
 s b6 tiptoe I,vi,ii,V mode=major lead=oboe
 s c1 tiptoe i,iv,V,i lead=bsn
 s c2 float I,iii,IV,V mode=major
 s c3 bounce I,IV,V,I mode=major lead=marimba
 s c4 float I,V,vi,IV mode=major
-s c5 tick I mode=major
 s d1 panic i,V g=.8
 s d2 tiptoe i,VI,iv,V lead=bsn
 s d3 bounce I,V,IV,V mode=major
@@ -36,12 +29,9 @@ s e2 hold i,VI,iv,V g=1.1
 s e3 tiptoe i,iv,V,i lead=clar
 s e4 float I,V,vi,IV mode=major g=1.1
 s e5 tiptoe i,VI,iv,V lead=bsn
-s e6 float I,iii,IV,V mode=major
 s e7 float IV,I,V,vi mode=major
-s e8 bounce I,V,vi,IV mode=major
 s f1 hold i,bII g=1.2
 s f2 tiptoe i,iv,V,i lead=bsn
-s f3 tiptoe i,VI,iv,V lead=clar
 s f4 float I,V,vi,IV mode=major
 s f5 bounce I,IV,V,I mode=major
 s f6 hold i,VI,iv,V
@@ -52,7 +42,6 @@ s g3 hold i,iv,VI,V g=1.1
 s g4 hold i,bII g=1.2
 s g5 bounce I,V,vi,IV mode=major
 s g6 float I,iii,IV,V mode=major
-s g8 float vi,IV,I,V mode=major
 s g7 tiptoe I,vi,ii,V mode=major lead=oboe
 s h1 float i,VI,iv,V
 s h2 float I,V,vi,IV mode=major
@@ -62,14 +51,10 @@ s h6 tiptoe I,vi,ii,V mode=major lead=clar
 s h7 float I,IV,I,I mode=major
 h a2 stab i
 h f1 stab i
-x a1/cut slap .4
 x a4/lived up .35
-x a7/injured wah .4
 x b2/stepped slap .7
-x b3b/almost swell .3
 x b6/trick ding .3
 x c2/orangutan wood .4
-x c5 wah .35
 x d1 vibra .3
 x d6/scraped guiro .5
 x o1/joints ratchet .4
@@ -87,3 +72,28 @@ x g6/warned vibra .4
 x h2 crickets .25
 x h3/idea swell .3
 x h7 bell .3
+s a1 panic i,VI,iv,V g=.75
+s a2 float i,VI,III,VII
+s b7 tick i g=1.1
+s c6 tiptoe i,iv,V,i lead=clar
+s o0 tiptoe i,VI,iv,V lead=bsn
+s e0 hold i,VI,iv,V g=1.15
+s e1b tick i g=1.25
+s e1c tiptoe i,iv,V,i lead=clar
+s h1a tick i g=1.3
+s h1b hold i,V g=.8
+s i1 float I,V,vi,IV mode=major
+s i2 bounce I,V,vi,IV mode=major g=1.1
+h e1b stab i
+h h1a stab i
+x a1/stone gong .4
+x a7/your vibra .35
+x b7 swell .3
+x o0/tattoo wah .4
+x e0/toes swell .5
+x e1/picks guiro .4
+x e1b/life gong .4
+x h1a gong .45
+x h1b/yes thump .5
+x i1/still up .35
+x i2/stand applause .45

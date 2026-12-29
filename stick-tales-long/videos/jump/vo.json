@@ -11,30 +11,35 @@
 },
 {
 "k": "h2",
-"t": "But there's one rule. Every jump goes twice as high as the last one."
+"t": "But every jump goes twice as high as the last one. And you can't stop. One hour after you land, you jump again."
 },
 {
 "k": "h3",
-"t": "And by jump thirty-three, you never come back down.",
+"t": "On jump nineteen, you're in space. On jump thirty-three, you leave the Earth. Forever.",
 "gap": 0.45
 },
 {
 "k": "h4",
-"t": "Not because you're dead. Because of a number that's been hiding in the ground under your feet."
+"t": "Your best friend will film it. The police will try to stop it. The army will chain you to a tank. And none of it will work."
 },
 {
 "k": "h5",
-"t": "Let's go find it.",
-"gap": 0.5
+"t": "Thirty-three jumps. Go.",
+"gap": 0.45
 },
 {
 "k": "j2",
 "t": "Jump two. One meter. Your cat is impressed.",
-"gap": 0.4
+"gap": 0.35
 },
 {
 "k": "j3",
 "t": "Jump three. Two meters. No human has ever jumped this high without a pole or a trampoline."
+},
+{
+"k": "j3m",
+"t": "Your best friend Max takes out his phone. Good. You'll need a witness.",
+"gap": 0.4
 },
 {
 "k": "j4",
@@ -42,21 +47,21 @@
 },
 {
 "k": "j4b",
-"t": "Going up is easy. Coming down is the expensive part.",
-"gap": 0.4
-},
-{
-"k": "e1",
-"t": "Every time the height doubles, the energy of your landing doubles too."
+"t": "Going up is easy. Coming down is the expensive part."
 },
 {
 "k": "e2",
-"t": "From four meters, you hit the ground at about thirty kilometers an hour. Legs can handle that. Barely.",
+"t": "You hit the ground at about thirty kilometers an hour. Legs can handle that. Barely.",
 "gap": 0.45
 },
 {
 "k": "j5",
 "t": "Jump five. Eight meters. You land on a roof. It is not your roof."
+},
+{
+"k": "p1",
+"t": "So now the police are here. They tell you to stay on the ground. You would love to.",
+"gap": 0.4
 },
 {
 "k": "j6",
@@ -72,12 +77,13 @@
 "gap": 0.5
 },
 {
-"k": "j7",
-"t": "Jump seven. Thirty-two meters. You wave at someone on the tenth floor. They don't wave back."
+"k": "v1",
+"t": "Max posts the video. Nine million views. Everyone at school suddenly remembers that you're friends.",
+"gap": 0.4
 },
 {
-"k": "j8",
-"t": "Jump eight. Sixty-four meters. That's higher than the Leaning Tower of Pisa."
+"k": "j7",
+"t": "Jump seven. Thirty-two meters. You wave at someone on the tenth floor. They don't wave back."
 },
 {
 "k": "j9",
@@ -105,25 +111,27 @@
 "t": "At around two hundred kilometers an hour, the push is exactly as strong as your weight. You can't fall any faster."
 },
 {
-"k": "tv4",
-"t": "It's called terminal velocity. Fall from one kilometer, or from ten, and you hit the ground at about the same speed."
-},
-{
 "k": "tv5",
 "t": "For a cat, it's only about a hundred. Your cat has known this the whole time.",
 "gap": 0.5
 },
 {
-"k": "j12",
-"t": "Jump twelve. One kilometer. You pass the tallest building on Earth, with almost two hundred meters to spare."
+"k": "a1",
+"t": "Then the army shows up. They have a plan. They chain you to a tank. Sixty tons of steel. You're not going anywhere.",
+"gap": 0.5
 },
 {
-"k": "j13",
-"t": "Jump thirteen. Two kilometers. You find out what clouds feel like. Wet. They feel wet."
+"k": "j12",
+"t": "Jump twelve. One kilometer. You pass the tallest building on Earth. So does the tank."
+},
+{
+"k": "a3",
+"t": "Everyone agrees never to do that again.",
+"gap": 0.5
 },
 {
 "k": "j14",
-"t": "Jump fourteen. Four kilometers. This is where skydivers get out of the plane."
+"t": "Jump fourteen. Four kilometers. This is where skydivers get out of the plane. They ask for a selfie."
 },
 {
 "k": "j15",
@@ -135,7 +143,11 @@
 },
 {
 "k": "j16",
-"t": "Jump sixteen. Sixteen kilometers. You're above the airplanes, and above almost all the weather you've ever seen.",
+"t": "Jump sixteen. Sixteen kilometers. You're above the airplanes, and above almost all the weather you've ever seen."
+},
+{
+"k": "j16b",
+"t": "Two fighter jets tried to follow you. They gave up.",
 "gap": 0.45
 },
 {
@@ -152,16 +164,8 @@
 "t": "Jump seventeen. Thirty-three kilometers. On the way up, you crossed an invisible line, at about nineteen."
 },
 {
-"k": "j17b",
-"t": "Above it, the air is so thin that water boils at the temperature of your body. Your spit would start to bubble."
-},
-{
 "k": "j17c",
 "t": "And the sky is black. At noon."
-},
-{
-"k": "j17d",
-"t": "A human has actually fallen from here. In twenty twelve, a skydiver stepped out of a balloon at thirty-nine kilometers, and fell faster than the speed of sound."
 },
 {
 "k": "j18",
@@ -176,6 +180,25 @@
 "k": "j19b",
 "t": "And about ten minutes later, you're back on the ground.",
 "gap": 0.4
+},
+{
+"k": "g1",
+"t": "Now your phone rings. It's the president. Every space agency on Earth wants you. You're the cheapest rocket ever built."
+},
+{
+"k": "g2",
+"t": "And there's a man in a black suit. He's been parked outside your house since jump nine. He never says a word. He just writes things down.",
+"gap": 0.4
+},
+{
+"k": "g3",
+"t": "They decide that you're too dangerous. So they lock you in a bunker, under ten meters of concrete. You look at the clock. Three. Two. One.",
+"gap": 0.3
+},
+{
+"k": "j20",
+"t": "Jump twenty. The bunker now has a window.",
+"gap": 0.5
 },
 {
 "k": "w1",
@@ -208,7 +231,7 @@
 },
 {
 "k": "r3",
-"t": "You're fine. Your pants are not.",
+"t": "You're fine. Your pants are not. The whole world is watching. Live.",
 "gap": 0.5
 },
 {
@@ -224,6 +247,11 @@
 "t": "You came down more than six hundred kilometers too far west."
 },
 {
+"k": "c1",
+"t": "Max gets in the car to pick you up. He's still driving when you jump again.",
+"gap": 0.45
+},
+{
 "k": "j25",
 "t": "Jump twenty-five. The ground is now farther away from you than it is from the center of the Earth."
 },
@@ -233,7 +261,7 @@
 },
 {
 "k": "j30",
-"t": "Jump thirty. You're gone for six days."
+"t": "Jump thirty. You're gone for six days. It's very quiet up here."
 },
 {
 "k": "j31",
@@ -241,12 +269,9 @@
 "gap": 0.5
 },
 {
-"k": "s1",
-"t": "And here's the number I promised you."
-},
-{
-"k": "s2",
-"t": "At first, twice as high meant a lot more speed. Jump twenty needed eight thousand kilometers an hour. Jump twenty-one needed eleven thousand."
+"k": "s0",
+"t": "Back on Earth, a scientist has done the math. She checks it three times. And she isn't smiling.",
+"gap": 0.4
 },
 {
 "k": "s3",
@@ -267,7 +292,22 @@
 },
 {
 "k": "j32",
-"t": "Jump thirty-two. A million kilometers. You're gone for a month and a half."
+"t": "Jump thirty-two. A million kilometers. You're gone for a month and a half. And when you land, you have one hour left on Earth.",
+"gap": 0.6
+},
+{
+"k": "b1",
+"t": "What do you do with your last hour? You don't call the president. You call Max."
+},
+{
+"k": "b2",
+"t": "You sit on the floor. You eat pizza. You talk about jump three.",
+"gap": 0.4
+},
+{
+"k": "b3",
+"t": "This time, nobody brings a chain. Max just says: see you. And you both know.",
+"gap": 0.6
 },
 {
 "k": "j33",
@@ -284,16 +324,16 @@
 },
 {
 "k": "o1",
-"t": "Thirty-three jumps. That's all it takes to get from your living room to your own orbit."
+"t": "Thirty-three jumps. From your living room, to your own orbit. The first ones were a joke. The last one was goodbye."
 },
 {
 "k": "o2",
-"t": "And every one of them started the same way. Bent knees, and half a meter.",
+"t": "That's what doubling does. It always starts with bent knees, and half a meter.",
 "gap": 0.5
 },
 {
 "k": "o3",
-"t": "Anyway. Your cat is still waiting.",
+"t": "Anyway. Max has your cat now.",
 "gap": 0.3
 }
 ]
