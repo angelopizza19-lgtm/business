@@ -1,0 +1,35 @@
+wort = "Maler"
+jsonld_typ = "HousePainter"
+farbe = "#1c5d5a"
+schrift = "sans"
+rundung = "10px"
+abschnitte = ["raster", "vorhernachher"]
+titel = "Ihr Maler in {ort} und Umgebung"
+untertitel = "Innenräume, Fassaden und Renovationen. Sauber abgedeckt, sauber hinterlassen."
+leistungen_titel = "Malerarbeiten innen und aussen"
+icon = "rolle"
+ueber_uns_demo = "{name} streicht Wohnungen, Treppenhäuser und Fassaden in {ort} und Umgebung. Wir kommen vorbei, schauen uns die Räume an und machen eine Offerte, die Sie ohne Fachwissen verstehen."
+
+[oeffnungszeiten_demo]
+montag = "07:00-12:00, 13:00-17:00"
+dienstag = "07:00-12:00, 13:00-17:00"
+mittwoch = "07:00-12:00, 13:00-17:00"
+donnerstag = "07:00-12:00, 13:00-17:00"
+freitag = "07:00-12:00, 13:00-16:00"
+samstag = "geschlossen"
+sonntag = "geschlossen"
+
+[[leistungen_demo]]
+gruppe = "Innen"
+eintraege = [
+  { name = "Zimmer streichen", preis = 480, ab = true, info = "Wände und Decke, inklusive Abdecken", icon = "rolle" },
+  { name = "Wohnung bei Umzug", preis = 1900, ab = true, info = "Komplett gestrichen zur Übergabe", icon = "schluessel" },
+  { name = "Türen und Rahmen", preis = 220, ab = true, info = "Schleifen, grundieren, lackieren", icon = "pinsel" },
+]
+[[leistungen_demo]]
+gruppe = "Aussen"
+eintraege = [
+  { name = "Fassade streichen", preis = "Offerte nach Besichtigung", info = "Reinigen, ausbessern, zwei Anstriche", icon = "haus" },
+  { name = "Fensterläden", preis = 90, ab = true, info = "Pro Laden, abgeholt und montiert", icon = "laden" },
+  { name = "Farbberatung", preis = "kostenlos bei Auftrag", info = "Mit Mustern bei Ihnen vor Ort", icon = "farben" },
+]
