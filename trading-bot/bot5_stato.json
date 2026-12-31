@@ -1,7 +1,7 @@
 {
  "versione": 5,
  "inizio": "2026-12-22",
- "ultimo_giorno": "2026-12-30",
+ "ultimo_giorno": "2026-12-31",
  "mese": "2026-12",
  "tendenze": {
   "SPY": 0.4,
@@ -68,7 +68,7 @@
    },
    "operazioni": 1,
    "costi": 85.0,
-   "massimo": 10361.381449735518
+   "massimo": 10537.885085996473
   }
  }
 }
