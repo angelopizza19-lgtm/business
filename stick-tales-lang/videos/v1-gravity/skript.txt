@@ -1,0 +1,87 @@
+@voice = am_fenrir
+@speed = 0.98
+@gap = .3
+@tail = 1.6
+== The coffee
+a1 | In one hour, this cup of coffee will weigh twice as much. | gap=.2
+a2 | And so will you. | gap=.35
+a3 | In two hours, four times as much. By lunch, you weigh more than a small car.
+a4 | And by dinner... well. You might want to keep an eye on the Moon. | gap=.4
+a5 | The rule is simple. Every hour, the Earth pulls twice as hard. Nothing else changes.
+a6 | So, how long do you last? | gap=.6
+== 8:00 - One g
+b1 | It's eight in the morning. Gravity is at one g. That's the factory setting.
+b2 | You never notice it, because it's been pulling on you since the day you were born.
+b3 | But right now, your heart is lifting blood straight up, against an entire planet. It does that a hundred thousand times a day.
+b4 | Remember that heart. It's going to be the problem. | gap=.55
+== 9:00 - Two g
+c1 | Nine o'clock. Two g. | gap=.4
+c2 | If you weigh a hundred and fifty pounds, the scale now says three hundred.
+c3 | It feels like carrying a second you, on your back, all day long. And he does not help.
+c4 | Your arms sag. Your cheeks sag. But you can walk. In the fifties, a scientist even spent twenty-four hours at two g, in a giant spinning machine. He cooked himself dinner in there.
+c5 | The giraffes are not so lucky. A giraffe's heart has to push blood two meters straight up. So it already runs at twice your blood pressure.
+c6 | At two g, that's not enough. All over the world, giraffes quietly lie down.
+c7 | And five minutes after nine, the International Space Station falls out of the sky.
+c8 | It was flying at exactly the right speed, for one g. Now, it's far too slow.
+c9 | Airliners are built to survive two and a half g. So if you're on a plane right now... you have fifty-five minutes to land it. | gap=.6
+== 10:00 - Four g
+d1 | Ten o'clock. Four g. You weigh six hundred pounds. | gap=.35
+d2 | Physicists have actually calculated how much gravity a human could walk in. They looked at one of the strongest men on the planet, carrying a fourteen-hundred-pound log.
+d3 | The answer was four point six. For him.
+d4 | You are on the floor. And that's good! The floor is saving your life.
+d5 | Because if you stand up, your heart can't push the blood up to your head anymore. First, the colors fade. Then the edges go dark, like looking through a tunnel.
+d6 | But lie flat, and your heart and your brain are at the same height. Problem solved. For now. | gap=.45
+d7 | Outside, every car suddenly weighs as much as an elephant. And every elephant... has decided to sit down.
+d8 | Then, you hear the houses. Engineers always build in a safety margin. Nobody built in this one.
+d9 | And something strange is happening. You feel... a little drunk. | gap=.4
+d10 | That's the air. Air has weight, too. And four times heavier, it squeezes you like water, thirty meters down. At that pressure, plain old nitrogen makes divers tipsy. | gap=.6
+== 11:00 - Eight g
+e1 | Eleven o'clock. Eight g. Twelve hundred pounds. | gap=.35
+e2 | If you managed to stand up now, and tripped, you would hit the ground as if you'd fallen from the fourth floor.
+e3 | Your chest feels like someone parked a piano on it. Breathing out is easy. Breathing in is the hard part.
+e4 | And even the air has turned against you. At this pressure, every breath carries so much oxygen, that it becomes toxic.
+e5 | Fighter pilots can take nine g. For seconds. With a special suit, years of training, and a jet that stops when they tell it to.
+e6 | Yours doesn't stop. | gap=.45
+e7 | The good news is, it doesn't hurt. The blood just stops reaching your brain, and after about nine seconds, the lights go out. Pilots who passed out like this often remember a short, strange dream. | gap=.9
+e8 | It's a quarter past eleven. You lasted three hours, and fifteen minutes. | gap=.7
+e9 | So... you're dead. Sorry about that. | gap=.35
+e10 | But you've come this far, and you still want to know about the Moon, right? Good. Let's keep watching. | gap=.6
+== 12:00 - Sixteen g
+f1 | Noon. Sixteen g. And Mount Everest has a problem.
+f2 | A mountain can only grow until the rock at the bottom gets crushed by the rock on top. On Earth, that limit is about ten kilometers.
+f3 | Double the gravity, and you cut that limit in half. At noon, no mountain on Earth can be taller than six hundred meters.
+f4 | So the Himalayas start to crumble.
+f5 | The sky is shrinking, too. Half of all the air used to reach more than five kilometers up. Now, half of it sits below the top of the Eiffel Tower. | gap=.6
+== 13:00 - Thirty-two g
+g1 | One o'clock. Thirty-two g. Do you know who's having a perfectly normal day? | gap=.3
+g2 | This ant. A weaver ant can pull more than fifty times its own weight. Being small is a superpower.
+g3 | Two o'clock. Sixty-four g. And we just passed a very special number. | gap=.3
+g4 | In nineteen fifty-four, an Air Force doctor named John Stapp strapped himself to a rocket sled, and stopped, from more than six hundred miles an hour, in one point four seconds.
+g5 | It peaked at forty-six g. He couldn't see for a while. Then his eyesight came back, and he lived to be eighty-nine.
+g6 | For one second, a human body can take almost anything. It's the next second that gets you. | gap=.6
+== Who survives?
+h1 | So who lasts the longest? In the lab, tiny water bears survived sixteen thousand g. They would make it until ten in the evening.
+h2 | And some bacteria didn't just survive four hundred thousand g. They kept having babies. They would make it past two in the morning.
+h3 | They would... if it weren't for one thing. | gap=.5
+h4 | Look up. | gap=.9
+== The Moon
+i1 | It has been in the background this whole time. | gap=.45
+i2 | The Moon isn't floating up there. It's falling. All the time. It's just moving sideways so fast, that it keeps missing the Earth.
+i3 | But that only works at one g. Since nine this morning, the Moon has been too slow. And it's been falling towards you all day.
+i4 | We ran the numbers. For hours, you wouldn't notice a thing. At six in the evening, it looks slightly bigger.
+i5 | At seven, one and a half times. At a quarter to eight, three times.
+i6 | And at seven fifty-nine, right around dinner... | gap=.5
+i7 | the Moon hits the Earth, at four hundred and forty kilometers, per second. That's New York to Washington, in less than one second. | gap=.8
+== The end of everything
+j1 | You'd think that's the end. But gravity doesn't care. It keeps doubling.
+j2 | One in the morning. A hundred and thirty thousand g. That's the surface of a white dwarf, the crushed core of a dead star.
+j3 | The tallest mountain that could exist here, would be shorter than your coffee cup.
+j4 | And to leave a planet, you need speed. At breakfast, eleven kilometers per second would have been enough. But every hour, you need more.
+j5 | Until, at two in the afternoon on the second day, you would have to be faster than light. | gap=.3
+j6 | And nothing is. | gap=.8
+j7 | The Earth is now a black hole. It took thirty hours. | gap=1.0
+== One g
+k1 | Okay. Breathe. Gravity isn't going to double. It's been one g, for billions of years.
+k2 | But think about it. Every single morning, you get out of bed, and you lift your whole body away from a planet that weighs six thousand billion billion tons. | gap=.35
+k3 | And you win. | gap=.5
+k4 | So, enjoy your coffee. It's lighter than you think.

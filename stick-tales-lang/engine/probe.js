@@ -1,0 +1,10 @@
+const K=require('./core'),F=require('./fig'),fs=require('fs');const c=K.createCanvas(1920,1080),x=c.getContext('2d');
+const t0=Date.now();x.setTransform(1,0,0,1,960,540);K.use(x,1.3);K.bg('#cfeaf5','#f8f1e2');
+K.rect(-1000,330,2000,300,{fill:K.PAL.green,sh:K.PAL.greenD,sd:[0,-20]});
+const L=[['stand','happy'],['wave','joy'],['shrug','smug'],['scared','scared'],['think','think'],['cheer','grin'],['point','neutral',{talk:1}],['facepalm','pain'],['belly','tired'],['ears','shock']];
+L.forEach(([p,f,o],i)=>F.man({x:-840+(i%5)*300+(i>4?150:0),y:i>4?470:60,s:1.05,pose:p,face:f,shadow:true,seed:i+1,look:[.4,0],...(o||{})}));
+F.man({x:700,y:60,s:1.05,pose:F.run(1),face:'scream',hat:'wild',body:'#fffdf6',bodyd:'#d5d3e0',glasses:1,seed:9});
+F.man({x:860,y:470,s:1.05,pose:'wave',face:'happy',seed:9,...F.SPACE});
+K.txt('What if you never slept again?',0,-460,{size:110,c:K.PAL.white,out:K.PAL.ink});K.tag('DAY 3',-820,-460,{size:60,fill:K.PAL.yellow});
+K.arrow([[300,-380],[420,-330],[470,-250]],{c:K.PAL.red});
+K.finish();console.log('ms',Date.now()-t0);fs.writeFileSync(process.argv[2],c.toBuffer('image/jpeg',90));let t1=Date.now();for(let i=0;i<10;i++){K.use(x,i/8);K.bg('#cfeaf5','#f8f1e2');L.slice(0,4).forEach(([p,f],i)=>F.man({x:-600+i*300,y:200,pose:p,face:f}));K.finish()}console.log('ms/Bild',(Date.now()-t1)/10);

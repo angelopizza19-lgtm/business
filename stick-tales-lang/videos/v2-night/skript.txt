@@ -1,0 +1,128 @@
+# Every Weird Thing Your Body Does Tonight. Fakten: D_fakten_nacht.md, Quellen in upload.md
+@voice = am_fenrir
+@speed = 0.98
+@gap = 0.3
+
+== 2:47 AM
+a1 | It's two forty-seven in the morning. And you just yelled "no" at nobody.
+a2 | You won't remember it. | gap=0.15
+a3 | You also won't remember that you grew a little, got a little lighter, | gap=0.12
+a4 | and went completely paralyzed. | gap=0.4
+a5 | Every night, your body runs a secret program. And it never tells you about it.
+a6 | So tonight, we're staying awake. And watching you. | gap=0.35
+a7 | One warning. Around five AM, a scientist will ask you a math question. Inside your dream. | gap=0.25
+a8 | And you're going to answer. | gap=0.6
+
+== 11:00 PM
+b1 | Eleven PM. Lights off. You close your eyes, you start to drift.
+b2 | And you fall off a cliff. | gap=0.5
+b3 | That's a hypnic jerk. Up to seven in ten people know the feeling.
+b4 | One idea is that it's a leftover from your ancestors, who slept in trees. Your brain thinks your grip is slipping.
+b5 | It's a lovely idea. Nobody has ever proven it. | gap=0.25
+b6 | Scientists honestly don't know why you fall off your bed, while lying in the middle of it. | gap=0.5
+
+== 11:10 PM
+c1 | Eleven ten. Now you see things.
+c2 | In one experiment, people played Tetris for a few days. Then, as they fell asleep, most of them saw falling blocks.
+c3 | Fine. But some of the players had amnesia. The next day, they didn't even remember playing. | gap=0.25
+c4 | They saw the blocks anyway. | gap=0.3
+c5 | You forgot. Your brain kept the receipt. | gap=0.45
+c6 | And some people hear a bang. Loud. Right inside their head. A door slam, or an explosion. Nobody else in the room hears a thing.
+c7 | It's harmless. And doctors looked at it very carefully, and gave it a serious medical name. | gap=0.2
+c8 | Exploding head syndrome. | gap=0.6
+
+== In a hotel
+d1 | Are you sleeping somewhere new tonight? A hotel? A friend's couch?
+d2 | Then only half of you is going to bed. | gap=0.35
+d3 | On the first night in a strange place, part of your left brain sleeps lighter, and listens for danger.
+d4 | You have a night guard. In your head. | gap=0.3
+d5 | Dolphins do this all their lives. One half of the brain sleeps, the other half swims.
+d6 | And one penguin does something even sillier. It sleeps four seconds at a time. More than ten thousand times a day. | gap=0.35
+d7 | By night two, your guard relaxes, and goes home. | gap=0.5
+
+== 12:30 AM
+e1 | Twelve thirty. Deep sleep.
+e2 | Your heart slows down. Your breathing slows down. You're getting colder.
+e3 | And your nose has left the building. | gap=0.35
+e4 | Researchers let sleeping people smell peppermint. Nobody woke up.
+e5 | So they tried something that stinks like rotten fish. In deep sleep? | gap=0.3
+e6 | Nobody woke up. | gap=0.3
+e7 | But a simple beep woke them up almost every time. That's why your smoke alarm screams, instead of trusting your nose. | gap=0.4
+e8 | And your ears are picky. In one study, sleeping brains reacted more to a stranger's voice than to a familiar one.
+e9 | Mom can talk. The burglar can't. | gap=0.5
+
+== 1:30 AM
+f1 | One thirty. Laundry time.
+f2 | About every twenty seconds, a slow wave of clear fluid rolls through your brain. In, and out. In, and out.
+f3 | When you're awake, there are only little ripples.
+f4 | Some scientists think it's washing out the day's garbage. Others say, not so fast. They are still fighting about it.
+f5 | Either way. There is a tide in your head. | gap=0.55
+
+== 2:00 AM
+m1 | Two AM. Quick question. What if you just skip all of this?
+m2 | After twenty-four hours awake, people in tests perform like somebody who is too drunk to drive.
+m3 | In nineteen sixty-three, a teenager from San Diego went a little further. Eleven days. For a science fair. | gap=0.35
+m4 | He got moody. He got forgetful. He started seeing things. And on day ten, he still beat a sleep scientist at pinball.
+m5 | Then he slept for fourteen hours, got up, and was mostly fine. | gap=0.3
+m6 | Decades later, he could barely sleep at all. He called it karmic payback.
+m7 | So please, don't try it. The record book doesn't even count this one anymore. | gap=0.55
+
+== 2:47 AM again
+g1 | Two forty-seven. The yelling.
+g2 | Two out of three people talk in their sleep at some point. So a team in France recorded sleep talkers, and wrote down every single word.
+g3 | The most common word was "no". | gap=0.3
+g4 | And swearing? Oh yes. A lot of swearing.
+g5 | Your sleeping self isn't whispering sweet secrets. It's in an argument. And it's losing. | gap=0.4
+g6 | One in five people has even gone for a walk. Eyes open. Nobody home. | gap=0.55
+
+== 3:30 AM
+h1 | Three thirty. You are shrinking. And growing. At the same time.
+h2 | Lighter first. With every breath, you blow out water, and carbon that used to be part of you.
+h3 | You are literally breathing yourself away. A tiny bit. | gap=0.3
+h4 | And longer. All day, gravity squeezes the cushions in your spine. At night, they soak up water, like little sponges.
+h5 | By morning, you're one to two centimeters taller.
+h6 | By dinner, it's gone again. | gap=0.35
+h7 | And what about the eight spiders you swallow every year?
+h8 | Zero. Somebody made that up. To a spider, your snoring face is an earthquake with teeth. | gap=0.6
+
+== 5:00 AM
+i1 | Five AM. Dream time.
+i2 | Your eyes race around under your eyelids. Your brain is almost as busy as in the daytime.
+i2a | What do you see? That can depend on your TV. In one study, people who grew up with black and white television dreamed in black and white, about a quarter of the time. People who grew up with color? Hardly ever.
+i2b | And now, in your dream, you start to run.
+i3 | So your brain does something drastic. It unplugs your arms. And your legs. | gap=0.3
+i4 | You can't move. That's not a bug. It's what keeps you from sprinting into the wall. | gap=0.35
+i5 | Sometimes, the timing slips. You wake up, and the plug is still out. That's called sleep paralysis. It feels scary, and it passes. | gap=0.4
+i6 | But one thing never gets unplugged. Your eyes. | gap=0.35
+i7 | And that gave some scientists a crazy idea. | gap=0.6
+
+== The question
+j1 | They found people who can notice that they're dreaming. And they made a deal.
+j2 | When you hear us, answer with your eyes. Left, right, counts as one. | gap=0.4
+j3 | Then they waited. Until one man was deep inside a dream.
+j4 | And they asked him. What is eight minus six? | gap=0.7
+j5 | Left, right. | gap=0.3
+j6 | Left, right. | gap=0.6
+j7 | Two. | gap=0.6
+j8 | A person inside a dream just did math with a person outside of it.
+j9 | Four labs, in four countries. It didn't work every time. Only about one in five questions got a right answer.
+j10 | But it's the closest thing we have to a phone call into a dream. | gap=0.4
+j11 | And we used it for homework. | gap=0.6
+
+== 6:00 AM
+k1 | Six AM. You set your alarm for seven. But your body can't wait.
+k2 | When people knew they'd be woken at six, a stress hormone started climbing about an hour before.
+k3 | When they thought it would be nine, it didn't. | gap=0.25
+k4 | Your body read the clock. In its sleep. | gap=0.55
+
+== 7:00 AM
+l1 | Seven. Good morning! | gap=0.3
+l2 | Be careful now. These are the dumbest minutes of your day.
+l3 | In one small study, people who had just woken up did worse on a math test than after staying up all night. | gap=0.25
+l4 | So. Look at you. | gap=0.25
+l5 | You fell off a cliff. You had a guard in your head, and a tide in your brain. You yelled at nobody. You were paralyzed, and you did math in a dream.
+l6 | You're a little taller. A little lighter. And you can't work a coffee machine. | gap=0.4
+l7 | And if somebody asks you how you slept, | gap=0.2
+l8 | you'll say, | gap=0.35
+l9 | "Fine. Nothing happened."
+@tail = 1.6

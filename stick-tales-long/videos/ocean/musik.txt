@@ -1,0 +1,86 @@
+bpm 104
+key G major
+seed 33
+music_db -9.0
+motif 0 1 0, 1 .5 2, 1.5 .5 3, 2 1 4, 3.5 .5 2, 4 1 5, 5 .5 4, 5.5 .5 3, 6 1 2, 7 1 1
+s 0 bounce I,IV,V,I
+s a3 tick I
+s a4 float vi,IV,I,V
+s a5 hold i,VI mode=minor g=1.1
+s a6 tiptoe I,V lead=clar
+s b1 bounce I,V,vi,IV
+s b2 tiptoe ii,V,I,vi lead=bsn
+s b4 float I,vi,IV,V
+s b5 tiptoe I,IV,V,I lead=clar
+s c1 bounce I,V,IV,V tr=2
+s c2 tiptoe vi,ii,V,I lead=oboe
+s c4 float IV,I,V,vi
+s d1 bounce I,vi,IV,V lead=marimba
+s e1 float i,VI,III,VII mode=minor
+s e2 tiptoe i,iv,V,i mode=minor lead=clar
+s e4 float I,V,vi,IV
+s n1 tiptoe i,VI,iv,V mode=minor lead=bsn
+s d2 float vi,IV,I,V
+s d3 tick I
+s d4 bounce I,V,IV,V
+s f1 hold i,iv,VI,V mode=minor g=1.1
+s f2 tiptoe I,V lead=bsn
+s f3 float I,iii,IV,V g=1.1
+s f4 tiptoe i,iv mode=minor lead=clar
+s f4/not panic i,VI,VII,V mode=minor g=.9
+s f5 tiptoe I,vi,ii,V lead=oboe
+s g1 hold i,VI mode=minor g=1.2
+s g2 float i,VI,iv,V mode=minor
+s g3 float I,V,vi,IV
+s g4 hold i,iv,VI,V mode=minor
+s g5 tick i mode=minor g=1.1
+s g6 tiptoe i,iv,V,i mode=minor lead=bsn
+s g7 tiptoe I,vi,ii,V lead=clar
+s w1 float vi,IV,I,V
+s h1 tiptoe i,VI mode=minor lead=bsn
+s h2 float i,VI,III,VII mode=minor
+s h3 hold i,bII mode=minor g=1.2
+s i1 hold i,VI,iv,V mode=minor g=1.1
+s i2 tiptoe I,vi,ii,V lead=bsn
+s i3 tiptoe i,iv,VI,V mode=minor lead=clar
+s i4 hold i,V mode=minor
+s i5 bounce i,iv,V,i mode=minor lead=xylo
+s k1 float I,V,vi,IV tr=2
+s k2 float vi,IV,I,V
+s k3 hold i,VI mode=minor g=.8
+s k4 tiptoe i,iv mode=minor lead=clar
+s k5 hold i,bII mode=minor g=1.1
+s k6 tiptoe I,V lead=bsn
+s k7 float vi,IV,ii,V
+s l1 float i,VI,III,VII mode=minor g=.9
+s l3 float I,iii,IV,V
+s l4 tiptoe I,V,vi,IV lead=clar
+s l5 bounce I,IV,V,I
+h f4/not stab i
+h k2/lands soft I
+x a3/plop splash .9
+x a4 swell .3
+x a5/something gong .4
+x b2/six wah .35
+x b5/swallows down .35
+x c4/red pop .4
+x d1/waves up .3
+x d4/open cork .7
+x d4/open/.1 splash .45
+x e3/match up .3
+x f2 down .4
+x f2/flashlight ding .45
+x f5/poop wah .45
+x g1/something swell .5
+x g2/using tick .5
+x g4 door .3
+x g5/piano impact .8
+x w1/new up .35
+x h1/slides slide:900:300:1.1 .35
+x h3/hades gong .5
+x i1/deepest swell .4
+x k2/lands thump .7
+x k4/earthquakes boom .5
+x k6/plastic wah .4
+x l5 splash .25
+x l6 ding .4

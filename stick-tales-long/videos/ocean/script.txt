@@ -1,0 +1,56 @@
+a1 | You're leaning over the edge of a boat, taking a photo of the sunset. Below you is the deepest place on Earth.
+a3 | And, plop. | gap=.4
+a4 | Your phone is now falling toward the bottom of the Mariana Trench. It will take about six hours to get there.
+a5 | On the way, it's going to meet a lamp with teeth, a fish that lives where no fish should, and something at the bottom that might make you feel a little ashamed.
+a6 | You can't follow it. But we can. | gap=.5
+b1 | One meter. The phone isn't worried. It's waterproof.
+b2 | The small print says, up to six meters, for thirty minutes. It reaches six meters in twelve seconds. | gap=.4
+b4 | It doesn't drop like a stone. It flutters, like a leaf. About half a meter every second. That's slower than you walk.
+b5 | You try calling it. But seawater swallows radio signals almost instantly. After a few centimeters, your phone was already gone from the network. | gap=.45
+c1 | Ten meters. The pressure here is twice what it was at the surface.
+c2 | Because water is heavy. Every ten meters of it press down as hard as the entire sky. So let's count in skies. Every ten meters, one more sky.
+c4 | Then the colors go. Red disappears first. Then orange. Then yellow. Until everything is blue. | gap=.4
+d1 | Forty meters. For most hobby divers, this is the limit. Your phone waves goodbye. | gap=.4
+e1 | Two hundred meters. Plants give up here. There isn't enough light left to live on. This is the twilight zone.
+e2 | Look up. The surface is just a faint blue glow. And everything down here is trying to hide in it.
+e3 | Some fish carry little lights on their bellies. Seen from below, they match the glow above them, and disappear.
+e4 | And every night, an enormous crowd of animals swims up from here to eat, and sinks back down before morning. It's the biggest migration on Earth. And you've slept through every single one. | gap=.45
+n1 | Two hundred and fourteen meters. This is the official record for diving on one single breath. The diver rode a heavy sled down to here, and the pressure squeezed the air in his lungs to about the size of an orange. | gap=.4
+d2 | Three hundred thirty-two meters. This is the deepest a human has ever gone with scuba gear.
+d3 | It was in twenty fourteen. Going down took about fifteen minutes. Coming back up took about fourteen hours.
+d4 | Because under pressure, gas dissolves into your blood, like the bubbles in a closed bottle of soda. Come up too fast, and you open the bottle. | gap=.5
+f1 | One thousand meters. Half an hour in. The last bit of sunlight is gone. From here to the bottom, it is always night.
+f2 | Now, a real phone would be dead by this point. But yours is very brave. So it turns on its flashlight.
+f3 | And it's not alone. Most of the animals drifting around down here make their own light.
+f4 | That little lantern looks friendly. It is not friendly. It's a fishing rod, and it's growing out of a face. | gap=.45
+f5 | Also, it's snowing. Well. It's tiny bits of dead plankton, and fish poop, drifting down from above. Scientists call it marine snow. Down here, it's called lunch. | gap=.5
+g1 | Two thousand meters. A little over an hour. Something huge swims past.
+g2 | It's a sperm whale. It's holding its breath, and hunting squid in total darkness, using only sound.
+q1 | The squid is watching, too. The biggest ones have eyes the size of a soccer ball. Probably to spot the faint glow that a hunting whale stirs up, before the whale gets there.
+g3 | And the sperm whale isn't even the champion. A beaked whale once dove to almost three thousand meters. On one breath. | gap=.45
+g4 | Three thousand eight hundred meters. In the Atlantic, this is how deep the Titanic lies. We're not even halfway.
+g5 | You're under three hundred eighty skies now. That's like a grand piano, standing on your thumbnail.
+g6 | So why isn't this fish flat? Because pressure crushes empty space. And a fish isn't empty. It's mostly water, and water barely squeezes.
+g7 | Your lungs are empty space. Your phone's speaker is empty space. The fish is just, full. | gap=.5
+w1 | And when a whale dies, it sinks. All the way down. One dead whale can feed hundreds of different animals, for decades. Down here, that's not a tragedy. It's a new city. | gap=.5
+h1 | Six thousand meters. More than three hours down. Almost everywhere else, this is where the ocean ends. But here, the floor has an edge. And your phone slides right over it.
+h2 | This is the trench. One giant plate of the Earth's crust is bending down, and sliding under another one, about as fast as your fingernails grow.
+h3 | Scientists named this part of the ocean after Hades. The underworld. | gap=.45
+i1 | Eight thousand three hundred and thirty-six meters. This is the depth of the deepest fish ever filmed.
+i2 | And you'd expect a monster. But it's a snailfish. It's soft, and pale, and it looks like a tadpole that heard some bad news.
+i3 | It survives with a special molecule, that keeps its proteins from being squashed. But deeper down, it would need so much of it, that seawater would start pushing into its body.
+i4 | So below about eight thousand four hundred meters, there are probably no fish at all. | gap=.35
+i5 | Nobody told these guys. They look like shrimp, and they eat whatever falls down. Some of them even wear a coat of aluminum, that they make from the mud. | gap=.45
+k1 | Ten thousand meters. If you put Mount Everest in here, its top would still be two kilometers underwater. | gap=.4
+k2 | Ten thousand nine hundred meters. Six hours. And then, very softly, your phone lands. | gap=.9
+k3 | More than a thousand skies. Water just above freezing. Total darkness. And you'd think, total silence.
+k4 | But scientists once lowered a microphone down here. They heard earthquakes. They heard whales. And they heard ships. | gap=.5
+k5 | And your phone is not the first of our things to arrive.
+k6 | In twenty eighteen, researchers reported a plastic bag in this trench. Almost eleven thousand meters down.
+k7 | It got here the same way your phone did. Somebody let go. | gap=.7
+l1 | What happens next is nothing. For a very, very long time.
+l2 | The snow keeps falling. Slowly, it covers the screen. First the crack. Then the camera. Then the light.
+l3 | And one day, millions of years from now, that plate may carry it down with it. Into the Earth itself. | gap=.6
+l4 | Six hours. That's how far away the bottom of the world is. One night of sleep, straight down.
+l5 | So the next time you take a photo over the edge of a boat, | gap=.25
+l6 | use two hands. | gap=.3

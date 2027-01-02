@@ -37,7 +37,7 @@ def index():
         for f,pc,oc,v in L[::max(1,len(L)//14)]:
             md=69+12*np.log2(f0(load(f))/440); votes.append(round((md-(pc+12*(oc+1)))/12))
         off={'bpizz':1,'glock':1}.get(k,int(np.median(votes))); I[k]=[[f,pc+12*(oc+1)+12*off,v] for f,pc,oc,v in L]; print(k,len(L),'octave offset',off,votes,'range',min(n[1] for n in I[k]),max(n[1] for n in I[k]))
-    json.dump(I,open(IDX,'w')); return I
+    os.makedirs(os.path.dirname(IDX),exist_ok=True); json.dump(I,open(IDX,'w')); return I
 I=index(); _r=np.random.default_rng(3)
 def note(ins,m,vel=.7,dur=None):
     L=I[ins]; d=min(abs(n[1]-m) for n in L); C=[n for n in L if abs(n[1]-m)==d]; vs=sorted({n[2] for n in C}); v=vs[min(len(vs)-1,int(vel*len(vs)))]; C=[n for n in C if n[2]==v]; f,b,_=C[_r.integers(len(C))]
