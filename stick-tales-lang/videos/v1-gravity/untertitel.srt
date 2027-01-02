@@ -1,0 +1,947 @@
+1
+00:00:00,096 --> 00:00:02,037
+In one hour, this cup of coffee will weigh
+
+2
+00:00:02,088 --> 00:00:03,229
+twice as much.
+
+3
+00:00:03,113 --> 00:00:04,201
+And so will you.
+
+4
+00:00:04,364 --> 00:00:06,452
+In two hours, four times as much.
+
+5
+00:00:06,586 --> 00:00:09,036
+By lunch, you weigh more than a small car.
+
+6
+00:00:09,040 --> 00:00:09,777
+And by dinner...
+
+7
+00:00:09,910 --> 00:00:10,310
+well.
+
+8
+00:00:10,251 --> 00:00:12,274
+You might want to keep an eye on the Moon.
+
+9
+00:00:12,329 --> 00:00:13,484
+The rule is simple.
+
+10
+00:00:13,631 --> 00:00:15,933
+Every hour, the Earth pulls twice as hard.
+
+11
+00:00:16,039 --> 00:00:17,528
+Nothing else changes.
+
+12
+00:00:17,650 --> 00:00:19,044
+So, how long do you last?
+
+13
+00:00:19,463 --> 00:00:20,624
+It's eight in the morning.
+
+14
+00:00:20,775 --> 00:00:22,132
+Gravity is at one g.
+
+15
+00:00:22,184 --> 00:00:23,807
+That's the factory setting.
+
+16
+00:00:23,791 --> 00:00:25,641
+You never notice it, because it's been
+
+17
+00:00:25,710 --> 00:00:27,386
+pulling on you since the day you were
+
+18
+00:00:27,459 --> 00:00:28,201
+born.
+
+19
+00:00:28,124 --> 00:00:30,503
+But right now, your heart is lifting blood
+
+20
+00:00:30,575 --> 00:00:33,001
+straight up, against an entire planet.
+
+21
+00:00:33,114 --> 00:00:35,201
+It does that a hundred thousand times a
+
+22
+00:00:35,244 --> 00:00:35,956
+day.
+
+23
+00:00:35,971 --> 00:00:36,963
+Remember that heart.
+
+24
+00:00:37,054 --> 00:00:38,587
+It's going to be the problem.
+
+25
+00:00:38,866 --> 00:00:39,473
+Nine o'clock.
+
+26
+00:00:39,578 --> 00:00:40,308
+Two g.
+
+27
+00:00:40,506 --> 00:00:42,677
+If you weigh a hundred and fifty pounds,
+
+28
+00:00:42,776 --> 00:00:44,798
+the scale now says three hundred.
+
+29
+00:00:44,813 --> 00:00:46,939
+It feels like carrying a second you, on
+
+30
+00:00:46,979 --> 00:00:48,551
+your back, all day long.
+
+31
+00:00:48,665 --> 00:00:49,993
+And he does not help.
+
+32
+00:00:50,046 --> 00:00:51,093
+Your arms sag.
+
+33
+00:00:51,176 --> 00:00:52,169
+Your cheeks sag.
+
+34
+00:00:52,245 --> 00:00:53,334
+But you can walk.
+
+35
+00:00:53,457 --> 00:00:55,646
+In the fifties, a scientist even spent
+
+36
+00:00:55,713 --> 00:00:58,147
+twenty-four hours at two g, in a giant
+
+37
+00:00:58,222 --> 00:00:59,323
+spinning machine.
+
+38
+00:00:59,445 --> 00:01:01,471
+He cooked himself dinner in there.
+
+39
+00:01:01,298 --> 00:01:03,275
+The giraffes are not so lucky.
+
+40
+00:01:03,429 --> 00:01:05,533
+A giraffe's heart has to push blood two
+
+41
+00:01:05,601 --> 00:01:06,696
+meters straight up.
+
+42
+00:01:06,841 --> 00:01:08,858
+So it already runs at twice your blood
+
+43
+00:01:08,909 --> 00:01:09,725
+pressure.
+
+44
+00:01:09,667 --> 00:01:11,306
+At two g, that's not enough.
+
+45
+00:01:11,459 --> 00:01:13,569
+All over the world, giraffes quietly lie
+
+46
+00:01:13,620 --> 00:01:14,317
+down.
+
+47
+00:01:14,326 --> 00:01:16,106
+And five minutes after nine, the
+
+48
+00:01:16,161 --> 00:01:18,394
+International Space Station falls out of
+
+49
+00:01:18,422 --> 00:01:19,324
+the sky.
+
+50
+00:01:19,258 --> 00:01:21,616
+It was flying at exactly the right speed,
+
+51
+00:01:21,736 --> 00:01:22,254
+for one g.
+
+52
+00:01:22,304 --> 00:01:24,053
+Now, it's far too slow.
+
+53
+00:01:24,125 --> 00:01:26,307
+Airliners are built to survive two and a
+
+54
+00:01:26,355 --> 00:01:26,936
+half g.
+
+55
+00:01:27,021 --> 00:01:29,071
+So if you're on a plane right now...
+
+56
+00:01:29,240 --> 00:01:31,674
+you have fifty-five minutes to land it.
+
+57
+00:01:31,924 --> 00:01:32,589
+Ten o'clock.
+
+58
+00:01:32,701 --> 00:01:33,101
+Four g.
+
+59
+00:01:33,140 --> 00:01:34,803
+You weigh six hundred pounds.
+
+60
+00:01:34,951 --> 00:01:37,191
+Physicists have actually calculated how
+
+61
+00:01:37,250 --> 00:01:39,683
+much gravity a human could walk in.
+
+62
+00:01:39,834 --> 00:01:41,802
+They looked at one of the strongest men on
+
+63
+00:01:41,828 --> 00:01:43,094
+the planet, carrying a
+
+64
+00:01:43,183 --> 00:01:45,374
+fourteen-hundred-pound log.
+
+65
+00:01:45,210 --> 00:01:46,735
+The answer was four point six.
+
+66
+00:01:46,844 --> 00:01:47,595
+For him.
+
+67
+00:01:47,629 --> 00:01:48,509
+You are on the floor.
+
+68
+00:01:48,568 --> 00:01:49,350
+And that's good!
+
+69
+00:01:49,473 --> 00:01:51,265
+The floor is saving your life.
+
+70
+00:01:51,324 --> 00:01:53,315
+Because if you stand up, your heart can't
+
+71
+00:01:53,388 --> 00:01:55,396
+push the blood up to your head anymore.
+
+72
+00:01:55,562 --> 00:01:57,264
+First, the colors fade.
+
+73
+00:01:57,423 --> 00:01:59,252
+Then the edges go dark, like looking
+
+74
+00:01:59,314 --> 00:02:00,416
+through a tunnel.
+
+75
+00:02:00,254 --> 00:02:02,031
+But lie flat, and your heart and your
+
+76
+00:02:02,103 --> 00:02:03,634
+brain are at the same height.
+
+77
+00:02:03,786 --> 00:02:04,732
+Problem solved.
+
+78
+00:02:04,813 --> 00:02:05,653
+For now.
+
+79
+00:02:05,729 --> 00:02:08,452
+Outside, every car suddenly weighs as much
+
+80
+00:02:08,502 --> 00:02:09,344
+as an elephant.
+
+81
+00:02:09,448 --> 00:02:10,660
+And every elephant...
+
+82
+00:02:10,800 --> 00:02:12,659
+has decided to sit down.
+
+83
+00:02:12,667 --> 00:02:14,146
+Then, you hear the houses.
+
+84
+00:02:14,287 --> 00:02:17,122
+Engineers always build in a safety margin.
+
+85
+00:02:17,297 --> 00:02:19,047
+Nobody built in this one.
+
+86
+00:02:18,955 --> 00:02:20,586
+And something strange is happening.
+
+87
+00:02:20,676 --> 00:02:21,242
+You feel...
+
+88
+00:02:21,374 --> 00:02:22,391
+a little drunk.
+
+89
+00:02:22,577 --> 00:02:23,321
+That's the air.
+
+90
+00:02:23,442 --> 00:02:24,762
+Air has weight, too.
+
+91
+00:02:24,892 --> 00:02:27,026
+And four times heavier, it squeezes you
+
+92
+00:02:27,077 --> 00:02:29,091
+like water, thirty meters down.
+
+93
+00:02:29,194 --> 00:02:31,514
+At that pressure, plain old nitrogen makes
+
+94
+00:02:31,582 --> 00:02:32,988
+divers tipsy.
+
+95
+00:02:33,100 --> 00:02:33,966
+Eleven o'clock.
+
+96
+00:02:34,076 --> 00:02:34,476
+Eight g.
+
+97
+00:02:34,518 --> 00:02:35,881
+Twelve hundred pounds.
+
+98
+00:02:36,013 --> 00:02:37,958
+If you managed to stand up now, and
+
+99
+00:02:38,041 --> 00:02:40,088
+tripped, you would hit the ground as if
+
+100
+00:02:40,136 --> 00:02:42,171
+you'd fallen from the fourth floor.
+
+101
+00:02:42,164 --> 00:02:44,060
+Your chest feels like someone parked a
+
+102
+00:02:44,102 --> 00:02:44,965
+piano on it.
+
+103
+00:02:45,094 --> 00:02:46,446
+Breathing out is easy.
+
+104
+00:02:46,616 --> 00:02:48,593
+Breathing in is the hard part.
+
+105
+00:02:48,479 --> 00:02:50,714
+And even the air has turned against you.
+
+106
+00:02:50,877 --> 00:02:53,154
+At this pressure, every breath carries so
+
+107
+00:02:53,206 --> 00:02:55,769
+much oxygen, that it becomes toxic.
+
+108
+00:02:55,810 --> 00:02:57,615
+Fighter pilots can take nine g.
+
+109
+00:02:57,684 --> 00:02:58,599
+For seconds.
+
+110
+00:02:58,702 --> 00:03:00,885
+With a special suit, years of training,
+
+111
+00:03:00,967 --> 00:03:03,348
+and a jet that stops when they tell it to.
+
+112
+00:03:03,468 --> 00:03:04,729
+Yours doesn't stop.
+
+113
+00:03:04,996 --> 00:03:07,061
+The good news is, it doesn't hurt.
+
+114
+00:03:07,180 --> 00:03:09,267
+The blood just stops reaching your brain,
+
+115
+00:03:09,345 --> 00:03:11,377
+and after about nine seconds, the lights
+
+116
+00:03:11,428 --> 00:03:12,050
+go out.
+
+117
+00:03:12,211 --> 00:03:14,217
+Pilots who passed out like this often
+
+118
+00:03:14,268 --> 00:03:16,937
+remember a short, strange dream.
+
+119
+00:03:17,287 --> 00:03:19,035
+It's a quarter past eleven.
+
+120
+00:03:19,165 --> 00:03:21,077
+You lasted three hours, and fifteen
+
+121
+00:03:21,121 --> 00:03:21,810
+minutes.
+
+122
+00:03:22,330 --> 00:03:22,730
+So...
+
+123
+00:03:22,595 --> 00:03:22,995
+you're dead.
+
+124
+00:03:23,056 --> 00:03:24,152
+Sorry about that.
+
+125
+00:03:24,258 --> 00:03:26,042
+But you've come this far, and you still
+
+126
+00:03:26,093 --> 00:03:27,768
+want to know about the Moon, right?
+
+127
+00:03:27,910 --> 00:03:28,310
+Good.
+
+128
+00:03:28,309 --> 00:03:29,681
+Let's keep watching.
+
+129
+00:03:29,869 --> 00:03:30,269
+Noon.
+
+130
+00:03:30,313 --> 00:03:31,076
+Sixteen g.
+
+131
+00:03:31,129 --> 00:03:33,017
+And Mount Everest has a problem.
+
+132
+00:03:33,042 --> 00:03:35,364
+A mountain can only grow until the rock at
+
+133
+00:03:35,397 --> 00:03:37,471
+the bottom gets crushed by the rock on
+
+134
+00:03:37,545 --> 00:03:38,124
+top.
+
+135
+00:03:38,273 --> 00:03:40,210
+On Earth, that limit is about ten
+
+136
+00:03:40,263 --> 00:03:41,363
+kilometers.
+
+137
+00:03:41,330 --> 00:03:43,539
+Double the gravity, and you cut that limit
+
+138
+00:03:43,592 --> 00:03:44,338
+in half.
+
+139
+00:03:44,461 --> 00:03:46,642
+At noon, no mountain on Earth can be
+
+140
+00:03:46,723 --> 00:03:48,923
+taller than six hundred meters.
+
+141
+00:03:48,847 --> 00:03:50,745
+So the Himalayas start to crumble.
+
+142
+00:03:50,836 --> 00:03:52,594
+The sky is shrinking, too.
+
+143
+00:03:52,769 --> 00:03:54,739
+Half of all the air used to reach more
+
+144
+00:03:54,786 --> 00:03:56,460
+than five kilometers up.
+
+145
+00:03:56,617 --> 00:03:58,789
+Now, half of it sits below the top of the
+
+146
+00:03:58,847 --> 00:04:00,033
+Eiffel Tower.
+
+147
+00:04:00,173 --> 00:04:00,901
+One o'clock.
+
+148
+00:04:01,025 --> 00:04:01,727
+Thirty-two g.
+
+149
+00:04:01,778 --> 00:04:03,502
+Do you know who's having a perfectly
+
+150
+00:04:03,572 --> 00:04:04,605
+normal day?
+
+151
+00:04:04,597 --> 00:04:05,140
+This ant.
+
+152
+00:04:05,251 --> 00:04:07,179
+A weaver ant can pull more than fifty
+
+153
+00:04:07,242 --> 00:04:08,504
+times its own weight.
+
+154
+00:04:08,631 --> 00:04:10,810
+Being small is a superpower.
+
+155
+00:04:10,941 --> 00:04:11,670
+Two o'clock.
+
+156
+00:04:11,792 --> 00:04:12,750
+Sixty-four g.
+
+157
+00:04:12,811 --> 00:04:15,196
+And we just passed a very special number.
+
+158
+00:04:15,214 --> 00:04:17,379
+In nineteen fifty-four, an Air Force
+
+159
+00:04:17,451 --> 00:04:19,918
+doctor named John Stapp strapped himself
+
+160
+00:04:19,972 --> 00:04:22,530
+to a rocket sled, and stopped, from more
+
+161
+00:04:22,578 --> 00:04:24,862
+than six hundred miles an hour, in one
+
+162
+00:04:24,926 --> 00:04:26,533
+point four seconds.
+
+163
+00:04:26,367 --> 00:04:27,849
+It peaked at forty-six g.
+
+164
+00:04:27,894 --> 00:04:29,517
+He couldn't see for a while.
+
+165
+00:04:29,655 --> 00:04:31,733
+Then his eyesight came back, and he lived
+
+166
+00:04:31,784 --> 00:04:33,076
+to be eighty-nine.
+
+167
+00:04:33,018 --> 00:04:35,215
+For one second, a human body can take
+
+168
+00:04:35,291 --> 00:04:36,445
+almost anything.
+
+169
+00:04:36,560 --> 00:04:38,525
+It's the next second that gets you.
+
+170
+00:04:38,830 --> 00:04:40,479
+So who lasts the longest?
+
+171
+00:04:40,592 --> 00:04:43,160
+In the lab, tiny water bears survived
+
+172
+00:04:43,265 --> 00:04:44,606
+sixteen thousand g.
+
+173
+00:04:44,661 --> 00:04:46,225
+They would make it until ten in the
+
+174
+00:04:46,286 --> 00:04:47,111
+evening.
+
+175
+00:04:46,993 --> 00:04:49,491
+And some bacteria didn't just survive four
+
+176
+00:04:49,546 --> 00:04:50,683
+hundred thousand g.
+
+177
+00:04:50,735 --> 00:04:52,304
+They kept having babies.
+
+178
+00:04:52,421 --> 00:04:53,980
+They would make it past two in the
+
+179
+00:04:54,031 --> 00:04:54,852
+morning.
+
+180
+00:04:54,664 --> 00:04:55,140
+They would...
+
+181
+00:04:55,256 --> 00:04:56,615
+if it weren't for one thing.
+
+182
+00:04:56,880 --> 00:04:57,579
+Look up.
+
+183
+00:04:58,377 --> 00:04:59,951
+It has been in the background this whole
+
+184
+00:05:00,006 --> 00:05:00,687
+time.
+
+185
+00:05:00,854 --> 00:05:02,533
+The Moon isn't floating up there.
+
+186
+00:05:02,603 --> 00:05:03,387
+It's falling.
+
+187
+00:05:03,533 --> 00:05:04,425
+All the time.
+
+188
+00:05:04,530 --> 00:05:06,830
+It's just moving sideways so fast, that it
+
+189
+00:05:06,882 --> 00:05:08,350
+keeps missing the Earth.
+
+190
+00:05:08,148 --> 00:05:09,880
+But that only works at one g.
+
+191
+00:05:09,953 --> 00:05:12,070
+Since nine this morning, the Moon has been
+
+192
+00:05:12,146 --> 00:05:12,996
+too slow.
+
+193
+00:05:13,132 --> 00:05:15,738
+And it's been falling towards you all day.
+
+194
+00:05:15,580 --> 00:05:16,579
+We ran the numbers.
+
+195
+00:05:16,663 --> 00:05:18,730
+For hours, you wouldn't notice a thing.
+
+196
+00:05:18,855 --> 00:05:20,908
+At six in the evening, it looks slightly
+
+197
+00:05:20,972 --> 00:05:21,689
+bigger.
+
+198
+00:05:21,553 --> 00:05:23,288
+At seven, one and a half times.
+
+199
+00:05:23,397 --> 00:05:25,387
+At a quarter to eight, three times.
+
+200
+00:05:25,463 --> 00:05:27,480
+And at seven fifty-nine, right around
+
+201
+00:05:27,530 --> 00:05:28,136
+dinner...
+
+202
+00:05:28,410 --> 00:05:30,572
+the Moon hits the Earth, at four hundred
+
+203
+00:05:30,606 --> 00:05:32,667
+and forty kilometers, per second.
+
+204
+00:05:32,802 --> 00:05:34,834
+That's New York to Washington, in less
+
+205
+00:05:34,886 --> 00:05:36,131
+than one second.
+
+206
+00:05:36,555 --> 00:05:37,776
+You'd think that's the end.
+
+207
+00:05:37,881 --> 00:05:39,143
+But gravity doesn't care.
+
+208
+00:05:39,201 --> 00:05:40,445
+It keeps doubling.
+
+209
+00:05:40,435 --> 00:05:41,423
+One in the morning.
+
+210
+00:05:41,571 --> 00:05:43,471
+A hundred and thirty thousand g.
+
+211
+00:05:43,527 --> 00:05:45,686
+That's the surface of a white dwarf, the
+
+212
+00:05:45,762 --> 00:05:47,834
+crushed core of a dead star.
+
+213
+00:05:47,754 --> 00:05:49,526
+The tallest mountain that could exist
+
+214
+00:05:49,578 --> 00:05:51,513
+here, would be shorter than your coffee
+
+215
+00:05:51,566 --> 00:05:52,151
+cup.
+
+216
+00:05:52,146 --> 00:05:54,456
+And to leave a planet, you need speed.
+
+217
+00:05:54,581 --> 00:05:57,122
+At breakfast, eleven kilometers per second
+
+218
+00:05:57,169 --> 00:05:58,030
+would have been enough.
+
+219
+00:05:58,128 --> 00:06:00,229
+But every hour, you need more.
+
+220
+00:06:00,134 --> 00:06:02,156
+Until, at two in the afternoon on the
+
+221
+00:06:02,234 --> 00:06:04,341
+second day, you would have to be faster
+
+222
+00:06:04,392 --> 00:06:05,244
+than light.
+
+223
+00:06:05,242 --> 00:06:06,350
+And nothing is.
+
+224
+00:06:06,948 --> 00:06:08,506
+The Earth is now a black hole.
+
+225
+00:06:08,613 --> 00:06:10,094
+It took thirty hours.
+
+226
+00:06:10,885 --> 00:06:11,350
+Okay.
+
+227
+00:06:11,460 --> 00:06:11,910
+Breathe.
+
+228
+00:06:12,043 --> 00:06:13,569
+Gravity isn't going to double.
+
+229
+00:06:13,660 --> 00:06:16,275
+It's been one g, for billions of years.
+
+230
+00:06:16,263 --> 00:06:17,246
+But think about it.
+
+231
+00:06:17,386 --> 00:06:19,541
+Every single morning, you get out of bed,
+
+232
+00:06:19,629 --> 00:06:21,516
+and you lift your whole body away from a
+
+233
+00:06:21,580 --> 00:06:24,049
+planet that weighs six thousand billion
+
+234
+00:06:24,131 --> 00:06:25,525
+billion tons.
+
+235
+00:06:25,454 --> 00:06:26,325
+And you win.
+
+236
+00:06:26,715 --> 00:06:27,903
+So, enjoy your coffee.
+
+237
+00:06:27,999 --> 00:06:29,345
+It's lighter than you think.
