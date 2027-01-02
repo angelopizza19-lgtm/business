@@ -1,0 +1,266 @@
+{
+"narrator": "am_fenrir",
+"speed": 0.96,
+"gap": 0.34,
+"tail": 1.6,
+"lines": [
+{
+"k": "a1",
+"t": "You're about to lose your foot. And your surgeon is holding a stone.",
+"gap": 0.4
+},
+{
+"k": "a3",
+"t": "There's no hospital. No pharmacy. And nobody knows that germs exist."
+},
+{
+"k": "a2",
+"t": "Sounds like the end. But thirty-one thousand years ago, on Borneo, this really happened. To a child."
+},
+{
+"k": "a4",
+"t": "And the child lived. For years. We found the bones.",
+"gap": 0.4
+},
+{
+"k": "a7",
+"t": "So. Same world. Same stone. Your turn. Would you survive?",
+"gap": 0.55
+},
+{
+"k": "b1",
+"t": "Day one. This is you, about thirty thousand years ago. You're strong. You're a great tracker. You know every plant in the valley."
+},
+{
+"k": "b2",
+"t": "And you just stepped on something sharp.",
+"gap": 0.4
+},
+{
+"k": "b3",
+"t": "It's a small cut. But a dirty cut can kill you here. And nobody can tell you why. The enemy is invisible."
+},
+{
+"k": "b5",
+"t": "You've made it past fifteen, and that was the hard part. From here, you'd have a real chance to see sixty. Even seventy."
+},
+{
+"k": "b6",
+"t": "That thing about everybody dropping dead at thirty is a math trick. If one person dies as a baby, and one dies at sixty, the average is thirty. And nobody died at thirty."
+},
+{
+"k": "b7",
+"t": "So you have a lot to lose.",
+"gap": 0.5
+},
+{
+"k": "c1",
+"t": "Day two. Your foot is hot. What do you do? You look for the right leaves."
+},
+{
+"k": "c2",
+"t": "That idea may be older than humans. In twenty twenty-two, scientists in Sumatra were watching a wild orangutan, with a fresh wound on his face."
+},
+{
+"k": "c3",
+"t": "He picked the leaves of one particular vine. He chewed them up. And he pressed the mush right onto the cut."
+},
+{
+"k": "c4",
+"t": "People in that region use the very same plant as medicine. About a month later, all that was left was a faint scar."
+},
+{
+"k": "c6",
+"t": "So you do the same. You press the leaves on your foot. And you hope you picked the right ones.",
+"gap": 0.55
+},
+{
+"k": "d1",
+"t": "Day four. And because one problem isn't enough, now you have a toothache."
+},
+{
+"k": "d2",
+"t": "In a cave in Spain, scientists found a Neanderthal with a nasty infection in his jaw. And in the old plaque on his teeth, they found traces of what he'd been chewing."
+},
+{
+"k": "d3",
+"t": "Poplar. A tree that contains a natural painkiller, a close relative of aspirin. And next to it, traces of the mold that gives us penicillin."
+},
+{
+"k": "d5",
+"t": "Did he know what he was doing? We can't be sure. Maybe he just ate some old salad. But the healthy ones they tested didn't have it.",
+"gap": 0.4
+},
+{
+"k": "d6",
+"t": "Or you go to the dentist. Fourteen thousand years ago, in what is now Italy, somebody scraped out a rotten tooth with a tiny, pointed stone. The owner was still using it."
+},
+{
+"k": "d7",
+"t": "There were no magazines in the waiting room.",
+"gap": 0.55
+},
+{
+"k": "o0",
+"t": "Day six. Your ankle is twice its normal size. And an old man offers you a tattoo.",
+"gap": 0.4
+},
+{
+"k": "o1",
+"t": "Don't laugh. This is \u00d6tzi. He died in the Alps about five thousand three hundred years ago, and the ice kept him in pretty good shape. His joints were not."
+},
+{
+"k": "o2",
+"t": "He had worn-out knees, worms in his gut, and two lumps of a mushroom in his bag, that may have been his medicine."
+},
+{
+"k": "o3",
+"t": "And he had sixty-one tattoos. Simple little lines. Many of them sit right where his body must have hurt. Some researchers think that's not decoration. It's pain treatment.",
+"gap": 0.55
+},
+{
+"k": "e0",
+"t": "Day eight. The leaves didn't work. Your toes are turning black. And a red line is climbing up your leg."
+},
+{
+"k": "e1",
+"t": "The healer has stopped looking for plants. She picks up the stone. And she asks you one question.",
+"gap": 0.3
+},
+{
+"k": "e1b",
+"t": "Your foot, or your life?",
+"gap": 0.7
+},
+{
+"k": "e1c",
+"t": "Before you answer, look at the evidence."
+},
+{
+"k": "e2",
+"t": "In twenty twenty, archaeologists were digging in a cave on Borneo. They found a skeleton, thirty-one thousand years old. Everything was in place. Except the left foot."
+},
+{
+"k": "e3",
+"t": "A falling rock would have crushed the bone. A crocodile would have left it in splinters. But this cut was clean."
+},
+{
+"k": "e4",
+"t": "And the bone had healed over. The patient had lived for another six to nine years.",
+"gap": 0.4
+},
+{
+"k": "e5",
+"t": "Think about what your healer has to do now. She has to stop the bleeding. She has to get past the big blood vessels, and the nerves. And she has to keep the wound clean, in a world full of dirt.",
+"gap": 0.4
+},
+{
+"k": "e7",
+"t": "But the researchers think the people on Borneo may have known which plants fight infection. The rainforest is full of them.",
+"gap": 0.4
+},
+{
+"k": "f1",
+"t": "Still not sure? Then look at these holes."
+},
+{
+"k": "f2",
+"t": "Stone Age people scraped openings into skulls. While the owner was alive. On purpose. We've found them on almost every continent."
+},
+{
+"k": "f4",
+"t": "And here's the amazing part. Bone only heals if you're alive. And on many of these skulls, the edges are smooth and round. The patient got up, and walked away."
+},
+{
+"k": "f5",
+"t": "In Peru, by the time of the Incas, around eight in ten patients survived it."
+},
+{
+"k": "f6",
+"t": "Now jump ahead to the American Civil War. Steel tools. Real surgeons. And about half of the patients with skull surgery died."
+},
+{
+"k": "f7",
+"t": "One likely reason? Crowded hospitals, and dirty fingers, going from one wound to the next. Nobody there knew about germs, either.",
+"gap": 0.6
+},
+{
+"k": "g1",
+"t": "But what really decides if you live isn't a plant. And it isn't a knife.",
+"gap": 0.4
+},
+{
+"k": "g2",
+"t": "Meet Shanidar One. A Neanderthal, from what is now Iraq."
+},
+{
+"k": "g3",
+"t": "When he was young, something hit him very hard in the head. He was probably blind in one eye. His right arm was withered, and part of it was missing. He limped. And he could barely hear."
+},
+{
+"k": "g4",
+"t": "In a world full of things that wanted to eat him, you wouldn't give him a week.",
+"gap": 0.35
+},
+{
+"k": "g5",
+"t": "He made it into his forties. For a Neanderthal, that's old."
+},
+{
+"k": "g6",
+"t": "And for many researchers, there's really only one way that works. Somebody shared food with him. Somebody warned him. Every day, for decades."
+},
+{
+"k": "g7",
+"t": "And it may go back even further. In Georgia, there's a skull that's almost one point eight million years old. He had lost every tooth except one, years before he died. And there were no blenders.",
+"gap": 0.6
+},
+{
+"k": "h1",
+"t": "So. It's still day eight. She's still waiting. The red line is almost at your knee.",
+"gap": 0.3
+},
+{
+"k": "h1a",
+"t": "What do you say?",
+"gap": 1.3
+},
+{
+"k": "h1b",
+"t": "You say yes.",
+"gap": 1.0
+},
+{
+"k": "h2",
+"t": "Somebody holds you down. Somebody finds the right leaves. Somebody sits next to you, all night, and keeps the fire going."
+},
+{
+"k": "i1",
+"t": "Day nine. You're still here. Day thirty. The wound is closing. They bring you food. They carry you to the river."
+},
+{
+"k": "i2",
+"t": "And one morning, you stand up.",
+"gap": 0.6
+},
+{
+"k": "h3",
+"t": "It's not a hospital. But it's the idea that every hospital is built on.",
+"gap": 0.55
+},
+{
+"k": "h5",
+"t": "Thirty-one thousand years ago, a child on Borneo lost a foot. Years later, when that young person died, someone laid them down carefully, and put stones above the grave."
+},
+{
+"k": "h6",
+"t": "They didn't know about germs. They didn't know about blood types. But they got the most important part right.",
+"gap": 0.5
+},
+{
+"k": "h7",
+"t": "Somebody stayed.",
+"gap": 0.3
+}
+]
+}

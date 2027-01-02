@@ -1,0 +1,75 @@
+h1 | This is your first jump. Half a meter. Cute. | gap=.3
+h2 | But every jump goes twice as high as the last one. And you can't stop. One hour after you land, you jump again.
+h3 | On jump nineteen, you're in space. On jump thirty-three, you leave the Earth. Forever. | gap=.45
+h4 | Your best friend will film it. The police will try to stop it. The army will chain you to a tank. And none of it will work.
+h5 | Thirty-three jumps. Go. | gap=.45
+j2 | Jump two. One meter. Your cat is impressed. | gap=.35
+j3 | Jump three. Two meters. No human has ever jumped this high without a pole or a trampoline.
+j3m | Your best friend Max takes out his phone. Good. You'll need a witness. | gap=.4
+j4 | Jump four. Four meters. You look down at the basketball hoop. And you notice a new problem.
+j4b | Going up is easy. Coming down is the expensive part.
+e2 | You hit the ground at about thirty kilometers an hour. Legs can handle that. Barely. | gap=.45
+j5 | Jump five. Eight meters. You land on a roof. It is not your roof.
+p1 | So now the police are here. They tell you to stay on the ground. You would love to. | gap=.4
+j6 | Jump six. Sixteen meters. That's a five-story building, and this is where the story should end.
+j6b | Doctors have actually studied this. From around fifteen meters, roughly half of the people who fall don't survive.
+j6c | So let's cheat. From now on, you can't be hurt. You can only be embarrassed. | gap=.5
+v1 | Max posts the video. Nine million views. Everyone at school suddenly remembers that you're friends. | gap=.4
+j7 | Jump seven. Thirty-two meters. You wave at someone on the tenth floor. They don't wave back.
+j9 | Jump nine. One hundred twenty-eight. Jump ten. Two hundred fifty-six.
+j9b | You're in the air for about fifteen seconds now. That's long enough to regret things.
+j11 | Jump eleven. Five hundred and twelve meters. You look down on the Empire State Building. | gap=.45
+tv1 | And now something strange happens. The landings stop getting worse.
+tv2 | Up to here, every fall was faster than the last one. But air pushes back. And the faster you fall, the harder it pushes.
+tv3 | At around two hundred kilometers an hour, the push is exactly as strong as your weight. You can't fall any faster.
+tv5 | For a cat, it's only about a hundred. Your cat has known this the whole time. | gap=.5
+a1 | Then the army shows up. They have a plan. They chain you to a tank. Sixty tons of steel. You're not going anywhere. | gap=.5
+j12 | Jump twelve. One kilometer. You pass the tallest building on Earth. So does the tank.
+a3 | Everyone agrees never to do that again. | gap=.5
+j14 | Jump fourteen. Four kilometers. This is where skydivers get out of the plane. They ask for a selfie.
+j15 | Jump fifteen. Eight kilometers. You're nearly eye to eye with the top of Mount Everest, and it's minus thirty-eight degrees.
+j15b | The air pressure is only a third of normal. Climbers call this the death zone. Without extra oxygen, you'd be confused in a few minutes, and then asleep.
+j16 | Jump sixteen. Sixteen kilometers. You're above the airplanes, and above almost all the weather you've ever seen.
+j16b | Two fighter jets tried to follow you. They gave up. | gap=.45
+m1 | Now look at what just happened. Sixteen jumps ago, you were at knee height.
+m2 | That's doubling. It's boring, boring, boring. And then it's an emergency. | gap=.5
+j17 | Jump seventeen. Thirty-three kilometers. On the way up, you crossed an invisible line, at about nineteen.
+j17c | And the sky is black. At noon.
+j18 | Jump eighteen. Sixty-five kilometers. Too high for balloons, too low for satellites. Shooting stars burn up just above your head.
+j19 | Jump nineteen. One hundred thirty-one kilometers. Welcome to space. | gap=.45
+j19b | And about ten minutes later, you're back on the ground. | gap=.4
+g1 | Now your phone rings. It's the president. Every space agency on Earth wants you. You're the cheapest rocket ever built.
+g2 | And there's a man in a black suit. He's been parked outside your house since jump nine. He never says a word. He just writes things down. | gap=.4
+g3 | They decide that you're too dangerous. So they lock you in a bunker, under ten meters of concrete. You look at the clock. Three. Two. One. | gap=.3
+j20 | Jump twenty. The bunker now has a window. | gap=.5
+w1 | But wait. Everyone in space floats. So why did you fall?
+w2 | Because space doesn't switch off gravity. Up there, gravity is still ninety-six percent as strong as on the ground.
+w3 | Jump twenty-one takes you past the International Space Station. It floats. You don't.
+w4 | The difference is sideways. The station races around the Earth at more than twenty-seven thousand kilometers an hour. It's falling too. It just keeps missing.
+w5 | You only went up. So you only come down. | gap=.45
+r1 | And coming down is getting spicy. You hit the air at ten thousand kilometers an hour.
+r2 | The air can't get out of your way. It gets crushed in front of you, until it glows. That's why things burn when they come home from space.
+r3 | You're fine. Your pants are not. The whole world is watching. Live. | gap=.5
+j24 | Jump twenty-four. Four thousand kilometers. And when you land, your house is gone.
+j24b | Nobody stole it. You were up there for almost fifty minutes, and the Earth kept turning.
+j24c | You came down more than six hundred kilometers too far west.
+c1 | Max gets in the car to pick you up. He's still driving when you jump again. | gap=.45
+j25 | Jump twenty-five. The ground is now farther away from you than it is from the center of the Earth.
+j27 | Jump twenty-seven. Thirty-three thousand kilometers. Almost as high as the satellites that bring you TV. You're gone for nearly eight hours. Bring a sandwich.
+j30 | Jump thirty. You're gone for six days. It's very quiet up here.
+j31 | Jump thirty-one. You fly out past the Moon. Sixteen days, round trip. | gap=.5
+s0 | Back on Earth, a scientist has done the math. She checks it three times. And she isn't smiling. | gap=.4
+s3 | But jump thirty needed almost forty thousand. And jump thirty-one? Forty thousand.
+s4 | Twice as high, for almost no extra speed. Because gravity gets weaker the farther out you go. It's running out.
+s5 | And it runs out at forty thousand two hundred and seventy kilometers an hour. That's called escape velocity.
+s6 | Leave the ground faster than that, and it doesn't matter how long you wait. You never come down. | gap=.45
+j32 | Jump thirty-two. A million kilometers. You're gone for a month and a half. And when you land, you have one hour left on Earth. | gap=.6
+b1 | What do you do with your last hour? You don't call the president. You call Max.
+b2 | You sit on the floor. You eat pizza. You talk about jump three. | gap=.4
+b3 | This time, nobody brings a chain. Max just says: see you. And you both know. | gap=.6
+j33 | Jump thirty-three. You're about sixty kilometers an hour short. In theory, the Earth could still pull you back.
+j33b | But two million kilometers out, the Earth isn't the strongest thing around anymore. The Sun is.
+j33c | So the Earth lets go. And now you're not falling down. You're falling around the Sun. Like a planet. A very small planet, with no pants. | gap=.55
+o1 | Thirty-three jumps. From your living room, to your own orbit. The first ones were a joke. The last one was goodbye.
+o2 | That's what doubling does. It always starts with bent knees, and half a meter. | gap=.5
+o3 | Anyway. Max has your cat now. | gap=.3
