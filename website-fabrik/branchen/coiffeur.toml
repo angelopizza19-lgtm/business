@@ -1,0 +1,45 @@
+# Branchen-Vorlage. {ort} und {name} werden ersetzt.
+wort = "Coiffeur"
+jsonld_typ = "HairSalon"
+farbe = "#7a3350"
+schrift = "serif"
+rundung = "18px"
+abschnitte = ["preisliste"]
+titel = "Ihr Coiffeur in {ort}"
+untertitel = "Schnitt, Farbe und Pflege mit Zeit für eine ehrliche Beratung."
+leistungen_titel = "Preise für Damen, Herren und Kinder"
+icon = "schere"
+ueber_uns_demo = "Bei {name} in {ort} nehmen wir uns Zeit: zuerst zuhören, dann schneiden. Ob neuer Schnitt, frische Farbe oder nur die Spitzen, Sie sollen sich im Spiegel gefallen und die Frisur auch zu Hause leicht hinbekommen."
+
+[oeffnungszeiten_demo]
+montag = "geschlossen"
+dienstag = "08:30-12:00, 13:30-18:30"
+mittwoch = "08:30-12:00, 13:30-18:30"
+donnerstag = "08:30-12:00, 13:30-18:30"
+freitag = "08:30-18:30"
+samstag = "08:00-14:00"
+sonntag = "geschlossen"
+
+[[leistungen_demo]]
+gruppe = "Damen"
+eintraege = [
+  { name = "Waschen, Schneiden, Föhnen", preis = 85, ab = true },
+  { name = "Farbe Ansatz", preis = 75, ab = true },
+  { name = "Balayage mit Pflege", preis = 190, ab = true },
+  { name = "Waschen und Föhnen", preis = 48, ab = true },
+]
+[[leistungen_demo]]
+gruppe = "Herren"
+eintraege = [
+  { name = "Waschen und Schneiden", preis = 45 },
+  { name = "Maschinenschnitt", preis = 30 },
+  { name = "Bart trimmen", preis = 25 },
+  { name = "Schnitt und Bart", preis = 65 },
+]
+[[leistungen_demo]]
+gruppe = "Kinder"
+eintraege = [
+  { name = "Bis 6 Jahre", preis = 25 },
+  { name = "7 bis 12 Jahre", preis = 32 },
+  { name = "13 bis 16 Jahre", preis = 38 },
+]
